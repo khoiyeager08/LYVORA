@@ -1,0 +1,22 @@
+/* Thời gian học */
+.tt{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 11px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.tt svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tt:hover{border-color:var(--pri)}
+.tt.ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));color:var(--ok)}
+.hubv .tt,.qv .tt{background:var(--hcd)}
+@media(min-width:761px){.hr .tt{flex:1.8 1 0;height:36px;padding:0 10px;justify-content:center;font-size:.88rem;background:var(--soft)}.hr .tt svg{width:16px;height:16px}.hubv .hr .tt,.qv .hr .tt{background:var(--hpg)}}
+.mc.tm h3.sub{margin:18px 0 6px}
+.tm-top{display:flex;align-items:center;gap:16px;margin:4px 0 14px}.tm-ring{width:84px;height:84px;flex:none}
+.tm-big{font:800 1.7rem/1.2 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tm-c{padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);display:flex;flex-direction:column;gap:2px}.tm-c small{color:var(--mut)}.tm-c b{font-size:1.02rem}
+.tm-avg{margin:10px 0 0;font-size:.9rem}
+.tm-chart{position:relative;display:flex;align-items:stretch;gap:8px;height:120px;margin-top:8px}
+.tm-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.tm-v{font-size:.68rem;color:var(--mut);min-height:1em;margin-bottom:2px;white-space:nowrap}
+.tm-bar{width:100%;max-width:36px;min-height:3px;border-radius:8px 8px 4px 4px;background:color-mix(in srgb,var(--pri) 35%,var(--bg))}
+.tm-col.on .tm-bar{background:var(--pri)}
+.tm-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ok);pointer-events:none}
+.tm-lb{display:flex;gap:8px;margin-top:4px}.tm-lb span{flex:1;text-align:center;font-size:.76rem;color:var(--mut)}.tm-lb .on{color:var(--ink);font-weight:700}
+.tm-r{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.9rem}.tm-r span{flex:none;width:84px}.tm-r em{flex:none;font-style:normal;color:var(--mut);min-width:72px;text-align:right}
+.tm-t{flex:1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.tm-t i{display:block;height:100%;border-radius:99px;background:var(--pri)}

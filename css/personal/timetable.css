@@ -1,0 +1,36 @@
+/* Thời khóa biểu */
+.tt-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px}
+.tt-bar .pills{margin:0}
+.tt-nav{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0}.tt-nav b{font-size:1.05rem;white-space:nowrap}.tt-nav .b{width:auto;padding:4px 14px}.tt-nav .lk{margin:0 0 0 4px;font-size:.86rem}
+.tt-acts{display:flex;align-items:center;gap:8px;margin-left:auto}.tt-acts .b{width:auto;padding:9px 16px;font-size:.9rem}
+.tt-days{margin:0 0 10px}
+.tt-wrap{border:1px solid var(--line);border-radius:20px;background:var(--hcd);padding:12px 8px 14px 6px;overflow-x:auto}
+.tt-in{min-width:0}.tt-in.wk{min-width:680px}
+.tt-hd,.tt-body{display:grid;grid-template-columns:46px repeat(var(--n),minmax(0,1fr))}
+.tt-hd{margin-bottom:6px}
+.tt-dh{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.tt-dh small{font-weight:500;color:var(--mut);font-size:.74rem}.tt-dh:hover{background:var(--soft)}
+.tt-dh.now-h{color:var(--pri)}div.tt-dh{cursor:default;font-size:1rem;flex-direction:row;justify-content:center}div.tt-dh:hover{background:transparent}
+.tt-ax{position:relative}.tt-ax span{position:absolute;right:8px;transform:translateY(-50%);font-size:.72rem;color:var(--mut);white-space:nowrap}
+.tt-col{position:relative;border-left:1px solid var(--line);cursor:cell;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--th) - 1px),var(--line) calc(var(--th) - 1px),var(--line) var(--th))}
+.tt-col.now{background-color:color-mix(in srgb,var(--pri) 5%,transparent)}
+.tt-b{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:4px 7px;border:0;border-left:4px solid hsl(var(--h) 62% 55%);border-radius:10px;text-align:left;overflow:hidden;cursor:pointer;font:inherit;font-size:.78rem;line-height:1.25;
+ background:color-mix(in srgb,hsl(var(--h) 80% 60%) 22%,var(--bg));color:color-mix(in srgb,hsl(var(--h) 60% 34%) 78%,var(--ink));box-shadow:0 1px 0 color-mix(in srgb,hsl(var(--h) 60% 40%) 20%,transparent)}
+.tt-b:hover{filter:brightness(.97)}.tt-b:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 45%,transparent);outline-offset:1px;z-index:3}
+.tt-t1{display:flex;align-items:center;gap:5px;min-width:0;width:100%}.tt-t1 i{font-style:normal;flex:none}.tt-t1 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tt-b small{opacity:.8;font-size:.7rem}
+.tt-g{margin-left:auto;flex:none;font-style:normal;font-size:.68rem;font-weight:700;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,hsl(var(--h) 60% 40%) 18%,var(--bg))}
+.tt-now{position:absolute;left:0;right:0;height:2px;background:var(--no);z-index:2;pointer-events:none}.tt-now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--no)}
+.tt-tip{font-size:.82rem;margin:10px 0 0}
+.tt-empty{margin-bottom:12px}.tt-empty h3{margin:0 0 4px}
+.tt-tm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tt-hint{margin:-4px 0 12px;font-size:.84rem;min-height:1.2em}
+.tt-sw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.tt-sw button{width:30px;height:30px;border-radius:50%;border:3px solid transparent;background:hsl(var(--h) 65% 60%);cursor:pointer;padding:0}
+.tt-sw button.on{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--bg)}
+.tt-cats{margin-bottom:12px}
+.tt-goal{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 12px;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:.9rem}.tt-goal .b{width:auto;padding:7px 16px;font-size:.86rem}
+.tt-more{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.tt-more .lk{margin:4px 0 0}
+textarea.ct-in{resize:vertical;font-family:inherit}
+.tt-hr{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:8px;border-radius:14px;border-left:4px solid hsl(var(--h) 62% 55%);background:color-mix(in srgb,hsl(var(--h) 80% 60%) 14%,var(--bg))}
+.tt-hr.cur{background:color-mix(in srgb,hsl(var(--h) 80% 60%) 26%,var(--bg))}
+.tt-hr .tt-ht{flex:none;font-weight:700;font-size:.86rem;min-width:46px;color:var(--mut)}.tt-hr i{font-style:normal;flex:none}.tt-hr b{flex:1;min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.tt-acts{margin-left:0;width:100%;justify-content:space-between}.tt-tm{grid-template-columns:1fr 1fr}}

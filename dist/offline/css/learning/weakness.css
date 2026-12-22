@@ -1,0 +1,55 @@
+/* Điểm yếu: bảng ô và biểu đồ mạng nhện */
+/* ===== Điểm yếu (Smart Weakness) ===== */
+.wk-t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.wk-t small{font:700 .72rem "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.18em;color:var(--mut)}
+.wk{display:grid;gap:8px;margin:12px 0 20px}
+.wk-h,.wk-r{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(6,minmax(0,1fr));gap:8px;align-items:stretch}
+.wk-h span{font-size:.8rem;font-weight:700;text-align:center;color:var(--mut);align-self:end}
+.wk-u{display:flex;align-items:center;font-size:.9rem;line-height:1.3}
+.wk-c{--cc:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:64px;padding:8px 4px;border:2px solid color-mix(in srgb,var(--cc) 75%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--cc) var(--bi,20%),var(--bg));color:var(--ink);font:inherit;text-align:center;cursor:pointer;transition:transform .15s}
+.wk-c b{font-size:1.1rem;line-height:1.2}.wk-c small{font-size:.7rem;line-height:1.25;color:var(--ink);opacity:.8}
+.wk-c .wk-k{display:none;font-size:.72rem;font-weight:600;color:var(--mut)}
+.wk-c.na{background:var(--soft);border-style:dashed}.wk-c.na small{color:var(--mut);opacity:1}
+.wk-c.no{cursor:default;background:none;border-style:dotted;opacity:.55}
+.wk-c.bad b{font-size:1.2rem}.wk-c:hover:not(:disabled){transform:translateY(-2px)}
+.wk-d{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.wk-li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.wk-li:first-of-type{border-top:0}.wk-li span{flex:1}
+.wk-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-left:6px solid var(--ac);background:var(--tn)}
+@media(max-width:760px){.wk-h{display:none}.wk-r{grid-template-columns:repeat(3,minmax(0,1fr))}.wk-u{grid-column:1/-1;margin-top:8px}.wk-c .wk-k{display:block}}
+/* Biểu đồ mạng nhện: mỗi đỉnh là một dạng bài, càng xa tâm càng vững */
+.wk-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start;margin:16px 0 8px}
+@media(max-width:960px){.wk-top{grid-template-columns:1fr}}
+.wk-radar{container-type:inline-size;border:1px solid var(--line);border-radius:20px;padding:16px 14px 14px;background:radial-gradient(80% 55% at 50% 0%,color-mix(in srgb,var(--pri) 11%,transparent),transparent 72%),var(--soft)}
+.wk-rh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:0 6px}
+.wk-rh h3{margin:0}
+.wk-sub{margin:2px 0 0;font-size:.8rem;color:var(--mut)}
+.wk-tot{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.wk-tot b{font:800 2.6rem/1 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;background:linear-gradient(135deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.wk-tot small{font-weight:700;font-size:.72rem;letter-spacing:.04em;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor}
+.wk-radar svg{display:block;width:100%;height:auto;max-width:640px;margin:2px auto 0;overflow:visible}
+@container (max-width:480px){.rd-lab,.rd-pc{font-size:27px}.rd-tk{font-size:15px}.wk-tot b{font-size:2.1rem}}
+.wk-radar text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.wk-cap{margin:4px 10px 0;font-size:.82rem;line-height:1.5;color:var(--mut);text-align:center}
+.rd-grid{fill:none;stroke:var(--line);stroke-width:1.6}
+.rd-ax{stroke:var(--line);stroke-width:1.2;stroke-opacity:.55}
+.rd-th{fill:none;stroke-width:1.5;stroke-dasharray:3 7;stroke-linecap:round;stroke-opacity:.8}
+.rd-tk{font-size:11.5px;font-weight:600;fill:var(--mut);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.rd-lab{font-size:22px;font-weight:700;fill:var(--ink)}
+.rd-pc{font-size:22px;font-weight:800}
+.rd-v{cursor:pointer;outline:none}
+.rd-v .hit{fill:transparent;stroke:transparent;stroke-width:2.5}
+.rd-v:hover .hit,.rd-v.sel .hit,.rd-v:focus-visible .hit{stroke:var(--ink);stroke-opacity:.7}
+.rd-v.sel .hit{stroke-dasharray:4 4;stroke-opacity:.9}
+.rd-v:hover .rd-lab,.rd-v.sel .rd-lab,.rd-v:focus-visible .rd-lab{fill:var(--pri)}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rdIn{from{transform:scale(.08);opacity:0}}
+@keyframes rdPop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.35)}100%{transform:scale(1);opacity:1}}
+@keyframes rdPulse{from{transform:scale(1);opacity:.75}to{transform:scale(3);opacity:0}}
+@keyframes rdFade{from{opacity:0;transform:translateY(4px)}}
+.rd-anim{transform-origin:360px 320px;animation:rdIn .9s cubic-bezier(.2,.8,.2,1) both}
+.rd-pop,.rd-pulse{transform-box:fill-box;transform-origin:center}
+.rd-pop{animation:rdPop .5s cubic-bezier(.2,.9,.3,1.2) both}
+.rd-pulse{animation:rdPulse 2.2s ease-out 1.4s infinite}
+.rd-v text{animation:rdFade .6s ease-out both}
+.rd-v:hover .rd-pop{transform:scale(1.25);transition:transform .15s}}
+.wk-big{font:800 2.6rem/1.1 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:2px 0 6px}
+.wk-pn h3{margin:2px 0 0;font-size:1.2rem}.wk-pn .rail{margin:8px 0 14px}.wk-pn p{margin:0}

@@ -1,0 +1,11 @@
+/* Biến màu, chế độ sáng/tối, chuyển cảnh theme */
+:root{--bg:#fff;--soft:#f4f5fb;--ink:#15182e;--mut:#5f647c;--line:#e2e5f1;--ok:#138a52;--no:#d12f27;--pri:#5b45f0;--pri2:#8b3dff;--logo:url(../../assets/logo.png);--onp:#fff;--on:#fff;--as:62%;--al:40%;--ts:85%;--tl:95%;--cs:#2563eb;--ca:#c2410c;--cv:#15803d;--cn:#dc2626;--cx:#7e22ce;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--soft:#171a30;--ink:#eef0fb;--mut:#a2a7c4;--line:#2a2e4b;--ok:#4cd197;--no:#ff7a70;--pri:#8b85ff;--pri2:#c08cff;--onp:#0e1020;--on:#0e1020;--as:78%;--al:68%;--ts:40%;--tl:17%;--cs:#7aa7ff;--ca:#ff9a62;--cv:#5fd493;--cn:#ff7a70;--cx:#c79bff}}
+:root[data-theme="dark"]{--bg:#0e1020;--soft:#171a30;--ink:#eef0fb;--mut:#a2a7c4;--line:#2a2e4b;--ok:#4cd197;--no:#ff7a70;--pri:#8b85ff;--pri2:#c08cff;--onp:#0e1020;--on:#0e1020;--as:78%;--al:68%;--ts:40%;--tl:17%;--cs:#7aa7ff;--ca:#ff9a62;--cv:#5fd493;--cn:#ff7a70;--cx:#c79bff}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+:root{--wm:#d98a00}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--wm:#f2b84b}}
+:root[data-theme="dark"]{--wm:#f2b84b}
+/* Chuyển sáng/tối mượt */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.8s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.tt,.tt *,.tt *::before,.tt *::after{transition:background-color .7s ease,color .7s ease,border-color .7s ease,fill .7s ease,stroke .7s ease,box-shadow .7s ease !important}

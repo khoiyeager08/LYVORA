@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "app": "LYVORA",
+  "version": "1.30.0",
+  "dataVersion": "1.0.0",
+  "levels": {
+    "2": {
+      "units": "data/level2/units.json",
+      "questions": "data/level2/questions.json",
+      "vocab": "data/level2/vocab.json",
+      "grammar": "data/level2/grammar.json"
+    }
+  },
+  "css": [
+    "css/foundation/fonts.css",
+    "css/foundation/theme.css",
+    "css/foundation/base.css",
+    "css/pages/quiz.css",
+    "css/pages/reference.css",
+    "css/layout/shell.css",
+    "css/pages/home.css",
+    "css/learning/vocab-practice.css",
+    "css/learning/flashcard.css",
+    "css/learning/weakness.css",
+    "css/personal/time.css",
+    "css/personal/notes.css",
+    "css/personal/planner.css",
+    "css/personal/timetable.css",
+    "css/personal/profile.css",
+    "css/personal/motion.css",
+    "css/layout/updater.css"
+  ],
+  "scripts": [
+    "js/core/vocab-service.js",
+    "js/app/data-init.js",
+    "js/core/config.js",
+    "js/core/store.js",
+    "js/core/utils.js",
+    "js/core/question-builder.js",
+    "js/core/state.js",
+    "js/ui/sound.js",
+    "js/ui/theme.js",
+    "js/profile/profile.js",
+    "js/profile/achievements.js",
+    "js/statistics/time.js",
+    "js/statistics/weekly.js",
+    "js/ui/components.js",
+    "js/features/dashboard/hub.js",
+    "js/features/practice/engine.js",
+    "js/features/dashboard/home.js",
+    "js/features/reference/reference.js",
+    "js/features/notes/test-notes.js",
+    "js/features/practice/view.js",
+    "js/features/vocabulary/practice.js",
+    "js/features/vocabulary/import.js",
+    "js/features/flashcard/flashcard.js",
+    "js/features/vocabulary/dictionary.js",
+    "js/features/notes/notes.js",
+    "js/features/planner/planner.js",
+    "js/features/planner/timetable.js",
+    "js/statistics/radar.js",
+    "js/features/weakness/weakness.js",
+    "js/ui/motion.js",
+    "js/app/main.js",
+    "js/app/updater.js"
+  ],
+  "levelInfo": {
+    "2": {
+      "name": "Top Notch 1",
+      "sub": "Unit 1–10",
+      "hue": 250
+    }
+  }
+}

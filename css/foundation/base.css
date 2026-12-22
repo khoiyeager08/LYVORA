@@ -1,0 +1,27 @@
+/* Nền tảng: reset, bố cục, nút, pill, lưới */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.hc{--ac:hsl(var(--h) var(--as) var(--al));--tn:hsl(var(--h) var(--ts) var(--tl))}
+.w{max-width:1500px;margin:0 auto;padding:24px clamp(16px,4vw,56px) 56px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:18px}
+.br{font:700 2rem/1.1 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(90deg,var(--pri),var(--pri2),#e11d78);-webkit-background-clip:text;background-clip:text;color:transparent}
+.br small{display:block;margin-top:6px;font:500 .85rem/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mut);-webkit-text-fill-color:var(--mut)}
+.st{display:flex;gap:10px;flex-wrap:wrap}
+.ch{border:1.5px solid color-mix(in srgb,var(--ac) 40%,var(--line));background:var(--tn);border-radius:999px;padding:5px 14px;font-size:.82rem;color:var(--mut)}.ch b{color:var(--ac);margin-left:7px;font-weight:700}
+h2{font:700 1.5rem/1.3 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:.2em 0 .5em}
+h3{font:600 1.05rem/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.sub{margin-top:22px}
+.c{border:1px solid var(--line);border-radius:14px;padding:22px;margin:14px 0;background:var(--bg);box-shadow:0 1px 2px rgba(20,24,60,.04)}
+.mut{color:var(--mut)}
+.b{background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--onp);border:0;border-radius:10px;padding:12px 24px;font:600 .95rem "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.b:hover:not(:disabled){filter:brightness(1.08)}
+.b.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.b:disabled{opacity:.4;cursor:default}
+.lk{background:none;border:0;color:var(--pri);font:inherit;font-weight:500;font-size:.88rem;cursor:pointer;padding:4px 8px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pills button{border:1.5px solid color-mix(in srgb,var(--ac) 45%,var(--line));background:var(--tn);color:var(--ac);border-radius:999px;padding:7px 16px;font:inherit;font-weight:500;font-size:.88rem;cursor:pointer}
+.pills button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.g2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.g2.ref{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media(max-width:960px){.g2,.g2.ref{grid-template-columns:1fr;gap:8px}}

@@ -1,0 +1,12 @@
+{
+  "data/level2/units.json": "b97cc20bd4a9f6078817e02096702094b2b0070af19052c65965159b9b80b660",
+  "data/level2/questions.json": "9d7b1aeccae18808416ed485c623daf0e344e23bc93d9fc490b2046197806b0c",
+  "data/level2/vocab.json": "663d4767c1d712c680fb5e4ef1ef6aae3ac24cea6053184b9ceb7bf64336dae1",
+  "data/level2/grammar.json": "cb491bec77ceb25736125e75857272240acd95f913fe8d6dc0042ba31e274f94",
+  "js/core/store.js": "67e1534bb084e938bba382c4a828abcde2fa39f54fd675c82c8bed661ae8d608",
+  "js/core/state.js": "9f6d566d8472f73913ff95e3101f3234edce7116aea11ff06ce0b9d528358700",
+  "js/core/question-builder.js": "0822c2656fe8d1fd2ec63129a17ac0ec4add22cfcb2bb8c70333f5ee1c2945f1",
+  "js/ui/achievements.js": "9c29ffe22695690f84cd90168a9d33807c887813d54e158caa6ffbf8a04aa066",
+  "js/views/flashcard.js": "23cbfd71e8fc7c554fcd80e77ed1037c38288e6a84b57f3df62716087fc8bd6e",
+  "js/quiz/engine.js": "04659bc888aa764a69d5bfc5ec8c570ee7614bccc144ce0acf6a531b91981772"
+}

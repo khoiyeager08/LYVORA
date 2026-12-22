@@ -1,0 +1,68 @@
+/* Khung trang: logo, header, thanh menu, hộp thoại */
+.sro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lgi{display:inline-block;background:var(--logo) center/contain no-repeat;flex:none}
+header{align-items:center}
+.lg{display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px;border-radius:14px}
+.lg .lgi{width:48px;height:48px}
+.wm{display:block;font:800 1.7rem/1 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.14em;background:linear-gradient(90deg,#5b45f0,#6d7cff 55%,#22b8e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg small{display:block;margin-top:6px;font:600 .66rem/1 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.2em;color:var(--mut)}
+.hr{display:flex;align-items:center;gap:10px}
+.ic,.me{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;font:inherit;cursor:pointer}
+.ic{width:40px;height:40px;font-size:1rem}
+.me{display:flex;align-items:center;gap:9px;padding:5px 16px 5px 5px;font-weight:600;font-size:.92rem}
+.me span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--pri),#22b8e8);color:#fff;font-style:normal;font-size:.85rem}
+.md[hidden]{display:none}
+.md{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(5,5,34,.82);backdrop-filter:blur(10px)}
+.mc{width:min(440px,100%);text-align:center;padding:34px 28px;border-radius:24px;background:var(--bg);border:1px solid var(--line);box-shadow:0 30px 80px rgba(60,40,200,.4)}
+.mc .lgi{width:84px;height:84px}
+.mc h2{font-size:1.3rem;margin:14px 0 18px}
+.mc input{width:100%;font:inherit;font-size:1.05rem;text-align:center;padding:13px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:14px}
+.mc input.er{border-color:var(--no)}
+.mc .b{width:100%}
+
+/* ===== Bố cục dashboard: thanh menu bên trái ===== */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:6px;padding:22px 14px;background:var(--hcd);border-right:1px solid var(--line);overflow-y:auto;z-index:5}
+aside .lg{padding:0 8px 18px;gap:10px}aside .lg .lgi{width:40px;height:40px}
+aside .wm{font-size:1.2rem;letter-spacing:.1em}aside .lg small{font-size:.5rem;letter-spacing:.04em;white-space:nowrap}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;align-items:center;gap:12px;border:0;border-radius:999px;background:none;color:var(--mut);padding:10px 16px;font:inherit;font-weight:500;font-size:.95rem;text-align:left;cursor:pointer}
+nav button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{background:var(--hpg);color:var(--ink)}
+nav button.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--onp);font-weight:600}
+.top-logo{display:none}
+.app>.w{width:100%;max-width:1320px}
+header{justify-content:flex-end}
+@media(max-width:760px){
+ .app{grid-template-columns:1fr}
+ aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line)}
+ .side-logo{display:none}.top-logo{display:flex}.top-logo .lgi{width:40px;height:40px}.top-logo .wm{font-size:1.25rem}.top-logo small{display:none}
+ header{justify-content:space-between}
+ nav{flex-direction:row;width:100%;gap:2px}
+ nav button{flex:1;min-width:0;flex-direction:column;gap:3px;padding:7px 0;border-radius:12px;font-size:.62rem;text-align:center;justify-content:center}
+ .app>.w{padding-bottom:96px}
+}
+
+/* Tên, âm thanh, giao diện: cố định ở góc dưới trái thanh menu (máy tính); trên điện thoại vẫn ở đầu trang */
+@media(min-width:761px){
+ header{padding-bottom:0}
+ .hr{position:fixed;left:14px;bottom:14px;width:204px;z-index:6;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line);background:var(--hcd)}
+ .hr .me{order:-1;flex:1 1 100%;justify-content:flex-start;gap:8px;padding:4px 12px 4px 4px;height:38px;font-size:.88rem;background:var(--soft)}
+ .hr .me i{width:28px;height:28px;font-size:.8rem}
+ .hr .ic{flex:1;width:auto;height:36px;font-size:.92rem;background:var(--soft)}
+ .hubv .hr .me,.hubv .hr .ic,.qv .hr .me,.qv .hr .ic{background:var(--hpg)}
+ .app>.w{padding-top:28px}
+}
+
+/* Nút X đóng hộp thoại: luôn nằm ở góc trên bên phải, không bị cuộn mất */
+.mc-x{position:sticky;top:0;z-index:3;display:grid;place-items:center;width:36px;height:36px;margin:0 0 -36px auto;border:0;border-radius:50%;background:var(--soft);color:var(--mut);font-size:1rem;cursor:pointer}
+.mc-x:hover{background:color-mix(in srgb,var(--no) 14%,var(--bg));color:var(--no)}
+.mc.wide h2{padding:0 40px}
+
+/* Thanh cuộn của hộp thoại: mảnh, nền trong suốt và thụt vào khỏi góc bo để không phá đường viền */
+.mc.wide::-webkit-scrollbar{width:12px}
+.mc.wide::-webkit-scrollbar-track{background:transparent;margin:24px 0}
+.mc.wide::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mut) 40%,transparent);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+.mc.wide::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--mut) 65%,transparent);background-clip:padding-box}
+@supports not selector(::-webkit-scrollbar){.mc.wide{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 40%,transparent) transparent}}

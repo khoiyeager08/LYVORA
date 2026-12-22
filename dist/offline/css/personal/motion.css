@@ -1,0 +1,36 @@
+/* ===== Chuyển động: chỉ opacity và transform (riêng vòng tròn dùng --m), 150–600ms ===== */
+@property --m{syntax:"<number>";inherits:true;initial-value:0}
+.sx-t b,.qh-m,.lf span{font-variant-numeric:tabular-nums}
+.sx[data-fl=risk] .sx-i svg,.pf-t[data-fl=risk] .pf-ti svg{opacity:.55}
+.pf-sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.95rem}
+.pf-sw input{width:18px;height:18px;accent-color:var(--pri)}
+@media(prefers-reduced-motion:no-preference){
+/* 1. Chuyển trang mềm */
+@keyframes pgIn{from{opacity:0;transform:translateY(8px)}}
+.pg-in{animation:pgIn .18s ease-out}
+/* 2. Thanh tiến độ và vòng tròn chạy từ 0 (chỉ khi mới vào trang) */
+@keyframes barIn{from{transform:scaleX(0)}}
+@keyframes ringIn{from{--m:0}}
+.mo-run .rail i,.mo-run .sx-bar i,.mo-run .pf-bar i{transform-origin:left center;animation:barIn .6s cubic-bezier(.2,.8,.2,1) .08s both}
+.mo-run .ring{animation:ringIn .6s cubic-bezier(.2,.8,.2,1) .08s both}
+/* 3. Thẻ trang chủ hiện lần lượt (40ms/thẻ), chỉ lần vào đầu tiên; --i do motion.js gắn */
+@keyframes stIn{from{opacity:0;transform:translateY(10px)}}
+.mo-st>.d-top,.mo-st>.wkw,.mo-st>.sxs>.sx,.mo-st>.d-card,.mo-st>.d-cols>.d-card,.mo-st>.d-cols>.d-side>.d-card{animation:stIn .26s ease-out calc(var(--i,0)*40ms) backwards}
+.mo-late .rail i,.mo-late .sx-bar i,.mo-late .pf-bar i,.mo-late .ring{animation-delay:.2s}
+/* 5. Câu đúng/sai: vòng sáng lan quanh đáp án đúng; chọn sai thì đáp án đúng chớp sáng.
+   Chỉ chạy ở lần vẽ ngay sau khi chọn (.ops.fx), chỉ opacity và transform. */
+@keyframes opRing{from{opacity:.65;transform:scale(1)}to{opacity:0;transform:scale(1.045,1.32)}}
+@keyframes opFlash{0%,100%{opacity:0}35%{opacity:.4}65%{opacity:.12}82%{opacity:.34}}
+.ops.fx .op.ok{isolation:isolate}
+.ops.fx .op.ok::after,.ops.fx .op.ok::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.ops.fx .op.ok::after{border:2px solid var(--ok);animation:opRing .6s ease-out .05s both}
+.ops.fx .op.ok.miss::after{animation-delay:.3s}
+.ops.fx .op.ok.miss::before{z-index:-1;background:var(--ok);animation:opFlash .9s ease-in-out .3s both}
+/* 6. Ngọn lửa chuỗi ngày */
+@keyframes flFlick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.07,1.12) rotate(-3deg)}62%{transform:scale(.97,1.04) rotate(2deg)}}
+@keyframes flDim{0%,100%{opacity:.7}50%{opacity:.3}}
+.sx[data-fl=on] .sx-i svg,.pf-t[data-fl=on] .pf-ti svg{transform-origin:50% 88%;animation:flFlick 2.6s ease-in-out infinite}
+.sx[data-fl=risk] .sx-i svg,.pf-t[data-fl=risk] .pf-ti svg{animation:flDim 3.2s ease-in-out infinite}
+}
+/* Công tắc "Giảm hiệu ứng" trong Hồ sơ */
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}
