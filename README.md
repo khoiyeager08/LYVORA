@@ -2,6 +2,8 @@
 
 **Learn smart. Grow further.** · Học tiếng Anh ngay trên trình duyệt.
 
+**Website:** https://khoiyeager08.github.io/LYVORA/
+
 [Introduction](#introduction--giới-thiệu) · [Features](#features--tính-năng) · [Screenshots](#screenshots--ảnh-màn-hình) · [Getting Started](#getting-started--bắt-đầu) · [Download](#download--tải-về) · [Installation](#installation--cài-đặt) · [Update](#update-guide--cập-nhật) · [Privacy](#data--privacy--dữ-liệu-và-quyền-riêng-tư) · [Developers](#developer-guide--dành-cho-lập-trình-viên) · [Roadmap](#roadmap--lộ-trình) · [Changelog](#changelog--lịch-sử-thay-đổi) · [Support](#support--hỗ-trợ)
 
 ## Introduction / Giới thiệu
@@ -46,6 +48,8 @@ The folder build is offline after it has been copied to the device. The app does
 
 Packaged versions are published on the [Releases page](https://github.com/khoiyeager08/LYVORA/releases). Các bản đóng gói nằm ở trang Releases.
 
+**Windows:** download `LYVORA_v1.30.0_Setup.exe` from the Releases page. The installer is not code-signed, so Windows may show a warning. The installed app keeps its own progress and does not update itself. Bộ cài chưa ký số nên Windows có thể cảnh báo; app lưu tiến độ riêng và không tự cập nhật.
+
 | | Single HTML | Folder Offline |
 |---|---|---|
 | Location / Vị trí | [`dist/lyvora_single.html`](dist/lyvora_single.html) | `dist/offline/` |
@@ -58,7 +62,7 @@ To download the single file from this repository, open it and click **Download r
 
 ## Installation / Cài đặt
 
-No installer is required. Không cần cài đặt ứng dụng.
+The website and both offline versions need no installer. Website và hai bản offline không cần cài đặt.
 
 1. **Single HTML:** save the file in a fixed folder and open it. Lưu file vào một thư mục cố định rồi mở.
 2. **Folder Offline:** extract the whole ZIP, go to `dist/offline/`, then run `serve.bat` or `sh serve.sh`. Giải nén toàn bộ ZIP rồi chạy trong thư mục đó.
