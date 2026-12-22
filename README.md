@@ -177,7 +177,7 @@ python tools/build_single.py
 6. Test `dist/offline/index.html` using `dist/offline/serve.bat` / `serve.sh`, and open `dist/lyvora_single.html` directly.
 7. Publish the contents of `dist/offline/` as the folder/web build, and attach the ZIP from `releases/` as the downloadable source release. Keep the prior release available for rollback.
 
-For GitHub Pages, this repository publishes from the root of the `main` branch. The root `index.html` needs `assets/`, `css/`, `data/`, `js/`, `registry.json` and `version.json` beside it. The single HTML is an independent alternative.
+For GitHub Pages, `.github/workflows/pages.yml` publishes `dist/offline/` on every push to `main`. Run the build before pushing source changes; the workflow stops if `dist/offline/` is out of date.
 
 ### User data and compatibility
 
