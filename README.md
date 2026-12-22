@@ -1,8 +1,40 @@
 # LYVORA — Offline English Learning
 
-LYVORA remains a plain HTML, CSS, JavaScript and JSON application. No framework, Node.js runtime, database, hosted service or paid dependency is required to develop or use it.
+**Learn smart. Grow further.** · Học tiếng Anh ngay trên trình duyệt.
 
-## Run the application
+[Introduction](#introduction--giới-thiệu) · [Features](#features--tính-năng) · [Screenshots](#screenshots--ảnh-màn-hình) · [Getting Started](#getting-started--bắt-đầu) · [Download](#download--tải-về) · [Installation](#installation--cài-đặt) · [Update](#update-guide--cập-nhật) · [Privacy](#data--privacy--dữ-liệu-và-quyền-riêng-tư) · [Developers](#developer-guide--dành-cho-lập-trình-viên) · [Roadmap](#roadmap--lộ-trình) · [Changelog](#changelog--lịch-sử-thay-đổi) · [Support](#support--hỗ-trợ)
+
+## Introduction / Giới thiệu
+
+LYVORA is an English learning app for Vietnamese speakers, built with plain HTML, CSS, JavaScript and JSON. The interface is in Vietnamese. No account is needed. Version **1.30.0** includes **Level 2 (Units 1–10)**.
+
+LYVORA là ứng dụng học tiếng Anh cho người Việt, giao diện tiếng Việt, không cần tài khoản. Phiên bản **1.30.0** có nội dung **Level 2 (Unit 1–10)**. Level 3–6 chưa có nội dung.
+
+## Features / Tính năng
+
+- **Practice / Luyện tập:** 500 questions with explanations, filtered by Unit and type. 500 câu có giải thích, lọc theo Unit và dạng bài.
+- **Mock test / Thi thử:** timed tests with a review of your answers. Làm bài tính giờ và xem lại đáp án.
+- **Reference / Tra cứu:** grammar, vocabulary and quick dictionary search. Ngữ pháp, từ vựng và tra từ nhanh.
+- **Vocabulary / Từ vựng:** typing practice and importing your own word lists (`.txt`, `.csv`, `.tsv`). Luyện gõ từ và tự nhập danh sách từ.
+- **Flashcards:** spaced repetition with 5 Leitner boxes. Lặp lại ngắt quãng với 5 ngăn Leitner.
+- **Planner / Lịch học:** study plan and weekly timetable. Lịch học và thời khóa biểu tuần.
+- **Notes / Sổ tay:** your notes and missed questions. Ghi chú và câu đã sai.
+- **Progress / Tiến độ:** weak areas, study time, streak, XP and achievements. Điểm yếu, thời gian học, chuỗi ngày, XP và thành tựu.
+- **Personal / Cá nhân:** light and dark themes, profile, progress backup and restore. Giao diện sáng và tối, hồ sơ, sao lưu và khôi phục.
+
+## Screenshots / Ảnh màn hình
+
+| Home / Trang chủ | Practice / Luyện tập |
+|---|---|
+| ![Home screen](docs/screenshots/home.png) | ![Practice setup](docs/screenshots/practice.png) |
+| **Flashcard** | **Reference / Tra cứu** |
+| ![Flashcard setup](docs/screenshots/flashcard.png) | ![Grammar and vocabulary](docs/screenshots/reference.png) |
+
+## Getting Started / Bắt đầu
+
+Nhanh nhất: tải `lyvora_single.html` và mở bằng trình duyệt. Muốn chạy bản thư mục, dùng `serve.bat` (Windows, cần Python 3) hoặc `sh serve.sh` (macOS / Linux).
+
+### Run the application
 
 - **Windows:** double-click `serve.bat` (requires Python 3 installed). It starts a local-only static server and opens the browser.
 - **macOS / Linux:** run `sh serve.sh`, then open `http://localhost:8000`.
@@ -10,7 +42,49 @@ LYVORA remains a plain HTML, CSS, JavaScript and JSON application. No framework,
 
 The folder build is offline after it has been copied to the device. The app does not need Internet access to run. The app bundles the Be Vietnam Pro font locally (`assets/fonts/`, SIL OFL), so no Internet request is needed.
 
-## Project structure
+## Download / Tải về
+
+Packaged versions are published on the [Releases page](https://github.com/khoiyeager08/LYVORA/releases). Các bản đóng gói nằm ở trang Releases.
+
+| | Single HTML | Folder Offline |
+|---|---|---|
+| Location / Vị trí | [`dist/lyvora_single.html`](dist/lyvora_single.html) | `dist/offline/` |
+| Contents / Gồm | One file / Một file | Many files and folders / Nhiều file, thư mục |
+| How to open / Cách mở | Open in a browser / Mở trực tiếp | Local server: `serve.bat` or `serve.sh` / Cần máy chủ cục bộ |
+| Python | Not needed / Không cần | Python 3 |
+| Update notice / Báo bản mới | No / Không | When served over HTTP / Có khi chạy qua HTTP |
+
+To download the single file from this repository, open it and click **Download raw file**. Mở file rồi bấm **Download raw file** để tải.
+
+## Installation / Cài đặt
+
+No installer is required. Không cần cài đặt ứng dụng.
+
+1. **Single HTML:** save the file in a fixed folder and open it. Lưu file vào một thư mục cố định rồi mở.
+2. **Folder Offline:** extract the whole ZIP, go to `dist/offline/`, then run `serve.bat` or `sh serve.sh`. Giải nén toàn bộ ZIP rồi chạy trong thư mục đó.
+
+## Update Guide / Cập nhật
+
+1. **Back up first:** open your profile and choose **Sao lưu tiến độ (tải file)**. Sao lưu tiến độ trước.
+2. Download the new version and keep the previous one. Tải bản mới, giữ lại bản cũ.
+3. Open it in the same browser. If your progress is missing, use **Khôi phục tiến độ từ file**. Nếu không thấy tiến độ, khôi phục từ file.
+
+When the app is served over HTTP and a newer version is available, it offers to reload. It does not update downloaded copies. Khi chạy qua HTTP, ứng dụng sẽ mời tải lại nếu có bản mới; bản đã tải về máy không tự cập nhật.
+
+## Data & Privacy / Dữ liệu và quyền riêng tư
+
+- Progress, notes and profile data are stored in your browser (`localStorage`). Dữ liệu học lưu trong trình duyệt của bạn.
+- The app code has no sign-in, analytics or upload of your data. It requests only its own files. Mã ứng dụng không có đăng nhập, theo dõi hay gửi dữ liệu học đi.
+- Pronunciation uses the browser's speech engine; some browser voices may work online. Phát âm dùng giọng đọc của trình duyệt, một số giọng có thể cần mạng.
+- Data does not sync between devices. Different addresses may have separate storage. Không đồng bộ giữa các thiết bị; mỗi địa chỉ có thể lưu riêng.
+- Clearing browser data deletes progress, so keep a backup file. Xóa dữ liệu trình duyệt sẽ mất tiến độ.
+- A hosted copy is subject to the hosting provider's own logging and policies. Bản chạy trên web còn theo chính sách của nhà cung cấp máy chủ.
+
+## Developer Guide / Dành cho lập trình viên
+
+Đọc kỹ phần dữ liệu và tương thích trước khi sửa mã, để không làm mất tiến độ của người học.
+
+### Project structure
 
 ```text
 LYVORA/
@@ -41,7 +115,7 @@ LYVORA/
 └── index.html
 ```
 
-## Registry and resource loading
+### Registry and resource loading
 
 `registry.json` is the one place to maintain the resource list (it is not a PWA web app manifest). The old `manifest.json` is kept temporarily for cached older `boot.js` and is no longer read by the app or tools; it can be deleted once the new release is confirmed.
 
@@ -52,7 +126,7 @@ LYVORA/
 
 `index.html` does not duplicate the CSS or JS lists. `js/app/boot.js` reads the registry, loads CSS, fetches level data, then loads JavaScript sequentially. Preserve the script order when editing it; `tools/validate_project.py` checks required startup dependencies and missing paths.
 
-## Editing learning data
+### Editing learning data
 
 Current Level 2 data is kept in its original format and location:
 
@@ -65,7 +139,7 @@ Do not rename JSON properties, reorder question fields, change question text/opt
 
 When preparing another level, place its four JSON files under `data/levelN/` and register the paths in `registry.json`. Important: the present learning UI/data initializer is still explicitly wired to Level 2; registering a folder alone does not activate a new selectable level. Extend the level-selection/data binding logic as a separately tested change before publishing another level.
 
-## Validate and release
+### Validate and release
 
 Requirements for the build computer: Python 3. No third-party Python package is needed. Node.js is optional and used only for additional JavaScript syntax checks in `tests/run_tests.py`.
 
@@ -93,7 +167,7 @@ python tests/run_tests.py
 python tools/build_single.py
 ```
 
-## Updating the application
+### Updating the application
 
 1. Make a copy of the current project folder and retain the previous release ZIP.
 2. Edit code/data. Add or remove resource paths only in `registry.json`.
@@ -103,24 +177,36 @@ python tools/build_single.py
 6. Test `dist/offline/index.html` using `dist/offline/serve.bat` / `serve.sh`, and open `dist/lyvora_single.html` directly.
 7. Publish the contents of `dist/offline/` as the folder/web build, and attach the ZIP from `releases/` as the downloadable source release. Keep the prior release available for rollback.
 
-For a static GitHub Pages deployment, upload the **contents** of `dist/offline/` to the published branch/folder. Do not upload only `index.html`; the folder build needs `assets/`, `css/`, `data/`, `js/`, `registry.json` and `version.json` beside it. The single HTML is an independent alternative.
+For GitHub Pages, this repository publishes from the root of the `main` branch. The root `index.html` needs `assets/`, `css/`, `data/`, `js/`, `registry.json` and `version.json` beside it. The single HTML is an independent alternative.
 
-## User data and compatibility
+### User data and compatibility
 
 - Data version 2 lives in **`lyvora2`** as `{v, src, study, game}`. `lyvora1`, `lingora1` and `tn1v3` are read once for migration and never modified.
 - Migration: validate → back up to `lyvora_backup_v1_<time>` → convert and compare → write `lyvora2` → read back. On any failure the app becomes read-only and old data is left as is.
 - Exported backup files keep the flat v1 format. Rolling back to an older app shows the pre-migration snapshot; progress made there is not merged after upgrading again.
 - For the next version: raise `Store.VERSION`, add a tested migration that backs up `lyvora2` first, and keep the read-only fallback.
 
-## Levels and update notice
+### Levels and update notice
 
 - To add a level: put its four JSON files in `data/levelN/`, then register them under `levels` and add `levelInfo.N` (`name`, `sub`, `hue`) in `registry.json`.
 - To publish an update: raise `registry.json` → `version`, add a `## [x.y.z] - date` entry to `CHANGELOG.md`, run the build and upload `dist/offline/`. `updater.js` compares the server `version.json` and offers a reload; it is disabled on `file://`.
 
-## Automated regression guard
+### Automated regression guard
 
 `tests/baseline_integrity.json` records SHA-256 fingerprints of the four original Level 2 JSON files and critical persistence/XP/question/Leitner logic. `tests/run_tests.py` verifies those exact files still match the original archive and checks JavaScript syntax when Node.js is available. This does not replace interactive browser QA; navigation, localStorage behavior, import/export, offline behavior and responsive layout still require manual browser testing before calling a release fully verified.
 
-## Source archive file mapping
+### Source archive file mapping
 
 See `FILE_MAP.md` for the old → new path mapping. Existing logic was moved to its new location; it was not replaced by empty modules.
+
+## Roadmap / Lộ trình
+
+There is no dated roadmap yet. Level 2 is currently the only level with content. Chưa có lộ trình kèm thời hạn; hiện chỉ Level 2 có nội dung.
+
+## Changelog / Lịch sử thay đổi
+
+See / Xem [CHANGELOG.md](CHANGELOG.md).
+
+## Support / Hỗ trợ
+
+Report bugs or ask questions in [GitHub Issues](https://github.com/khoiyeager08/LYVORA/issues). Include your browser, app version and steps to reproduce. Do not attach your progress backup, as it contains personal notes. Báo lỗi tại Issues, ghi rõ trình duyệt, phiên bản và cách tái hiện; đừng đính kèm file sao lưu cá nhân.
