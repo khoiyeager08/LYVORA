@@ -4,7 +4,14 @@
 
 **Website:** https://khoiyeager08.github.io/LYVORA/
 
-[Introduction](#introduction--giới-thiệu) · [Features](#features--tính-năng) · [Screenshots](#screenshots--ảnh-màn-hình) · [Getting Started](#getting-started--bắt-đầu) · [Download](#download--tải-về) · [Installation](#installation--cài-đặt) · [Update](#update-guide--cập-nhật) · [Privacy](#data--privacy--dữ-liệu-và-quyền-riêng-tư) · [Developers](#developer-guide--dành-cho-lập-trình-viên) · [Roadmap](#roadmap--lộ-trình) · [Changelog](#changelog--lịch-sử-thay-đổi) · [Support](#support--hỗ-trợ)
+[Trailer](#trailer) · [Introduction](#introduction--giới-thiệu) · [Features](#features--tính-năng) · [Screenshots](#screenshots--ảnh-màn-hình) · [Getting Started](#getting-started--bắt-đầu) · [Download](#download--tải-về) · [Installation](#installation--cài-đặt) · [Update](#update-guide--cập-nhật) · [Privacy](#data--privacy--dữ-liệu-và-quyền-riêng-tư) · [Developers](#developer-guide--dành-cho-lập-trình-viên) · [Roadmap](#roadmap--lộ-trình) · [Changelog](#changelog--lịch-sử-thay-đổi) · [Support](#support--hỗ-trợ)
+
+## Trailer
+
+<p align="center">
+  <a href="https://github.com/khoiyeager08/LYVORA/blob/main/docs/media/lyvora-trailer.mp4"><img src="docs/media/lyvora-trailer.gif" width="100%" alt="LYVORA trailer: học từ vựng trên web, rồi mang từ đó vào game VOIDRA"></a>
+</p>
+<p align="center"><b><a href="https://github.com/khoiyeager08/LYVORA/blob/main/docs/media/lyvora-trailer.mp4">▶ Watch the trailer / Xem trailer (61s, có tiếng)</a></b><br><sub>⚠️ Contains flashing lights / Có ánh sáng nhấp nháy</sub></p>
 
 ## Introduction / Giới thiệu
 
@@ -50,7 +57,7 @@ The folder build is offline after it has been copied to the device. The app does
 
 Packaged versions are published on the [Releases page](https://github.com/khoiyeager08/LYVORA/releases). Các bản đóng gói nằm ở trang Releases.
 
-**Windows:** download the latest `LYVORA_v…_Setup.exe` from the Releases page. The installer is not code-signed, so Windows may show a warning. The installed app keeps its own progress and does not update itself. Bộ cài chưa ký số nên Windows có thể cảnh báo; app lưu tiến độ riêng và không tự cập nhật.
+**Windows:** download the latest `LYVORA_v1.31.1_Setup.exe` from the Releases page. The installer is not code-signed, so Windows may show a warning. The installed app keeps its own progress and does not update itself. Bộ cài chưa ký số nên Windows có thể cảnh báo; app lưu tiến độ riêng và không tự cập nhật.
 
 | | Single HTML | Folder Offline |
 |---|---|---|
