@@ -8,9 +8,9 @@
 
 ## Introduction / Giới thiệu
 
-LYVORA is an English learning app for Vietnamese speakers, built with plain HTML, CSS, JavaScript and JSON. The interface is in Vietnamese. No account is needed. Version **1.31.0** includes **Level 2 (Units 1–10)**.
+LYVORA is an English learning app for Vietnamese speakers, built with plain HTML, CSS, JavaScript and JSON. The interface is in Vietnamese. No account is needed. Version **1.31.1** includes **Level 2 (Units 1–10)**.
 
-LYVORA là ứng dụng học tiếng Anh cho người Việt, giao diện tiếng Việt, không cần tài khoản. Phiên bản **1.31.0** có nội dung **Level 2 (Unit 1–10)**. Level 3–6 chưa có nội dung.
+LYVORA là ứng dụng học tiếng Anh cho người Việt, giao diện tiếng Việt, không cần tài khoản. Phiên bản **1.31.1** có nội dung **Level 2 (Unit 1–10)**. Level 3–6 chưa có nội dung.
 
 ## Features / Tính năng
 
@@ -50,7 +50,7 @@ The folder build is offline after it has been copied to the device. The app does
 
 Packaged versions are published on the [Releases page](https://github.com/khoiyeager08/LYVORA/releases). Các bản đóng gói nằm ở trang Releases.
 
-**Windows:** download `LYVORA_v1.31.0_Setup.exe` from the Releases page. The installer is not code-signed, so Windows may show a warning. The installed app keeps its own progress and does not update itself. Bộ cài chưa ký số nên Windows có thể cảnh báo; app lưu tiến độ riêng và không tự cập nhật.
+**Windows:** download the latest `LYVORA_v…_Setup.exe` from the Releases page. The installer is not code-signed, so Windows may show a warning. The installed app keeps its own progress and does not update itself. Bộ cài chưa ký số nên Windows có thể cảnh báo; app lưu tiến độ riêng và không tự cập nhật.
 
 | | Single HTML | Folder Offline |
 |---|---|---|
@@ -207,7 +207,7 @@ For GitHub Pages, `.github/workflows/pages.yml` publishes `dist/offline/` on eve
 
 ### Browser tests
 
-`python tests/browser_test.py [old dist/offline folder] [screenshot folder]` runs the real site and game in Chromium (needs `pip install playwright` and `playwright install chromium`). Pass the previous release's `dist/offline` to also test upgrading existing progress. The game has its own suite: `node games/voidra/tests/run.js`.
+`python tests/browser_test.py [old dist/offline folder] [screenshot folder]` runs the real site and game in Chromium (needs `pip install playwright` and `playwright install chromium`). Pass the previous release's `dist/offline` to also test upgrading existing progress. The game has its own suite: `node tests/voidra/run.js`.
 
 ### Source archive file mapping
 

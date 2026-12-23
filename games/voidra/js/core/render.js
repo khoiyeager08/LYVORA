@@ -129,7 +129,7 @@ function draw(){
     if(G.shield>0)bar('🛡 Khiên '+G.shield.toFixed(1)+'s','#9ffbee','rgba(90,255,230,.7)',G.shield,8)}
   if(G&&G.ab)ABL.draw();MX.flash();if(G&&G.white>0){ctx.fillStyle=`rgba(255,240,200,${G.white*.6})`;ctx.fillRect(0,0,W,H)}
   if(pu)PUP.hud(ctx);
-  BFX.draw(ctx);ULTRA.drawOmen(ctx);
+  BFX.draw(ctx);OMEN.draw(ctx);
   ctx.textAlign='center';for(const f of FT){ctx.globalAlpha=Math.min(1,f.l);ctx.fillStyle=f.c;ctx.font='800 24px "Be Vietnam Pro",sans-serif';ctx.fillText(f.t,f.x,f.y)}ctx.globalAlpha=1;
   if(G&&G.entr){ENTR.draw(ctx,SV.ship,G.entr.t,{w:W,h:H,cx:W/2,cy:H*.42,S:1,home:{x:SH.x,y:SH.y-6,size:108}});
     ctx.textAlign='right';ctx.fillStyle='rgba(220,228,255,.6)';ctx.font='600 13px "Be Vietnam Pro",sans-serif';ctx.fillText('Enter / chạm để bỏ qua',W-16,22)}

@@ -10,7 +10,7 @@ function start(mode,diff){
   G={diff,xp0:SV.xp,missed:[],wrong:0,mode,wave:1,spawned:0,timer:0,state:'banner',bt:2.2,hearts:5,score:0,wfx:[],combo:0,kills:0,flash:0,rec:0,mz:0,pool,recent:[],toast:null,maxCombo:0,freeze:0,white:0,slow:0,reload:0,azf:0,bossId:1,tslow:0,shield:0};
   SH.y=WALL-36;M=[];B=[];P=[];RG=[];FT=[];BO=[];ZQ=[];MX.reset();BG=MAPS.create(mapFor(mode));inp.disabled=false;inp.placeholder='Gõ từ tiếng Anh rồi nhấn Enter';inp.value='';ov.classList.add('hide');$('ex').hidden=false;
   playing=true;inp.focus();last=performance.now();hud();ABL.start();
-  if((!TEST||FREE())&&ENTR.has(SV.ship)){G.entr={t:0};G.ab.appear=1;ENTR.sound(SV.ship)}if(TEST&&!FREE()){if(TEST.run==='conv'||TEST.run==='preview')VCON.start();else if(TEST.run==='vorath')VOR.begin(TEST.phase);else startBoss()}requestAnimationFrame(loop);
+  if((!TEST||FREE())&&ENTR.has(SV.ship)){G.entr={t:0};G.ab.appear=1;ENTR.sound(SV.ship)}if(TEST&&!FREE()){if(TEST.run==='conv'||TEST.run==='preview')VCON.start();else if(TEST.run==='end')VOR.finale();else if(TEST.run==='vorath')VOR.begin(TEST.phase);else startBoss()}requestAnimationFrame(loop);
 }
 // SV.map: '' = tự động (mỗi Unit một bản đồ, Tổng ôn ngẫu nhiên)
 function mapFor(mode){return MAPS.LIST.some(m=>m.id===SV.map)?SV.map:mode?MAPS.forUnit(mode):MAPS.random(BG&&BG.id)}
@@ -47,6 +47,7 @@ function finish(win){
   if(bs){const hp=Math.max(0,bs.hp),im=SPRD['b'+G.bossId];
     art=win?{img:im,tag:'ĐÃ HẠ GỤC',bn:bs.b.n}:{img:im,tag:'BOSS',bn:bs.b.n,hp};
     sub=win?'Bạn đã hạ <b>'+bs.b.n+'</b> · '+unit:'<b>'+bs.b.n+'</b> vẫn còn '+hp+' HP · '+unit}
+  else if(win){art={img:SPRD[SV.ship]||SPRD.yellow,tag:'HẠ ĐỦ 5 BOSS',bn:'Phong ấn chưa vỡ',own:true};sub='Bạn đã hạ cả <b>5 boss</b> · '+unit}
   else{art={img:SPRD[SV.ship]||SPRD.yellow,tag:'HẾT MÁU',bn:'Wave '+G.wave+(G.mode?'/'+WAVES:''),dim:true};sub='Hết máu ở <b>Wave '+G.wave+'</b> · '+unit}
   RZ.mode=G.mode;RZ.diff=G.diff;
   showResult({loot,win,sub,art,hearts:Math.max(0,G.hearts),stars:st,score:G.score,rec:newBest&&prev>0,combo:G.maxCombo,
@@ -60,10 +61,11 @@ function menu(){
   if(window.MENU){MENU.show();const k=rankOf(SV.xp);if(RK0!=null&&k>RK0)MENU.promoSeq(RK0,k)}
   RK0=null;
 }
-inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(playing&&G&&G.entr&&!nz(inp.value)){G.entr=null;return}if(playing&&G&&G.state==='conv'){inp.value='';VCON.skip();return}submit()});
+inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(playing&&G&&G.entr&&!nz(inp.value)){G.entr=null;return}if(playing&&G&&G.state==='conv'){inp.value='';VCON.skip();return}if(playing&&G&&G.state==='omen'){inp.value='';OMEN.skip();return}if(playing&&G&&G.boss&&G.boss.vo&&G.boss.dead>0&&!nz(inp.value)){VEND.skip();return}submit()});
 cv.addEventListener('pointerdown',()=>{if(playing&&G&&G.entr&&G.entr.t>.3)G.entr=null});
-$('ex').onclick=menu;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&playing)menu()});
+const quit=()=>{if(!VOR.leave()&&!OMEN.leave())menu()};
+$('ex').onclick=quit;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&playing)quit()});
 
 // ===== Vòng lặp =====
 function loop(t){
@@ -74,7 +76,7 @@ function loop(t){
   else if(G.state==='banner'){G.bt-=dt;if(G.bt<=0){G.state='play';G.spawned=0;G.timer=0}}
   else if(G.state==='boss')bossUpdate(dt*ABL.timeScale());
   else if(G.state==='conv')VCON.update(dt);
-  else if(G.state==='omen'){ULTRA.omen(dt);if(!playing)return}
+  else if(G.state==='omen'){OMEN.update(dt);if(!playing)return}
   else{
     if(!(G.freeze>0))G.timer-=dt*(G.tslow>0?.35:1);
     if(G.spawned<c.count&&G.timer<=0){spawnMeteor();G.timer=c.gap}
@@ -103,7 +105,7 @@ function loop(t){
     const tx=b.t.x,ty=b.t.y,dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy),s=1200*dt*(G.azf>0?0:G.slow>0?.5:1);
     aim=Math.atan2(dy,dx);b.a=aim;b.tr.push([b.x,b.y]);if(b.tr.length>8)b.tr.shift();
     if(d<=s+16){
-      B.splice(i,1);WPN.hit(G.wfx,SV.ship,tx,ty);if(b.t===G.boss){boom(tx,ty);bossHit();continue}const tg=b.t;if(tg.hp>1){shellBreak(tg,false);tg.lock=false;continue}M.splice(M.indexOf(tg),1);power(tg);ABL.onKill(tg);
+      B.splice(i,1);WPN.hit(G.wfx,SV.ship,tx,ty);if(b.t===G.boss){boom(tx,ty);bossHit();continue}const tg=b.t;if(tg.hp>1){shellBreak(tg,false);tg.lock=false;continue}M.splice(M.indexOf(tg),1);(G.said||(G.said=[])).push(tg.v.en);power(tg);ABL.onKill(tg);
       G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);const pts=10*mult();G.score+=pts;G.kills++;gainXP(pts);hud();
     }else{b.x+=dx/d*s;b.y+=dy/d*s}
   }

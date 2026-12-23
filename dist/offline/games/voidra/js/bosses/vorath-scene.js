@@ -1,4 +1,4 @@
-// ===== MÀN XUẤT HIỆN CỦA VORATH VÀ MÀN HẠ GỤC =====
+// ===== MÀN XUẤT HIỆN CỦA VORATH ===== (màn kết nằm ở vorath-end.js)
 // Một đồng hồ duy nhất (c.t) điều khiển cả hình, tiếng, rung và nhạc. Bảng EV bên dưới là nơi duy nhất phát tiếng.
 //   0 Hội tụ → 1 Không gian bất thường → 2 Dị tượng → 3 Tín hiệu (con mắt, bàn tay bắt 5 boss) → 4 Phá cổng → 5 Danh tính → 6 Vào trận
 const VCON=(()=>{
@@ -53,8 +53,7 @@ function update(dt){const p=c.t;c.t+=dt;const t=c.t;
   if(t>T.reveal-.7&&t<T.reveal)kick(3);
   if(t>=T.end){const only=c.only;c=null;SFX.duck(1,.1);if(only)done();else VOR.begin(1,true)}}
 // xem thử: hết cảnh thì hỏi xem lại hay thoát
-function done(){VOR.begin(1,true);draw();playing=false;ov.innerHTML='<div class="vpv"><h3>Hết màn xuất hiện</h3><button type="button" data-v="again">Xem lại</button><button type="button" data-v="exit">Thoát</button></div>';ov.classList.remove('hide');
-  ov.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ov.classList.add('hide');ov.innerHTML='';const v=b.dataset.v;if(v==='exit')menu();else xemVorath()})}
+const done=()=>{VOR.begin(1,true);replayDone('Hết màn xuất hiện',xemVorath)};
 const song=()=>{if(!c)return null;const t=c.t;return t<T.land?null:t<T.open-.5?'boss3':t<T.quiet-.6||t>T.sub&&t<T.out-.3?'omen':t<T.drop-.02?null:'vorath'};
 
 // ================= VẼ =================
@@ -211,25 +210,5 @@ function draw_(){const g=ctx,t=c?c.t:0;g.setTransform(DPR,0,0,DPR,0,0);g.imageSm
   if(c.seen&&t>.6&&t<T.out-.1){g.textAlign='right';g.font='600 13px '+VI;g.fillStyle='rgba(240,230,255,.6)';g.setTransform(DPR,0,0,DPR,0,0);g.fillText(t<T.pull[2]-.1?'Enter hoặc chạm để bỏ qua':'Enter hoặc chạm để vào trận',W-16,24)}
   if(G.white>0){g.fillStyle=`rgba(255,244,224,${Math.min(.6,G.white*.7)})`;g.fillRect(-60,-60,W+120,H+120)}g.restore()}
 
-// ================= HẠ GỤC =================
-// 5 linh hồn lần lượt giáng đòn → thân nứt sáng → mọi từ nó từng nuốt tuôn ra → hố đen sụp → bình minh
-function death(g,D,b,v){const t=tick;if(D<5.6){const k=seg(D,3.6,5.6),j=(Math.random()-.5)*(6+20*k);g.save();g.translate(450+j,300+j*.6);const z=1+.12*k;g.scale(z,z);g.translate(-450,-300);VOR.form(g,5,t);
-      // mặt nạ nổi lên trong con ngươi và nứt vỡ dần
-      VART.mask(g,450,300,lerp(.8,1.15,eo(seg(D,0,3))),t,{crack:cl(.3+D/4),open:.9,mouth:.4+.6*k,flash:b.flash,a:eo(seg(D,0,.7)),crown:lerp(1,1.35,k)});g.restore();
-      for(let i=0;i<5;i++){const at=.35+i*.62,u=(D-at)/.42,col=VOR.soulCol(i),a0=-Math.PI*.9+i*Math.PI*.45,x0=450+Math.cos(a0)*560,y0=300+Math.sin(a0)*400;if(u>=0&&u<1){const im=VOR.soulImg(i),x=lerp(x0,450,ei(u)),y=lerp(y0,300,ei(u));add(g,()=>{for(let q=0;q<9;q++){const w=ei(cl(u-q*.035));glow(g,lerp(x0,450,w),lerp(y0,300,w),70-q*6,col,.6-q*.05)}if(im){g.globalAlpha=.95;g.drawImage(im,x-im.width*.42,y-im.height*.42,im.width*.84,im.height*.84);g.globalAlpha=1}})}
-        const h=(D-at-.42)/.8;if(h>=0&&h<1)add(g,()=>{for(let q=0;q<4;q++)ring(g,450,300,eo(cl(h*1.3-q*.1))*(420+q*60),q%2?'255,255,255':col,20*(1-h),1-h);glow(g,450,300,340*(1-h)+40,col,1-h);const ang=a0+Math.PI;g.strokeStyle=`rgba(255,255,255,${1-h})`;g.lineWidth=16*(1-h);g.beginPath();g.moveTo(450-Math.cos(ang)*420,300-Math.sin(ang)*420);g.lineTo(450+Math.cos(ang)*420,300+Math.sin(ang)*420);g.stroke()})}
-      // tia sáng rò ra
-      add(g,()=>{const n=Math.floor(seg(D,.8,5.4)*26);for(let i=0;i<n;i++){const a=rn(i)*TAU+t*.12*(i%2?1:-1),L=300+rn(i+1)*520,w=.018+rn(i+2)*.035;const q=g.createRadialGradient(450,300,20,450,300,L);q.addColorStop(0,`rgba(255,250,230,${.7})`);q.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=q;g.beginPath();g.moveTo(450,300);g.arc(450,300,L,a-w,a+w);g.fill()}glow(g,450,300,120+420*k,'255,246,220',.3+.7*k)});words(g,D,3.4)}
-  else{const s=D-5.6;// bình minh: trả lại chiến trường
-    const k=io(seg(s,0,2.6));g.fillStyle='#050208';g.fillRect(-30,-30,W+60,H+60);if(c0(v)){g.globalAlpha=k;g.drawImage(v.home,0,0);g.globalAlpha=1}const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,`rgba(255,214,150,${.16*k})`);q.addColorStop(.7,`rgba(255,166,110,${.34*k})`);q.addColorStop(1,`rgba(255,236,200,${.5*k})`);g.fillStyle=q;g.fillRect(-30,-30,W+60,H+60);
-    add(g,()=>{for(let i=0;i<5;i++)ring(g,450,300,eo(cl(s/1.7-i*.1))*(900+i*80),i%2?'255,255,255':GOLD,34*(1-cl(s/1.7)),1-cl(s/1.7));glow(g,450,300,Math.max(0,300-s*230),'255,250,235',1);for(let i=0;i<16;i++){const a=-Math.PI/2+(i-7.5)*.19;poly(g,[[450,640],[450+Math.cos(a-.035)*900,640+Math.sin(a-.035)*900],[450+Math.cos(a+.035)*900,640+Math.sin(a+.035)*900]],`rgba(255,232,180,${.12*k})`)}});
-    // mảnh mặt nạ rơi
-    for(let i=0;i<26;i++){const a=rn(i)*TAU,d=eo(s/3)*(90+rn(i+1)*430),x=450+Math.cos(a)*d,y=290+Math.sin(a)*d*.7+s*s*34,r=8+rn(i+2)*26;g.save();g.globalAlpha=1-seg(s,2.4,3.8);g.translate(x,y);g.rotate(a+s*2*(rn(i)-.5));poly(g,[[-r,-r*.5],[r*.8,-r*.4],[r*.4,r*.8],[-r*.5,r*.5]],i%3?'#efe5d3':'#b9a994','#e8b45e',2);g.restore()}
-    words(g,D,3.4);for(let i=0;i<5;i++){const u=seg(s,.3+i*.18,3.8);if(u<=0)continue;const im=VOR.soulImg(i),x=450+(i-2)*150+Math.sin(t*1.5+i)*12,y=lerp(330,-120,ei(u)),a=Math.sin(cl(u*1.05)*Math.PI);add(g,()=>{glow(g,x,y,90,VOR.soulCol(i),.7*a);if(im){g.globalAlpha=a*.8;const z=.34;g.drawImage(im,x-im.width*z/2,y-im.height*z/2,im.width*z,im.height*z);g.globalAlpha=1}})}
-    const a=seg(s,.7,1.4)*(1-seg(s,3.5,4));if(a>0){g.save();g.globalAlpha=a;g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ff9a4a';g.shadowBlur=30;g.fillStyle='#fff8ea';g.font='700 62px "Chakra Petch",sans-serif';g.letterSpacing=lerp(34,12,eo(seg(s,.7,1.9)))+'px';g.fillText('VORATH',450,250);g.letterSpacing='0px';g.shadowBlur=0;g.font='600 18px '+VI;g.fillStyle='#ffe2b0';g.fillText('Kẻ Nuốt Vạn Ngữ đã phải trả lại mọi thứ',450,300);g.restore()}
-    SH.x=W/2;SH.y=lerp(SH.y,WALL-36,.05);VOR.drawShip(g)}}
-const c0=v=>{if(v.home)return true;const[h,g]=mk(W,H);try{BG.draw(g,tick)}catch(e){}v.home=h;return true};
-// những từ đã học trong Unit bay ra khỏi nó
-function words(g,D,at){const s=D-at;if(s<0||!G)return;const P=G.pool;g.textAlign='center';for(let i=0;i<56;i++){const st=rn(i+3)*2.6,u=(s-st)/3.2;if(u<=0||u>=1)continue;const a=rn(i)*TAU,d=eo(u)*(260+rn(i+1)*360),z=15+rn(i+2)*20;g.fillStyle=`rgba(${['255,244,214','255,214,140','190,235,255','255,196,214'][i%4]},${Math.sin(u*Math.PI)})`;g.font=`700 ${z}px "Chakra Petch",sans-serif`;g.fillText(P[(i*7)%P.length].en,450+Math.cos(a)*d,300+Math.sin(a)*d*.75-u*40)}}
 cv.addEventListener('pointerdown',()=>{if(playing&&G&&G.state==='conv')skip()});
-return{start,update,submit,draw:draw_,skip,song,death,fake,cracks,peek:()=>c,T,DUR}})();
+return{start,update,submit,draw:draw_,skip,song,fake,cracks,ship,peek:()=>c,T,DUR}})();

@@ -166,7 +166,7 @@ with sync_playwright() as pw:
     ok("thắng trận Từ của tôi: XP, vàng, sao, nhiệm vụ, thành tựu không đổi",kills>=3 and f.evaluate(SNAP)==snap,f"{kills} thiên thạch")
     f.evaluate("start(9901,'ultra')"); ok("ép độ Siêu khó cũng bị hạ xuống Khó",f.evaluate("G.diff")=="hard"); f.evaluate("menu()")
     f.evaluate("start(201,'easy')"); ok("chơi lại Unit thường thì tính thưởng bình thường",f.evaluate("TEST===null")); f.evaluate("menu()")
-    f.add_script_tag(path=str(ROOT/"games/voidra/tests/dev.js")); n2=len(errs)
+    f.add_script_tag(path=str(ROOT/"tests/voidra/dev.js")); n2=len(errs)
     for bs in ("tricli","frost","null","abyssal","puppet"):
         f.evaluate("b=>testBoss(b,2,'normal',1)",bs); h.wait_for_timeout(200); f.evaluate("b=>{MENU.hide();TEST={boss:TEST_BOSSES[b],phase:2};G.pool=VOC.filter(v=>v.u===9902);startBoss()}",bs); h.wait_for_timeout(5200)
     ok("5 boss chạy được với bộ chỉ có 6 từ",len(errs)==n2,"; ".join(errs[n2:n2+3])); f.evaluate("menu()"); h.context.close()

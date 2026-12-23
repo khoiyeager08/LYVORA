@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.1] - 2026-12-23
+- VOIDRA: màn kết mới khi hạ Vorath, "Phong Ấn Vạn Ngữ". Năm linh hồn boss thoát ra, những từ bạn đã gõ đúng kết thành xích, bạn gõ 3 từ cuối để khóa ấn.
+- VOIDRA: hạ đủ 5 boss mà chưa đủ Unit thì có cảnh mới: khe nứt mở ra, con mắt nhìn ra, hai bàn tay cố xé rộng khe rồi bị phong ấn ép đóng lại.
+- Nhạc và âm thanh riêng cho màn kết. Từ lần hạ thứ hai có thể bỏ qua, và xem lại được trong Hồ sơ boss.
+- Phần thưởng hạ Vorath được lưu ngay lúc hạ, thoát giữa màn kết không mất.
+- Dữ liệu học và dữ liệu game giữ nguyên, không đổi cấu trúc.
+
 ## [1.31.0] - 2026-12-23
 - Đọc hiểu: 20 bài đọc mới (2 bài mỗi Unit) với 120 câu hỏi có giải thích, nghe đọc bài, tô sáng chỗ chứa đáp án.
 - Thi thử có thêm bài đọc hiểu, thêm đề Thi đọc hiểu, chọn được phạm vi đề theo Unit, xem lại bài đọc và điểm từng phần sau khi nộp.

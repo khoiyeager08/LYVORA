@@ -187,4 +187,4 @@ function form5(g,t,o={}){const x=450+Math.sin(t*.5)*6,y=300,pr=o.pupil||172,op=o
   // mí mắt khổng lồ với gai
   const lid=lerp(330,34,op)+Math.sin(t*.9)*6;for(const d of[-1,1]){const y0=d<0?-30:H+30,ed=d<0?lid:H-lid;g.fillStyle='#070106';g.beginPath();g.moveTo(-30,y0);g.lineTo(W+30,y0);g.lineTo(W+30,ed+d*-1*-74);g.quadraticCurveTo(450,ed-d*62,-30,ed+d*74);g.closePath();g.fill();g.strokeStyle='#8a1a20';g.lineWidth=5;g.beginPath();g.moveTo(-30,ed+d*74);g.quadraticCurveTo(450,ed-d*62,W+30,ed+d*74);g.stroke();
     for(let i=0;i<15;i++){const u=(i+.5)/15,px=-30+u*(W+60),py=(1-u)**2*(ed+d*74)+2*u*(1-u)*(ed-d*62)+u*u*(ed+d*74);poly(g,[[px-9,py+d*3],[px+(u-.5)*46,py-d*(34+(i%3)*12)],[px+9,py+d*3]],'#0c0208','#8a1a20',1.6)}}}
-return{W,H,TAU,cl,lerp,eo,ei,seg,io,rn,mk,add,glow,ring,poly,path,GOLD,LET,voidBg,shards,backdrop,hole,rift,jag,mask,hand,iris,reach,limb,spline,forearm,cloak,eclipse,form2,form3,form4,form5,ORG,faceLayers,iris}})();
+return{tentacle,W,H,TAU,cl,lerp,eo,ei,seg,io,rn,mk,add,glow,ring,poly,path,GOLD,LET,voidBg,shards,backdrop,hole,rift,jag,mask,hand,iris,reach,limb,spline,forearm,cloak,eclipse,form2,form3,form4,form5,ORG,faceLayers,iris}})();

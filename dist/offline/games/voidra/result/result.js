@@ -32,7 +32,7 @@ function render(s){
   <div class="top"><div class="lab in" style="--d:.05s">Kết quả trận đấu</div><h1 class="ttl mpx">${win?'VICTORY':'DEFEAT'}</h1><div class="sub in" style="--d:.5s">${sub}</div></div>
   <div class="body">
    <div class="left">
-    <div class="art in" style="--d:.4s"><span class="tag">${s.art.tag}</span><img src="${s.art.img}" alt=""${s.art.dim?' style="filter:grayscale(.8) brightness(.75)"':''}>${s.art.hp!=null?`<div class="bhp"><i style="width:${s.art.hp}%"></i></div>`:''}<div class="bn">${s.art.bn}</div></div>
+    <div class="art in" style="--d:.4s"><span class="tag">${s.art.tag}</span><img src="${s.art.img}" alt=""${s.art.dim?' style="filter:grayscale(.8) brightness(.75)"':s.art.own?' style="filter:none;animation:none;transform:none;opacity:1"':''}>${s.art.hp!=null?`<div class="bhp"><i style="width:${s.art.hp}%"></i></div>`:''}<div class="bn">${s.art.bn}</div></div>
     <div class="stars">${starsH}</div>
     <div class="hearts in" style="--d:2.4s"><span>Máu còn lại</span>${hearts}</div>
    </div>

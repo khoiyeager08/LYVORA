@@ -136,7 +136,23 @@ const S={
   v_mute:['Vorath · Câm Lặng',()=>{tone(1500,1.4,{type:'sine',v:.26,to:30});noise(1.2,{v:.25,f:5000,to:80})}],
   v_shift:['Vorath · đổi hình dạng',()=>{noise(2,{v:.5,f:200,to:7000});tone(40,1.3,{type:'sawtooth',v:.5,to:330});tone(150,1.6,{type:'sine',v:.9,to:26,at:1.3});noise(1,{v:.7,f:6000,to:90,at:1.3})}],
   v_soul:['Linh hồn được giải thoát',()=>{[523,659,784,1047,1319].forEach((f,i)=>tone(f,.9,{type:'sine',v:.18,at:i*.07}));noise(.5,{v:.2,f:3000,to:8000,type:'highpass'})}],
-  v_die:['Vorath · bị hạ',()=>{for(let i=0;i<5;i++){noise(.5,{v:.5,f:5000,to:200,at:.3+i*.62});tone([392,440,523,587,784][i],.8,{type:'triangle',v:.26,at:.3+i*.62})}tone(60,3,{type:'sawtooth',v:.5,to:22,at:3.4});noise(2.6,{v:.75,f:9000,to:60,at:5.6});[262,330,392,523,659,784].forEach((f,i)=>tone(f,3,{type:'sine',v:.15,at:6.6+i*.12}))}],
+  // ---- Vorath: màn phong ấn ----
+  e_freeze:['Phong ấn · nó khựng lại',()=>{noise(.5,{v:.7,f:8000,to:90});tone(90,2.6,{type:'sine',v:.9,to:22});tone(2600,3,{type:'sine',v:.05,to:2500,atk:.4,at:.2})}],
+  e_free:['Phong ấn · linh hồn thoát ra',(n=0)=>{const f=[392,440,523,587,784][n]||392;noise(.5,{v:.5,f:6000,to:250});tone(75,.9,{type:'sine',v:.8,to:28});[1,1.5,2].forEach((k,i)=>tone(f*k,1.5,{type:'triangle',v:.17/(i+1),at:.05+i*.06}))}],
+  e_burst:['Phong ấn · con mắt vỡ',()=>{for(let i=0;i<12;i++)noise(.12,{v:.4,f:7000-i*420,type:'bandpass',at:i*.05});tone(48,3,{type:'sawtooth',v:.45,to:26});tone(120,1.6,{type:'sine',v:.95,to:22})}],
+  e_words:['Phong ấn · từ vựng trỗi dậy',()=>{[294,370,440,587,740,880,1175].forEach((f,i)=>tone(f,1.6,{type:'sine',v:.12,at:i*.16}));noise(2.4,{v:.12,f:800,to:6500,type:'bandpass'})}],
+  e_chain:['Phong ấn · xích quất ra',(n=0)=>{noise(.32,{v:.42,f:700+n*120,to:5200,type:'bandpass'});for(let i=0;i<7;i++){noise(.03,{v:.3,f:4200+((i*37+n*11)%9)*260,type:'bandpass',at:.05+i*.042});tone(1500+((i*53+n*17)%7)*190,.07,{type:'triangle',v:.09,at:.05+i*.042})}tone(130-n*6,.5,{type:'sine',v:.7,to:40,at:.34});noise(.12,{v:.45,f:2600,to:300,at:.34})}],
+  e_rattle:['Phong ấn · nó giật xích',()=>{for(let i=0;i<9;i++)noise(.035,{v:.26,f:3300+((i*41)%8)*330,type:'bandpass',at:i*.05});tone(58,.8,{type:'sawtooth',v:.3,to:34})}],
+  e_tight:['Phong ấn · xích siết căng',()=>{tone(70,1.3,{type:'sawtooth',v:.35,to:210});for(let i=0;i<12;i++)noise(.03,{v:.3,f:5200-i*210,type:'bandpass',at:i*.03});tone(150,1.2,{type:'sine',v:.9,to:30,at:.36});noise(.5,{v:.5,f:3000,to:120,at:.36})}],
+  e_lock:['Phong ấn · khoá sập',(n=0)=>{noise(.07,{v:.8,f:3800,type:'bandpass'});noise(.4,{v:.6,f:1600,to:80});tone(110,1.4,{type:'sine',v:1,to:28});[[220,277,330],[247,311,370],[294,370,440,587]][n].forEach((f,i)=>tone(f*2,1.8,{type:'triangle',v:.16,at:.05+i*.03}));tone(880+n*110,2.2,{type:'sine',v:.1,at:.08})}],
+  e_dash:['Phong ấn · phi thuyền lao lên',()=>{noise(.6,{v:.6,f:500,to:9000,type:'bandpass'});tone(120,.6,{type:'sawtooth',v:.35,to:1500})}],
+  e_slash:['Phong ấn · nhát chém',()=>{noise(.16,{v:.9,f:9000,to:2500,type:'highpass'});tone(3200,1.1,{type:'sine',v:.16,to:3100});tone(4180,.9,{type:'sine',v:.08})}],
+  e_suck:['Phong ấn · cổng sập dần',()=>{noise(2.9,{v:.5,f:6500,to:120,type:'bandpass'});tone(260,2.8,{type:'sawtooth',v:.24,to:30});tone(40,2.8,{type:'sine',v:.7,to:58})}],
+  e_shut:['Phong ấn · cổng đóng',()=>{tone(95,3.4,{type:'sine',v:1,to:18});noise(2.8,{v:.85,f:7000,to:50});tone(47,2.8,{type:'sawtooth',v:.5,to:22});[110,165,220].forEach(f=>tone(f,3.2,{type:'triangle',v:.15,to:f*.98}))}],
+  e_gather:['Phong ấn · tụ lại',()=>{noise(2.2,{v:.28,f:180,to:7200,type:'bandpass'});[110,146.8,220].forEach(f=>tone(f,2.2,{type:'sawtooth',v:.08,to:f*2,atk:1.4}));for(let i=0;i<14;i++)tone(880*Math.pow(2,(i%7)/7),.16,{type:'sine',v:.07,at:2.1-Math.pow(1-i/14,1.8)*2.1})}],
+  e_stamp:['Phong ấn · ấn giáng xuống',()=>{tone(120,2.2,{type:'sine',v:1,to:22});noise(1.2,{v:.7,f:4500,to:60});[146.8,220,293.7,370,440,587.3].forEach((f,i)=>tone(f,3,{type:i<2?'sawtooth':'triangle',v:.13}))}],
+  e_bell:['Phong ấn · chuông dài',()=>[[587,.2],[1174,.1],[1763,.05],[2370,.03]].forEach(([f,v])=>tone(f,3.4,{type:'sine',v}))],
+  e_dawn:['Phong ấn · trả lại vạn ngữ',()=>{[293.7,370,440,554.4,587.3,740,880,1174.7].forEach((f,i)=>tone(f,3.4,{type:'sine',v:.13,at:i*.13}));noise(3,{v:.08,f:4000,to:9000,type:'highpass'})}],
   ultra_unlock:['Siêu khó · xích đứt',()=>{[0,.18,.32].forEach(at=>{noise(.3,{v:.5,f:5200,to:500,at});tone(900,.35,{type:'square',v:.13,to:180,at})});tone(55,2,{type:'sawtooth',v:.4,to:32,at:.35})}],
   ultra_deny:['Siêu khó · còn khoá',()=>{noise(.16,{v:.4,f:2600,type:'bandpass'});tone(110,.4,{type:'sawtooth',v:.3,to:70})}],
   ultra_open:['Siêu khó · mở màn chọn',()=>{tone(48,3,{type:'sawtooth',v:.32,to:38});tone(51,3,{type:'sawtooth',v:.24,to:41});noise(2.6,{v:.18,f:120,to:900})}],
@@ -296,6 +312,12 @@ function vorStep(i,t,d,bus,rage){const s=i%128,j=i%16,c=VCH[(s>>4)%8];
   if(j===8)taiko(t,.4,bus,74);if(j===11||j===14)taiko(t,.26,bus,88);if(rage){if(j%4===0)kick(t,.45,bus);if(j%8===4)snare(t,.2,bus);hat(t,j%2?.03:.05,bus);bass(c[j>>2&1?1:0]-12+(j%4===3?12:0),t,d*.8,.24,bus)}
   else if(j%4===0)bass(c[0]-12,t,d*3,.3,bus);if(s%64===0)crash(t,.12,bus);
   const m=VML[s];if(m){brass(m[0],t,d*m[1]*.95,rage?.08:.06,bus);voice(N(m[0]+12),t,d*m[1]*.95,{v:.024,atk:.12,cut:2600,det:18,bus})}}
+const SEALCH=[[38,45,50,53],[34,41,50,53],[41,48,53,57],[36,43,52,55],[38,45,50,53],[34,41,50,53],[43,46,50,55],[45,49,52,57]];
+const SEALM=score([[0,62,6],[6,65,2],[8,69,8],[16,70,6],[22,69,2],[24,65,8],[32,69,6],[38,72,2],[40,77,8],[48,76,6],[54,74,2],[56,72,8],[64,74,6],[70,77,2],[72,81,8],[80,82,6],[86,81,2],[88,77,8],[96,79,8],[104,82,8],[112,81,8],[120,85,8]]);
+const DAWN=score([[0,74,3],[3,76,1],[4,78,4],[8,76,3],[11,74,1],[12,71,4],[16,74,3],[19,78,1],[20,81,4],[24,79,2],[26,78,2],[28,76,4]]);
+function sealStep(i,t,d,bus){const s=i%128,j=i%16,c=SEALCH[(s>>4)%8],hi=i>=64;if(j===0){pad(c.map(n=>n+12),t,d*16,.034,bus,hi?1900:1300);pad(c.slice(1).map(n=>n+24),t,d*16,.016,bus,2600);if(s%64===0)crash(t,.13,bus)}
+  if(j%4!==1)bass(c[0]-(c[0]>40?12:0),t,d*.8,j%4?.15:.26,bus);if([0,3,6,10,12,14].includes(j))taiko(t,j%8?.28:.5,bus,j>9?82:68);if(j===0||j===8)kick(t,.4,bus);if(j===4||j===12)snare(t,.16,bus);if(j%2===0)hat(t,.03,bus);
+  const m=SEALM[s];if(m){brass(m[0],t,d*m[1]*.95,.085,bus);if(hi)voice(N(m[0]+12),t,d*m[1]*.95,{v:.032,atk:.08,cut:3200,det:18,bus})}}
 const SONGS={
   menu:  {bpm:92,cut:8000,div:30,step(i,t,d,bus){const c=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]][(i>>3)%4];
             tone(N(c[[0,1,2,1,0,2,1,2][i%8]]+12),d*.9,{type:'triangle',v:.28,t,bus});if(i%8===0)tone(N(c[0]-12),d*7,{type:'triangle',v:.5,t,bus})}},
@@ -314,6 +336,9 @@ const SONGS={
   vorath:{bpm:104,cut:4200,div:15,wet:.42,step(i,t,d,bus){vorStep(i,t,d,bus,false)}},
   vorath5:{bpm:138,cut:5600,div:15,wet:.36,step(i,t,d,bus){vorStep(i,t,d,bus,true)}},
   omen:{bpm:60,cut:2200,div:30,wet:.6,step(i,t,d,bus){if(i%8===0)[26,33,38].forEach(n=>voice(N(n),t,d*8,{v:.07,atk:1.4,cut:420,det:16,bus}));if(i%4===0){taiko(t,.5,bus,62);taiko(t+.22,.34,bus,54)}if(i%16===6)voice(N(74),t,d*3,{v:.02,atk:.6,cut:1800,bus})}},
+  // màn phong ấn: hợp xướng dâng dần rồi vỡ oà; dawn: bình minh giọng trưởng
+  seal:{bpm:116,cut:5600,div:15,wet:.42,step(i,t,d,bus){sealStep(i,t,d,bus)}},
+  dawn:{bpm:76,cut:6500,div:30,wet:.6,step(i,t,d,bus){const c=[[50,57,62,66],[47,54,59,62],[43,50,59,62],[45,52,61,64]][(i>>3)%4],j=i%8;if(j===0){pad(c,t,d*8,.034,bus,1500);tone(N(c[0]-12),d*7.5,{type:'sine',v:.3,t,bus})}tone(N(c[[0,2,3,2,1,3,2,3][j]]+12),d*2.6,{type:'sine',v:.15,t,bus});const m=DAWN[i%32];if(m)voice(N(m[0]),t,d*m[1],{v:.05,atk:.16,cut:2600,det:12,bus})}},
   boss3: {bpm:148,cut:5500,div:15,wet:.3,step(i,t,d,bus){bossStep(i,t,d,bus,true)}},
 };
 // độ vang tạo bằng tiếng ồn tắt dần

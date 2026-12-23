@@ -26,7 +26,7 @@ let g=null,hearts=5,wave=1,endAt=0;
   if(G){if(G.hearts<hearts)SFX.play('hurt');hearts=G.hearts;if(G.wave>wave)SFX.play('wave');wave=G.wave}
   const res=!id('resScr').hidden;if(!res)endAt=0;else if(!endAt)endAt=performance.now();
   // màn tổng kết: chờ hết nhạc thắng/thua rồi mới vào lại nhạc menu
-  SFX.music(playing?(G&&(G.state==='conv'||G.state==='omen')?VCON.song():window.bossSong&&G&&G.boss?bossSong(G.boss):'battle'):res&&performance.now()-endAt<3500?null:'menu');
+  SFX.music(playing?(G&&(G.state==='conv'||G.state==='omen')?(G.state==='omen'?OMEN:VCON).song():window.bossSong&&G&&G.boss?bossSong(G.boss):'battle'):res&&performance.now()-endAt<3500?null:'menu');
   requestAnimationFrame(watch)})();
 // Cài đặt âm thanh + nút tắt nhanh trong trận
 const vm=id('sndMusic'),vs=id('sndSfx'),mu=id('sndMute'),hb=id('mute');

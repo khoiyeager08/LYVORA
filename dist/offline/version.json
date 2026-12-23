@@ -1,11 +1,22 @@
 {
   "app": "LYVORA",
-  "version": "1.31.0",
+  "version": "1.31.1",
   "dataVersion": "1.1.0",
   "releaseDate": "2026-12-23",
   "storageKey": "lyvora2",
   "notes": "Generated from registry.json by tools/build_release.py.",
   "changelog": [
+    {
+      "version": "1.31.1",
+      "date": "2026-12-23",
+      "items": [
+        "VOIDRA: màn kết mới khi hạ Vorath, \"Phong Ấn Vạn Ngữ\". Năm linh hồn boss thoát ra, những từ bạn đã gõ đúng kết thành xích, bạn gõ 3 từ cuối để khóa ấn.",
+        "VOIDRA: hạ đủ 5 boss mà chưa đủ Unit thì có cảnh mới: khe nứt mở ra, con mắt nhìn ra, hai bàn tay cố xé rộng khe rồi bị phong ấn ép đóng lại.",
+        "Nhạc và âm thanh riêng cho màn kết. Từ lần hạ thứ hai có thể bỏ qua, và xem lại được trong Hồ sơ boss.",
+        "Phần thưởng hạ Vorath được lưu ngay lúc hạ, thoát giữa màn kết không mất.",
+        "Dữ liệu học và dữ liệu game giữ nguyên, không đổi cấu trúc."
+      ]
+    },
     {
       "version": "1.31.0",
       "date": "2026-12-23",

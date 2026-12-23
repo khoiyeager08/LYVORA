@@ -1,4 +1,21 @@
-# LYVORA 1.31.0: báo cáo thay đổi và kiểm thử
+# LYVORA 1.31.1: báo cáo thay đổi và kiểm thử
+
+Ngày 23/12/2026. Nền source: v1.31.0 (commit `7eea593`).
+
+| Bộ kiểm tra | Kết quả |
+|---|---|
+| Dữ liệu và đường dẫn (`tools/validate_project.py`) | 0 lỗi, 0 cảnh báo |
+| Toàn vẹn file (`tests/run_tests.py`) | Đạt |
+| Website, Game Hub, nâng cấp từ 1.31.0 giữ dữ liệu (`tests/browser_test.py`) | 120/120 đạt |
+| Game VOIDRA, gồm màn kết mới (`tests/voidra/run.js`) | Đạt hết |
+| Hạ đủ 5 boss khi chưa đủ Unit: cảnh suýt thoát ra, bỏ qua, thoát giữa chừng | Đạt |
+| Thắng Vorath thật trên bản một file, Level 2, xem hết màn kết tới bảng kết quả | Đạt |
+
+Chưa kiểm tra: điện thoại thật, Safari, Firefox, nghe âm thanh bằng tai, ứng dụng Windows 1.31.1 (chưa build).
+
+---
+
+# Bản trước: LYVORA 1.31.0: báo cáo thay đổi và kiểm thử
 
 Ngày 23/12/2026. Nền source: GitHub `khoiyeager08/LYVORA`, commit `da2f46b` (v1.30.0).
 
@@ -9,7 +26,7 @@ Ngày 23/12/2026. Nền source: GitHub `khoiyeager08/LYVORA`, commit `da2f46b` (
 | Kiểm tra dữ liệu và đường dẫn (`tools/validate_project.py`) | 0 lỗi, 0 cảnh báo |
 | Toàn vẹn file và cú pháp JavaScript (`tests/run_tests.py`) | Đạt |
 | Website và Game Hub trên Chromium thật (`tests/browser_test.py`) | 120/120 đạt |
-| Game VOIDRA (`games/voidra/tests/run.js`) | 121/121 đạt |
+| Game VOIDRA (`tests/voidra/run.js`) | 121/121 đạt |
 | Ứng dụng Electron 45.6.1: màn hình mở đầu, bỏ qua, nâng từ 1.30.0 lên 1.31.0 trên cùng dữ liệu, Game Hub, VOIDRA, toàn màn hình, mở lại app | 9/9 đạt |
 
 Đã kiểm tra ở cỡ màn hình máy tính 1366×850, máy tính bảng 820×1100, điện thoại 375×740, cả giao diện sáng và tối.

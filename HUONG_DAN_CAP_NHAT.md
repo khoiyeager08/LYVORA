@@ -1,4 +1,4 @@
-# Cập nhật LYVORA lên 1.31.0
+# Cập nhật LYVORA lên 1.31.1
 
 ## 1. Đưa lên GitHub
 
@@ -13,11 +13,13 @@ File ZIP chứa **toàn bộ** thư mục dự án, đã build sẵn. Không c�
 ```bash
 git status
 git add -A
-git commit -m "LYVORA 1.31.0: Reading, Game Hub, game VOIDRA"
+git commit -m "LYVORA 1.31.1: man phong an Vorath"
 git push origin main
 ```
 
 Ở bước `git status`, chỉ nên thấy file mới và file sửa. Nếu thấy dòng `deleted`, bạn chép thiếu, hãy chép lại.
+
+Bộ test của game đã chuyển từ `games/voidra/tests` sang `tests/voidra`. Hai thư mục cũ `games/voidra/tests` và `dist/offline/games/voidra/tests` không còn dùng. Muốn xóa thì **xóa cả hai**, đừng xóa một cái, vì bước kiểm tra trên GitHub so hai bên với nhau.
 
 ### Cách B: dùng GitHub Desktop
 
@@ -32,16 +34,16 @@ Không nên kéo thả file lên trang web GitHub: mỗi lần chỉ được 10
 | `.git` | **Giữ nguyên**, không xóa. ZIP không chứa thư mục này |
 | `dist/` | Thay thế. GitHub Pages phát từ `dist/offline/` |
 | `data/`, `js/`, `css/`, `index.html`, `registry.json`, `manifest.json`, `version.json` | Thay thế |
-| `games/` | Mới hoàn toàn |
+| `games/` | Thay thế |
 | `.github/`, `desktop/`, `tests/`, `tools/` | Thay thế |
 | `assets/`, `docs/` | Không đổi, chép đè cũng được |
 
 ## 2. Kiểm tra GitHub Pages
 
 1. Vào tab **Actions**, chờ **Deploy LYVORA to GitHub Pages** có dấu xanh.
-2. Mở https://khoiyeager08.github.io/LYVORA/version.json, phải thấy `"version": "1.31.0"`.
-3. Mở website bằng trình duyệt bạn vẫn học. Sẽ có khung "Có phiên bản mới 1.31.0", bấm **Tải lại để cập nhật**.
-4. Kiểm tra: tiến độ còn nguyên, có mục Đọc hiểu trong Luyện tập, Game Hub mở được, game chạy và toàn màn hình được.
+2. Mở https://khoiyeager08.github.io/LYVORA/version.json, phải thấy `"version": "1.31.1"`.
+3. Mở website bằng trình duyệt bạn vẫn học. Sẽ có khung "Có phiên bản mới 1.31.1", bấm **Tải lại để cập nhật**.
+4. Kiểm tra: tiến độ còn nguyên, Game Hub mở được, VOIDRA chạy được.
 
 | Hiện tượng | Cách xử lý |
 |---|---|
@@ -57,14 +59,12 @@ Muốn quay về bản cũ: `git revert HEAD` rồi `git push`. Tiến độ h�
 
 **App đóng gói sẵn website bên trong**, không đọc website trực tuyến. Nó mở file `lyvora_single.html` nằm trong bộ cài. Vì vậy đẩy code lên GitHub **không** làm app đã cài đổi theo. Phải build bộ cài mới và cài lại.
 
-### Bộ cài 1.31.0 đã có sẵn
-
-Dùng luôn `LYVORA_v1.31.0_Setup.exe` (hoặc giải nén từ `LYVORA_v1.31.0_Setup.zip`). Hai mục build dưới đây dành cho những lần cập nhật sau.
+Gói này chỉ có bản web. App 1.31.0 đã cài vẫn dùng bình thường, nhưng chưa có màn kết mới cho tới khi cài bộ cài 1.31.1.
 
 ### Build bộ cài bằng GitHub (không cần cài gì)
 
 1. Sau khi đã push, vào **Actions** → **Build Windows installer** → **Run workflow**.
-2. Chờ dấu xanh, mở lần chạy đó, tải mục **LYVORA-Windows** ở phần Artifacts. Bên trong là `LYVORA_v1.31.0_Setup.exe`.
+2. Chờ dấu xanh, mở lần chạy đó, tải mục **LYVORA-Windows** ở phần Artifacts. Bên trong là `LYVORA_v1.31.1_Setup.exe`.
 
 ### Hoặc build trên máy Windows
 
@@ -90,10 +90,10 @@ Bộ cài chưa ký số nên Windows có thể hiện cảnh báo SmartScreen. 
 ## 4. Tạo Release
 
 1. Trên GitHub: **Releases** → **Draft a new release**.
-2. Tag: `v1.31.0`, target: `main`. Tiêu đề: `LYVORA 1.31.0`.
-3. Mô tả: chép mục `[1.31.0]` trong `CHANGELOG.md`.
-4. Đính kèm: `LYVORA_v1.31.0_Setup.exe`, `LYVORA_v1.31.0.zip`, `dist/lyvora_single.html`.
-5. Cài thử file `.exe` trước, rồi mới bấm **Publish release**.
+2. Tag: `v1.31.1`, target: `main`. Tiêu đề: `LYVORA 1.31.1`.
+3. Mô tả: chép mục `[1.31.1]` trong `CHANGELOG.md`.
+4. Đính kèm: `LYVORA_v1.31.1.zip`, `dist/lyvora_single.html`, và `LYVORA_v1.31.1_Setup.exe` nếu đã build ở mục 3.
+5. Có file `.exe` thì cài thử trước, rồi mới bấm **Publish release**.
 
 ## 5. Mang tiến độ game cũ lên website
 

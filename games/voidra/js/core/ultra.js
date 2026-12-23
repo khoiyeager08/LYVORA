@@ -20,17 +20,16 @@ function next(){
   if(g.i<g.list.length){startBoss();return}
   if(!TEST){ECO.bump('gauntlet');ECO.check();save()}
   if(vorathOpen(G.mode)){VCON.start();return}
-  G.state='omen';G.omen=0;inp.placeholder='...';   // chưa đủ Unit: khe nứt chỉ hé mở rồi khép lại
+  OMEN.start();   // chưa đủ Unit: nó suýt thoát ra rồi bị ép trở lại (js/bosses/vorath-omen.js)
 }
-function omen(dt){G.omen+=dt;if(G.omen>.6&&G.omen<3.4)shake=Math.max(shake,3);if(G.omen>=5){draw();finish(true)}}
-function drawOmen(g){if(!G||G.state!=='omen')return;const t=G.omen,k=Math.sin(Math.min(1,t/4.2)*Math.PI),x=W/2,y=190;g.save();g.fillStyle=`rgba(0,0,0,${.7*k})`;g.fillRect(-20,-20,W+40,H+40);
-  g.beginPath();for(let i=0;i<=20;i++){const u=i/20;g.lineTo(x-200*k+400*k*u,y-(Math.sin(u*Math.PI)*34+Math.sin(i*2.7)*8)*k)}for(let i=20;i>=0;i--){const u=i/20;g.lineTo(x-200*k+400*k*u,y+(Math.sin(u*Math.PI)*34+Math.sin(i*3.1)*8)*k)}g.closePath();
-  g.shadowColor='#ffcf8a';g.shadowBlur=40;g.fillStyle='#000';g.fill();g.strokeStyle='#ffe9c0';g.lineWidth=3;g.stroke();g.shadowBlur=0;
-  const pr=progress(levelOf(G.mode)),left=pr.all-pr.n;g.textAlign='center';g.globalAlpha=k;g.fillStyle='#ffe9c0';g.font='700 24px "Chakra Petch",sans-serif';g.fillText('Có thứ gì đó đang nhìn bạn...',x,330);
-  g.font='600 15px "Be Vietnam Pro",sans-serif';g.fillStyle='#c9b8a0';g.fillText('Hoàn thành thêm '+Math.max(1,left)+' Unit của '+LEVELS.name(levelOf(G.mode))+' để nó bước ra',x,362);g.restore()}
 // ---- kỷ lục hạ boss cho Hồ sơ boss ----
 function record(id,sec){const r=SV.meta.boss||(SV.meta.boss={}),x=r[id]||(r[id]={n:0,best:0});x.n++;if(sec>0&&(!x.best||sec<x.best))x.best=Math.round(sec);save()}
-return{open,progress,levelOf,vorathOpen,boss,next,omen,drawOmen,record,hard3,won}})();
+return{open,progress,levelOf,vorathOpen,boss,next,record,hard3,won}})();
 
+// xem lại màn phong ấn (nút trong Hồ sơ boss)
+function xemKet(){playing=false;setTimeout(()=>{TEST={run:'end',phase:5};MENU.hide();start(1,'ultra')},60)}
+// hết cảnh xem lại: hỏi xem lần nữa hay thoát
+function replayDone(title,again){draw();playing=false;ov.innerHTML='<div class="vpv"><h3>'+title+'</h3><button type="button" data-v="again">Xem lại</button><button type="button" data-v="exit">Thoát</button></div>';ov.classList.remove('hide');
+  ov.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ov.classList.add('hide');ov.innerHTML='';if(b.dataset.v==='exit')menu();else again()})}
 // xem lại màn xuất hiện của boss cuối (nút trong Hồ sơ boss, sau khi đã hạ nó)
 function xemVorath(){playing=false;setTimeout(()=>{TEST={run:'preview',phase:1};MENU.hide();start(1,'ultra')},60)}

@@ -26,19 +26,24 @@ Bản một file: `python3 build.py` → `dist/voidra.html`.
 | Màn tổng kết | result/ |
 
 ## Kiểm tra
-- `npm i playwright && npx playwright install chromium && node tests/run.js` (hoặc `node tests/run.js dist/voidra.html`).
+- `npm i playwright && npx playwright install chromium && node ../../tests/voidra/run.js` (hoặc `node ../../tests/voidra/run.js dist/voidra.html`).
 
 ## Tỷ lệ gacha (v24)
 Rare 60 · Epic 28 · Legendary 10 · Mythic 1,7 · Celestial 0,3 (%). Bảo hiểm: Legendary 50, Mythic 120. **Celestial không có bảo hiểm và không đổi được bằng Shard.**
 
 ## Kiểm tra
-`node tests/run.js dist/voidra.html` (cần playwright). Công cụ gọi thẳng boss, Vorath và tự kiểm tra kinh tế nằm trong `tests/dev.js`, không có trong game phát hành.
+`node ../../tests/voidra/run.js dist/voidra.html` (cần playwright). Công cụ gọi thẳng boss, Vorath và tự kiểm tra kinh tế nằm trong `tests/voidra/dev.js`, không có trong game phát hành.
 
 ## Dữ liệu lưu
 Vẫn dùng localStorage `lingora_game_demo` (version 2). Dữ liệu cũ được giữ nguyên, bản sao ở `lingora_game_demo_backup_v1`.
 Phần mới nằm trong `SV.meta`.
 
 Các file dùng chung biến toàn cục, nên **thứ tự thẻ script trong index.html là quan trọng**.
+
+## v39
+- Màn kết của Vorath: js/bosses/vorath-end.js. Mốc thời gian ở bảng T, sự kiện âm thanh ở events(), 3 từ khóa ấn ở ask()/hold(). Thưởng ghi trong grant() ở vorath.js.
+- Cảnh khi hạ đủ 5 boss mà chưa đủ Unit: js/bosses/vorath-omen.js (mốc ở bảng T, độ rộng khe ở width()).
+- Các từ gõ đúng trong trận lưu tạm ở G.said để làm xích chữ. Nút xem lại màn kết trong Hồ sơ boss.
 
 ## v25
 - Mỗi trận trang bị tối đa 1 kỹ năng chủ động; chọn kỹ năng khác sẽ thay kỹ năng đang gắn.
@@ -71,7 +76,7 @@ Các file dùng chung biến toàn cục, nên **thứ tự thẻ script trong i
 - Bản sao dữ liệu trước khi nâng cấp: `lingora_game_demo_backup_v36`.
 
 ## v36
-- Gỡ mọi mã thử nghiệm khỏi game: ô mã ở Cài đặt, lệnh Console, đường dẫn ?boss=. Công cụ cho bộ kiểm tra nằm ở `tests/dev.js`, build không đưa vào.
+- Gỡ mọi mã thử nghiệm khỏi game: ô mã ở Cài đặt, lệnh Console, đường dẫn ?boss=. Công cụ cho bộ kiểm tra nằm ở `tests/voidra/dev.js`, build không đưa vào.
 - Xem lại màn xuất hiện của Vorath: Hồ sơ boss → Vorath (sau khi đã hạ).
 
 ## v35.1
@@ -86,7 +91,7 @@ Các file dùng chung biến toàn cục, nên **thứ tự thẻ script trong i
 ## v34
 - Level: js/data/levels.js. Mọi Unit hiện tại thuộc Level 0; Unit mới thêm `lv:2` … `lv:6` trong js/data/words.js là tự hiện ở Level đó.
 - Độ khó Siêu khó (khoá lưu thêm hậu tố x): mở khi Unit có 3 sao Khó. 5 wave → 5 boss ngẫu nhiên (60% máu, phase 2) → Vorath nếu đã thắng mọi Unit của Level.
-- Boss cuối Vorath: js/bosses/vorath.js (luật, chỉnh độ khó ở VORB), vorath-art.js (hình), vorath-scene.js (hội tụ, xé không gian, hạ gục).
+- Boss cuối Vorath: js/bosses/vorath.js (luật, chỉnh độ khó ở VORB), vorath-art.js (hình), vorath-scene.js (hội tụ, xé không gian).
 - Phi thuyền độc quyền Hư Môn (js/meta/ship-vorath.js), Hồ sơ boss (js/ui/codex.js), 8 thành tựu mới.
 
 ## v33
