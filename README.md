@@ -9,9 +9,9 @@
 ## Trailer
 
 <p align="center">
-  <a href="https://github.com/khoiyeager08/LYVORA/blob/main/docs/media/lyvora-trailer.mp4"><img src="docs/media/lyvora-trailer.gif" width="100%" alt="LYVORA trailer: học từ vựng trên web, rồi mang từ đó vào game VOIDRA"></a>
+  <a href="https://khoiyeager08.github.io/LYVORA/trailer/"><img src="docs/media/lyvora-trailer.gif" width="100%" alt="LYVORA trailer: học từ vựng trên web, rồi mang từ đó vào game VOIDRA"></a>
 </p>
-<p align="center"><b><a href="https://github.com/khoiyeager08/LYVORA/blob/main/docs/media/lyvora-trailer.mp4">▶ Watch the trailer / Xem trailer (61s, có tiếng)</a></b><br><sub>⚠️ Contains flashing lights / Có ánh sáng nhấp nháy</sub></p>
+<p align="center"><b><a href="https://khoiyeager08.github.io/LYVORA/trailer/">▶ Watch the trailer / Xem trailer (61s, có tiếng)</a></b><br><sub>⚠️ Contains flashing lights / Có ánh sáng nhấp nháy</sub></p>
 
 ## Introduction / Giới thiệu
 

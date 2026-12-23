@@ -44,6 +44,10 @@ def main()->int:
     for name in ("assets","css","data","games","js"):
         if (ROOT/name).exists(): shutil.copytree(ROOT/name,offline/name,ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy2(ROOT/"dist/lyvora_single.html",offline/"lyvora_single.html")
+    # Trang trailer: https://.../LYVORA/trailer/ (nguồn ở docs/trailer, video ở docs/media)
+    video=ROOT/"docs/media/lyvora-trailer.mp4"
+    if (ROOT/"docs/trailer").exists() and video.exists():
+        shutil.copytree(ROOT/"docs/trailer",offline/"trailer"); shutil.copy2(video,offline/"trailer/lyvora-trailer.mp4")
     print("[4/6] Verify offline bundle paths...")
     listed=json.loads((ROOT/registry["games"]).read_text(encoding="utf-8"))["games"] if registry.get("games") else []
     game_files=[registry["games"]]*bool(listed)+[g[k] for g in listed for k in ("cover","thumbnail","gamePath","live") if g.get(k)]+[s["src"] for g in listed for s in g.get("screenshots",[])]
