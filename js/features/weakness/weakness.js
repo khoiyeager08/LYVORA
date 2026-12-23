@@ -10,20 +10,21 @@ const wkCol=p=>p<WLOW?`color-mix(in srgb,var(--wm) ${Math.round(p*100/WLOW)}%,va
 const wkInt=p=>p>=WHI?16:Math.round(24+(WHI-p)*.55);   // độ đậm nền (%): 0% đúng ≈ 71, 60% ≈ 38, 85%+ ≈ 16
 const wkLv=p=>p<WLOW?"Cần ôn":p<WHI?"Khá":"Vững";
 function wkGo(u,k){   // 10 câu của ô đó, ưu tiên câu từng làm sai
+ if(k=="p"){start(rdWeak(u,2),"prac",0,0,{t:"Luyện điểm yếu",s:"Unit "+u+" · "+K[k]});return}   // đọc hiểu: luyện trọn bài
  const ids=sh(pool(u,k)).sort((a,b)=>((D.r[KEY[b]]||[0,0])[1])-((D.r[KEY[a]]||[0,0])[1]));
  start(ids.slice(0,10),"prac",10,0,{t:"Luyện điểm yếu",s:"Unit "+u+" · "+K[k]})}
 function wkStrip(){
  const c=wkRank(wkStats())[0];if(!c||c.p>=WHI)return"";
  return `<div class="c wk-strip hc" style="--h:355"><div><b>Điểm cần ôn: Unit ${c.u} · ${K[c.k]}</b><span class="mut"> ${c.p}% đúng (${c.r}/${c.n})</span></div>
  <div class="acts" style="margin:0"><button class="b" onclick="wkGo(${c.u},'${c.k}')">Luyện ngay</button><button class="b ghost" onclick="nav('weak')">Xem phân tích</button></div></div>`}
-function wkGoK(k){const ids=sh(pool(0,k)).sort((a,b)=>((D.r[KEY[b]]||[0,0])[1])-((D.r[KEY[a]]||[0,0])[1]));start(ids.slice(0,10),"prac",10,0,{t:"Luyện điểm yếu",s:K[k]})}
+function wkGoK(k){if(k=="p"){start(rdWeak(0,2),"prac",0,0,{t:"Luyện điểm yếu",s:K[k]});return}const ids=sh(pool(0,k)).sort((a,b)=>((D.r[KEY[b]]||[0,0])[1])-((D.r[KEY[a]]||[0,0])[1]));start(ids.slice(0,10),"prac",10,0,{t:"Luyện điểm yếu",s:K[k]})}
 function weak(){
  const st=wkStats(),rk=wkRank(st),total=st.flat().reduce((a,c)=>a+c.n,0),wr=vWrong();
  const w=rk[0],wa=wkAgg(st).filter(a=>a.ok).sort((x,y)=>x.p-y.p)[0];
  let ban;
- if(!w&&wa)ban=`<div class="lb hc" style="--h:${wa.p<WHI?355:150}"><span class="bn">${wa.p<WHI?"🎯":"🌟"}</span><div><div class="us">Dạng bài cần ôn nhất</div><h2>${K[wa.k]}</h2><div>${wa.p}% đúng (${wa.r}/${wa.n} lượt) · ${wkLv(wa.p)}</div></div><div class="st"><button class="b ghost" onclick="wkGoK('${wa.k}')">Luyện dạng này (10 câu)</button></div></div>`;
+ if(!w&&wa)ban=`<div class="lb hc" style="--h:${wa.p<WHI?355:150}"><span class="bn">${wa.p<WHI?"🎯":"🌟"}</span><div><div class="us">Dạng bài cần ôn nhất</div><h2>${K[wa.k]}</h2><div>${wa.p}% đúng (${wa.r}/${wa.n} lượt) · ${wkLv(wa.p)}</div></div><div class="st"><button class="b ghost" onclick="wkGoK('${wa.k}')">${wa.k=="p"?"Luyện 2 bài đọc":"Luyện dạng này (10 câu)"}</button></div></div>`;
  else if(!w)ban=`<div class="lb hc" style="--h:250"><span class="bn">🎯</span><div><div class="us">Chưa đủ dữ liệu</div><h2>Làm thêm vài câu để mình phân tích</h2><div>Đã làm ${total} lượt. Cần ít nhất ${WMIN} lượt trong cùng một dạng bài thì biểu đồ mới được vẽ.</div></div><div class="st"><button class="b ghost" onclick="nav('home')">Đi luyện tập</button></div></div>`;
- else ban=`<div class="lb hc" style="--h:${w.p<WHI?355:150}"><span class="bn">${w.p<WHI?"🎯":"🌟"}</span><div><div class="us">${w.p<WHI?"Điểm cần ôn nhất":"Chưa có điểm yếu rõ rệt, ô thấp nhất"}</div><h2>Unit ${w.u} · ${K[w.k]}</h2><div>${w.p}% đúng (${w.r}/${w.n} lượt) · ${wkLv(w.p)}</div></div><div class="st"><button class="b ghost" onclick="wkGo(${w.u},'${w.k}')">Luyện điểm yếu (10 câu)</button></div></div>`;
+ else ban=`<div class="lb hc" style="--h:${w.p<WHI?355:150}"><span class="bn">${w.p<WHI?"🎯":"🌟"}</span><div><div class="us">${w.p<WHI?"Điểm cần ôn nhất":"Chưa có điểm yếu rõ rệt, ô thấp nhất"}</div><h2>Unit ${w.u} · ${K[w.k]}</h2><div>${w.p}% đúng (${w.r}/${w.n} lượt) · ${wkLv(w.p)}</div></div><div class="st"><button class="b ghost" onclick="wkGo(${w.u},'${w.k}')">${w.k=="p"?"Luyện 2 bài đọc":"Luyện điểm yếu (10 câu)"}</button></div></div>`;
  const ks=Object.keys(K);
  const cell=c=>{
   if(!c.ids.length)return `<button class="wk-c no" disabled aria-label="Unit ${c.u}, ${K[c.k]}: không có câu hỏi"><span class="wk-k">${K[c.k]}</span><b>–</b><small>không có câu</small></button>`;
@@ -33,7 +34,7 @@ function weak(){
  const map=`<div class="wk"><div class="wk-h"><span></span>${ks.map(k=>`<span>${K[k]}</span>`).join("")}</div>
  ${st.map((row,u)=>`<div class="wk-r hc" style="--h:${UH[u]}"><div class="wk-u"><b class="un">${u+1}</b><span>${UN[u]}</span></div>${row.map(cell).join("")}</div>`).join("")}</div>`;
  const dot=c=>`<span class="wk-d" style="background:${c}"></span>`;
- const legend=`<div class="legend"><span>${dot("var(--no)")}Cần ôn (dưới ${WLOW}%)</span><span>${dot("var(--wm)")}Khá (từ ${WLOW}%)</span><span>${dot("var(--ok)")}Vững (từ ${WHI}%)</span><span>${dot("var(--mut)")}Chưa đủ dữ liệu (dưới ${WMIN} lượt)</span><span>Càng sai nhiều thì màu càng đỏ và đậm. Bấm vào một ô để luyện 10 câu của ô đó.</span></div>`;
+ const legend=`<div class="legend"><span>${dot("var(--no)")}Cần ôn (dưới ${WLOW}%)</span><span>${dot("var(--wm)")}Khá (từ ${WLOW}%)</span><span>${dot("var(--ok)")}Vững (từ ${WHI}%)</span><span>${dot("var(--mut)")}Chưa đủ dữ liệu (dưới ${WMIN} lượt)</span><span>Càng sai nhiều thì màu càng đỏ và đậm. Bấm vào một ô để luyện 10 câu (hoặc 2 bài đọc) của ô đó.</span></div>`;
  const li=(c,b)=>`<div class="wk-li"><span>Unit ${c.u} · ${K[c.k]}</span><b>${c.p}%</b>${b?`<button class="lk" onclick="wkGo(${c.u},'${c.k}')">Luyện</button>`:""}</div>`;
  const weak3=rk.filter(c=>c.p<WHI).slice(0,3),best3=[...rk].reverse().filter(c=>c.p>=WLOW).slice(0,3);
  const sum=rk.length?`<div class="cards"><div class="c"><h3>Cần ôn thêm</h3>${weak3.length?weak3.map(c=>li(c,1)).join(""):`<p class="mut" style="margin:0">Chưa có ô nào dưới ${WHI}%.</p>`}</div>

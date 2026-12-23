@@ -17,7 +17,7 @@ function tmChip(){
  b.setAttribute("aria-label","Thời gian học hôm nay: "+tmLong(td)+". Bấm để xem chi tiết")}
 function tmFlush(){if(_tmDirty){_tmDirty=0;_tmN=0;save()}}
 function tmTick(){
- if(document.hidden||Date.now()-_tmLast>TM_IDLE*1e3)return;
+ if(V=="game"||document.hidden||Date.now()-_tmLast>TM_IDLE*1e3)return;   // giờ chơi game không tính là giờ học
  const k=tmDay(0),d=D.tm[k]||(D.tm[k]={t:0,a:{}}),v=TM_ACT[V]?V:"hub";
  d.t++;d.a=d.a||{};d.a[v]=(d.a[v]||0)+1;_tmDirty=1;
  if(typeof pfTime=="function")pfTime(d.t);

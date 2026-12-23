@@ -53,7 +53,13 @@ header{justify-content:flex-end}
  .hr .ic{flex:1;width:auto;height:36px;font-size:.92rem;background:var(--soft)}
  .hubv .hr .me,.hubv .hr .ic,.qv .hr .me,.qv .hr .ic{background:var(--hpg)}
  .app>.w{padding-top:28px}
+ /* khung tên cố định cao khoảng 105px: chừa chỗ để không che mục cuối của menu, màn hình thấp thì co khoảng cách */
+ aside{padding-bottom:118px}
 }
+@media(min-width:761px) and (max-height:800px){
+ aside{padding-top:14px}aside .lg{padding-bottom:10px}nav{gap:1px}nav button{padding:8px 16px;font-size:.9rem}
+}
+@media(min-width:761px) and (max-height:660px){nav button{padding:5px 16px;font-size:.86rem}aside .lg{padding-bottom:4px}}
 
 /* Nút X đóng hộp thoại: luôn nằm ở góc trên bên phải, không bị cuộn mất */
 .mc-x{position:sticky;top:0;z-index:3;display:grid;place-items:center;width:36px;height:36px;margin:0 0 -36px auto;border:0;border-radius:50%;background:var(--soft);color:var(--mut);font-size:1rem;cursor:pointer}

@@ -1,0 +1,2403 @@
+[
+ {
+  "id": "u1a",
+  "unit": 1,
+  "level": 1,
+  "title": "New Faces at the Office",
+  "titleVi": "Gương mặt mới ở văn phòng",
+  "text": [
+   "Good morning, everyone! Please say hello to two new people on our team.",
+   "This is Elena Duarte. She is a graphic designer, and she is originally from Lisbon, Portugal. Elena is twenty-nine years old. Her nickname is Leni, so please call her that. She is single, and she is a big fan of old movies.",
+   "And this is Tuan Pham. Tuan is a computer programmer from Da Nang, Vietnam. He is thirty-four, and he is married. His wife, Mai, is a photographer. Tuan is also a great singer!",
+   "Elena’s desk is next to the window, and Tuan’s desk is across from the kitchen. They are both very friendly. Come and meet them at 10:00 today in Room 5. There is coffee for everyone."
+  ],
+  "words": [
+   [
+    "originally from",
+    "vốn quê ở"
+   ],
+   [
+    "graphic designer",
+    "nhà thiết kế đồ họa"
+   ],
+   [
+    "nickname",
+    "biệt danh"
+   ],
+   [
+    "single",
+    "độc thân"
+   ],
+   [
+    "across from",
+    "đối diện với"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What is this message for?",
+    "options": [
+     "To introduce two new colleagues",
+     "To invite people to a wedding",
+     "To describe a new office building",
+     "To find a new photographer"
+    ],
+    "answer": 0,
+    "explain": "Cả bài giới thiệu hai người mới vào nhóm là Elena và Tuan. Không có đám cưới hay việc tuyển người.",
+    "vi": "Tin nhắn này dùng để làm gì?",
+    "evidence": "Please say hello to two new people on our team."
+   },
+   {
+    "kind": "info",
+    "q": "What is Elena’s occupation?",
+    "options": [
+     "Graphic designer",
+     "Computer programmer",
+     "Photographer",
+     "Singer"
+    ],
+    "answer": 0,
+    "explain": "Elena là graphic designer. Tuan là lập trình viên, còn nhiếp ảnh gia là vợ của Tuan.",
+    "vi": "Elena làm nghề gì?",
+    "evidence": "She is a graphic designer"
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Tuan’s wife is a photographer.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "explain": "Bài viết nói vợ của Tuan, tên Mai, là nhiếp ảnh gia.",
+    "vi": "Đúng hay sai: Vợ của Tuan là nhiếp ảnh gia.",
+    "evidence": "His wife, Mai, is a photographer."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Elena is married.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Elena độc thân (single). Người đã kết hôn là Tuan.",
+    "vi": "Đúng hay sai: Elena đã kết hôn.",
+    "evidence": "She is single"
+   },
+   {
+    "kind": "info",
+    "q": "Where is Tuan’s desk?",
+    "options": [
+     "Across from the kitchen",
+     "Next to the window",
+     "In Room 5",
+     "Next to Elena’s desk"
+    ],
+    "answer": 0,
+    "explain": "Bàn của Tuan đối diện nhà bếp. Bàn cạnh cửa sổ là của Elena, còn Room 5 là chỗ gặp mặt.",
+    "vi": "Bàn làm việc của Tuan ở đâu?",
+    "evidence": "Tuan’s desk is across from the kitchen"
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: Everyone can call Elena “___”.",
+    "options": [
+     "Leni",
+     "Mai",
+     "Duarte",
+     "Lisbon"
+    ],
+    "answer": 0,
+    "explain": "Leni là biệt danh của Elena. Mai là vợ Tuan, Duarte là họ của Elena, Lisbon là quê của cô.",
+    "vi": "Hoàn thành câu: Mọi người có thể gọi Elena là “___”.",
+    "evidence": "Her nickname is Leni"
+   }
+  ]
+ },
+ {
+  "id": "u1b",
+  "unit": 1,
+  "level": 2,
+  "title": "Three Reasons to Learn English",
+  "titleVi": "Ba lý do học tiếng Anh",
+  "text": [
+   "Why are you in an English class? We asked three students at a night school in Toronto.",
+   "“I’m here for business,” says Marek, a salesperson from Poland. “My company is international. My colleagues are from nine different countries, and English is our common language.”",
+   "Yuna is from Busan, Korea. She is an athlete, not an office worker. “I’m here for travel. My team is in a new city every month. I want to talk to people, not only to my phone!”",
+   "The third student, Omar, is seventy-one. He is originally from Egypt, but his hometown now is Toronto. “My grandchildren are Canadian,” he says with a smile. “Their Arabic is not very good, and my English is not very good. So I study, and they study, too. Now we keep in touch every day.”"
+  ],
+  "words": [
+   [
+    "for business",
+    "để phục vụ công việc"
+   ],
+   [
+    "common language",
+    "ngôn ngữ chung"
+   ],
+   [
+    "athlete",
+    "vận động viên"
+   ],
+   [
+    "hometown",
+    "quê nhà, nơi sinh sống gắn bó"
+   ],
+   [
+    "keep in touch",
+    "giữ liên lạc"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What is the best title for this text?",
+    "options": [
+     "Different people, different reasons to study English",
+     "How to find a job in Canada",
+     "The best night schools in Toronto",
+     "Why Arabic is a difficult language"
+    ],
+    "answer": 0,
+    "explain": "Bài phỏng vấn ba người với ba lý do học tiếng Anh khác nhau. Các lựa chọn khác chỉ nhắc đến một chi tiết hoặc không có trong bài.",
+    "vi": "Tiêu đề nào hợp nhất với bài đọc?",
+    "evidence": "Why are you in an English class? We asked three students"
+   },
+   {
+    "kind": "info",
+    "q": "Who needs English for work with international colleagues?",
+    "options": [
+     "Marek",
+     "Yuna",
+     "Omar",
+     "Omar’s grandchildren"
+    ],
+    "answer": 0,
+    "explain": "Marek nói đồng nghiệp của anh đến từ chín nước và tiếng Anh là ngôn ngữ chung.",
+    "vi": "Ai cần tiếng Anh để làm việc với đồng nghiệp quốc tế?",
+    "evidence": "My colleagues are from nine different countries"
+   },
+   {
+    "kind": "info",
+    "q": "What is Yuna’s occupation?",
+    "options": [
+     "She is an athlete.",
+     "She is an office worker.",
+     "She is a tour guide.",
+     "She is a salesperson."
+    ],
+    "answer": 0,
+    "explain": "Bài nói rõ Yuna là vận động viên, không phải nhân viên văn phòng.",
+    "vi": "Yuna làm nghề gì?",
+    "evidence": "She is an athlete, not an office worker."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Omar’s grandchildren speak perfect Arabic.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Omar nói tiếng Ả Rập của các cháu không giỏi lắm.",
+    "vi": "Đúng hay sai: Các cháu của Omar nói tiếng Ả Rập rất giỏi.",
+    "evidence": "Their Arabic is not very good"
+   },
+   {
+    "kind": "word",
+    "q": "In the text, “common language” means a language that ___.",
+    "options": [
+     "everyone in the group can use",
+     "is very easy to learn",
+     "only one person speaks",
+     "people use at home"
+    ],
+    "answer": 0,
+    "explain": "Đồng nghiệp đến từ chín nước nên “common language” là ngôn ngữ mà cả nhóm cùng dùng được.",
+    "vi": "Trong bài, “common language” nghĩa là ngôn ngữ mà ___.",
+    "evidence": "English is our common language"
+   },
+   {
+    "kind": "infer",
+    "q": "Why is Omar in the class?",
+    "options": [
+     "To talk with his grandchildren",
+     "To get a job in an office",
+     "To travel with a sports team",
+     "To teach Arabic"
+    ],
+    "answer": 0,
+    "explain": "Omar học để trò chuyện với các cháu: giờ ông cháu giữ liên lạc mỗi ngày.",
+    "vi": "Vì sao Omar đi học?",
+    "evidence": "Now we keep in touch every day."
+   }
+  ]
+ },
+ {
+  "id": "u2a",
+  "unit": 2,
+  "level": 1,
+  "title": "This Weekend in Riverton",
+  "titleVi": "Cuối tuần này ở Riverton",
+  "text": [
+   "Are you free this weekend? There is something for everyone in Riverton!",
+   "FRIDAY: Do you like jazz? The Blue Door Trio is at the Lantern Club at 8:30 P.M. The club is on Oak Street, next to the bank. Tickets are $12.",
+   "SATURDAY: Bring your family to a free art exhibit at the Riverton Library. The doors open at 10:00 in the morning. The library is across from the train station.",
+   "SUNDAY: See the play “My Noisy Neighbor” at the Park Theater at 2:00 P.M. It is very funny! The theater is around the corner from City Hall. Tickets are $15, or $8 for students.",
+   "Would you like to go, but you don’t have a car? No problem. The number 4 bus stops at all three places."
+  ],
+  "words": [
+   [
+    "art exhibit",
+    "triển lãm nghệ thuật"
+   ],
+   [
+    "play",
+    "vở kịch"
+   ],
+   [
+    "next to",
+    "bên cạnh"
+   ],
+   [
+    "across from",
+    "đối diện với"
+   ],
+   [
+    "around the corner from",
+    "ngay góc đường gần"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What kind of text is this?",
+    "options": [
+     "A guide to weekend events",
+     "A review of a jazz concert",
+     "A letter to a friend",
+     "A list of bus times"
+    ],
+    "answer": 0,
+    "explain": "Bài liệt kê sự kiện thứ Sáu, thứ Bảy, Chủ nhật kèm giờ, địa điểm và giá vé, nên là bản tin sự kiện cuối tuần.",
+    "vi": "Đây là loại văn bản gì?",
+    "evidence": "There is something for everyone in Riverton!"
+   },
+   {
+    "kind": "info",
+    "q": "Which event is free?",
+    "options": [
+     "The art exhibit",
+     "The jazz concert",
+     "The play",
+     "All three events"
+    ],
+    "answer": 0,
+    "explain": "Chỉ triển lãm nghệ thuật là miễn phí. Nhạc jazz vé 12 đô, vở kịch 15 đô (sinh viên 8 đô).",
+    "vi": "Sự kiện nào miễn phí?",
+    "evidence": "a free art exhibit at the Riverton Library"
+   },
+   {
+    "kind": "info",
+    "q": "Where is the Lantern Club?",
+    "options": [
+     "Next to the bank",
+     "Across from the train station",
+     "Around the corner from City Hall",
+     "Next to the library"
+    ],
+    "answer": 0,
+    "explain": "Lantern Club nằm trên Oak Street, cạnh ngân hàng. Đối diện ga là thư viện, gần City Hall là nhà hát.",
+    "vi": "Lantern Club ở đâu?",
+    "evidence": "The club is on Oak Street, next to the bank."
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: The play is ___ Sunday ___ 2:00 P.M.",
+    "options": [
+     "on / at",
+     "in / at",
+     "at / on",
+     "on / in"
+    ],
+    "answer": 0,
+    "explain": "Thứ trong tuần dùng on, giờ cụ thể dùng at: on Sunday at 2:00 P.M.",
+    "vi": "Hoàn thành câu: Vở kịch diễn ra vào Chủ nhật lúc 2 giờ chiều.",
+    "evidence": "at the Park Theater at 2:00 P.M."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Students pay $15 for the play.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Vé thường 15 đô, còn sinh viên chỉ trả 8 đô.",
+    "vi": "Đúng hay sai: Sinh viên trả 15 đô để xem kịch.",
+    "evidence": "Tickets are $15, or $8 for students."
+   },
+   {
+    "kind": "infer",
+    "q": "Mia is only free on Saturday morning. Which event is good for her?",
+    "options": [
+     "The art exhibit at the library",
+     "The Blue Door Trio",
+     "“My Noisy Neighbor”",
+     "No event is good for her"
+    ],
+    "answer": 0,
+    "explain": "Mia rảnh sáng thứ Bảy, đúng lúc triển lãm mở cửa lúc 10 giờ sáng thứ Bảy.",
+    "vi": "Mia chỉ rảnh sáng thứ Bảy. Sự kiện nào hợp với cô ấy?",
+    "evidence": "The doors open at 10:00 in the morning."
+   }
+  ]
+ },
+ {
+  "id": "u2b",
+  "unit": 2,
+  "level": 2,
+  "title": "Messages About a Concert",
+  "titleVi": "Tin nhắn hẹn đi xem hòa nhạc",
+  "text": [
+   "Ben: Hi, Sara! Would you like to go to a concert on Saturday? It’s folk music, at the Green Arena.",
+   "Sara: I’d love to, but I’m busy on Saturday. My cousin’s birthday party is at 6:00. Too bad!",
+   "Ben: There’s another show on Sunday at 7:30.",
+   "Sara: Sunday is perfect! But I’m not a big folk fan. I prefer rock. Is the band good?",
+   "Ben: They’re fantastic. It’s not quiet folk music. They play it like rock!",
+   "Sara: OK, you win. How do I get to the arena?",
+   "Ben: Take the subway to Market Square. Go out and turn left. Walk two blocks to the light, and then turn right. The arena is on the corner of Hill Street and Third Avenue.",
+   "Sara: Great. Let’s meet at the coffee shop across the street at 7:00.",
+   "Ben: See you there!"
+  ],
+  "words": [
+   [
+    "folk music",
+    "nhạc dân gian"
+   ],
+   [
+    "arena",
+    "nhà thi đấu, sân biểu diễn lớn"
+   ],
+   [
+    "prefer",
+    "thích hơn"
+   ],
+   [
+    "block",
+    "dãy phố"
+   ],
+   [
+    "at the light",
+    "tại đèn giao thông"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What are Ben and Sara doing in these messages?",
+    "options": [
+     "Making plans for a concert",
+     "Planning a birthday party",
+     "Talking about a new coffee shop",
+     "Buying music online"
+    ],
+    "answer": 0,
+    "explain": "Hai người hẹn ngày, giờ, chỗ gặp để đi xem hòa nhạc. Tiệc sinh nhật chỉ là lý do Sara bận thứ Bảy.",
+    "vi": "Ben và Sara đang làm gì trong đoạn tin nhắn?",
+    "evidence": "Would you like to go to a concert on Saturday?"
+   },
+   {
+    "kind": "info",
+    "q": "Why can’t Sara go on Saturday?",
+    "options": [
+     "She has a birthday party.",
+     "She doesn’t like Ben’s band.",
+     "She has to work.",
+     "The tickets are expensive."
+    ],
+    "answer": 0,
+    "explain": "Sara bận dự tiệc sinh nhật của người anh/chị/em họ lúc 6 giờ thứ Bảy.",
+    "vi": "Vì sao Sara không đi được thứ Bảy?",
+    "evidence": "My cousin’s birthday party is at 6:00."
+   },
+   {
+    "kind": "info",
+    "q": "What kind of music does Sara prefer?",
+    "options": [
+     "Rock",
+     "Folk",
+     "Jazz",
+     "Classical"
+    ],
+    "answer": 0,
+    "explain": "Sara nói cô không mê nhạc folk và thích rock hơn.",
+    "vi": "Sara thích thể loại nhạc nào hơn?",
+    "evidence": "I prefer rock."
+   },
+   {
+    "kind": "word",
+    "q": "Sara says, “Too bad!” What does she mean?",
+    "options": [
+     "She is sorry that she can’t go.",
+     "The music is terrible.",
+     "Ben is a bad friend.",
+     "The party is boring."
+    ],
+    "answer": 0,
+    "explain": "Too bad! dùng để bày tỏ tiếc nuối: Sara tiếc vì không đi được thứ Bảy.",
+    "vi": "Sara nói “Too bad!”. Ý cô ấy là gì?",
+    "evidence": "I’d love to, but I’m busy on Saturday."
+   },
+   {
+    "kind": "info",
+    "q": "From Market Square, what does Sara do first?",
+    "options": [
+     "Turn left",
+     "Turn right",
+     "Walk to Third Avenue",
+     "Cross Hill Street"
+    ],
+    "answer": 0,
+    "explain": "Ra khỏi ga, việc đầu tiên là rẽ trái, sau đó đi hai dãy phố đến đèn rồi mới rẽ phải.",
+    "vi": "Từ ga Market Square, Sara làm gì đầu tiên?",
+    "evidence": "Go out and turn left."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Ben and Sara plan to meet 30 minutes before the show.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "explain": "Buổi diễn lúc 7:30, họ gặp nhau lúc 7:00, tức sớm hơn 30 phút.",
+    "vi": "Đúng hay sai: Ben và Sara hẹn gặp trước giờ diễn 30 phút.",
+    "evidence": "Let’s meet at the coffee shop across the street at 7:00."
+   }
+  ]
+ },
+ {
+  "id": "u3a",
+  "unit": 3,
+  "level": 1,
+  "title": "My Big, Noisy Family",
+  "titleVi": "Gia đình đông vui của tôi",
+  "text": [
+   "My name is Hana, and I come from a very large family. My mother has four brothers and two sisters, so I have a lot of uncles and aunts. I have nineteen cousins!",
+   "My parents are divorced. I live with my mother and my stepfather, Joe. Joe has a son, Kenji, from his first marriage. Kenji is my stepbrother. We don’t look alike, of course, but we like the same kind of music, and we both hate vegetables.",
+   "My older sister, Aya, lives in another city with her husband. They have twin girls, Rin and Mei. My nieces are three years old. They look exactly alike, but they are very different. Rin talks all day, and Mei hardly says a word.",
+   "Every New Year, the whole family comes to our house. It’s noisy, but I love it."
+  ],
+  "words": [
+   [
+    "stepfather",
+    "bố dượng"
+   ],
+   [
+    "stepbrother",
+    "anh/em trai kế"
+   ],
+   [
+    "look alike",
+    "trông giống nhau"
+   ],
+   [
+    "twin",
+    "sinh đôi"
+   ],
+   [
+    "niece",
+    "cháu gái"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What is the text mostly about?",
+    "options": [
+     "The people in Hana’s family",
+     "Hana’s New Year party",
+     "Problems between stepbrothers",
+     "Life in another city"
+    ],
+    "answer": 0,
+    "explain": "Hana lần lượt kể về các thành viên trong gia đình. Tết chỉ được nhắc ở đoạn cuối.",
+    "vi": "Bài đọc chủ yếu nói về điều gì?",
+    "evidence": "I come from a very large family."
+   },
+   {
+    "kind": "info",
+    "q": "Who is Kenji?",
+    "options": [
+     "Joe’s son",
+     "Hana’s cousin",
+     "Aya’s husband",
+     "Hana’s uncle"
+    ],
+    "answer": 0,
+    "explain": "Kenji là con trai của Joe (bố dượng) từ cuộc hôn nhân đầu, tức anh/em trai kế của Hana.",
+    "vi": "Kenji là ai?",
+    "evidence": "Joe has a son, Kenji, from his first marriage."
+   },
+   {
+    "kind": "info",
+    "q": "How are Hana and Kenji similar?",
+    "options": [
+     "They like the same kind of music.",
+     "They look alike.",
+     "They have the same mother.",
+     "They love vegetables."
+    ],
+    "answer": 0,
+    "explain": "Hai người thích cùng loại nhạc. Họ không giống nhau về ngoại hình và đều ghét rau.",
+    "vi": "Hana và Kenji giống nhau ở điểm nào?",
+    "evidence": "we like the same kind of music"
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: Rin and Mei are Hana’s ___.",
+    "options": [
+     "nieces",
+     "cousins",
+     "sisters",
+     "aunts"
+    ],
+    "answer": 0,
+    "explain": "Rin và Mei là con của chị gái Hana, nên là cháu gái (nieces).",
+    "vi": "Hoàn thành câu: Rin và Mei là ___ của Hana.",
+    "evidence": "My nieces are three years old."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Rin and Mei have the same personality.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Hai bé trông giống hệt nhau nhưng rất khác nhau: Rin nói cả ngày, Mei hầu như không nói.",
+    "vi": "Đúng hay sai: Rin và Mei có tính cách giống nhau.",
+    "evidence": "They look exactly alike, but they are very different."
+   },
+   {
+    "kind": "infer",
+    "q": "How does Hana feel about the family visit at New Year?",
+    "options": [
+     "She enjoys it.",
+     "She thinks it is boring.",
+     "She is angry about the noise.",
+     "She wants a smaller party."
+    ],
+    "answer": 0,
+    "explain": "Hana nói tuy ồn ào nhưng cô rất thích.",
+    "vi": "Hana cảm thấy thế nào về dịp cả nhà tụ họp đầu năm?",
+    "evidence": "It’s noisy, but I love it."
+   }
+  ]
+ },
+ {
+  "id": "u3b",
+  "unit": 3,
+  "level": 2,
+  "title": "Three Generations, One House",
+  "titleVi": "Ba thế hệ, một mái nhà",
+  "text": [
+   "Many young adults move out when they find a job. Diego Ramos, 27, has a good job at a bank, but he doesn’t want to move out. He lives with his parents, his grandmother, and his sister’s family. That’s eight people in one house!",
+   "“People ask me, ‘Don’t you want your own apartment?’” Diego says. “But the cost of housing is very high here, and I like my family.”",
+   "How does it work? Everyone helps. Diego’s father cooks. His brother-in-law does the laundry. Diego pays the Internet and electricity bills, and he drives his nephew to school. His grandmother doesn’t do any chores. “She tells us what to do,” he laughs. “That’s her job!”",
+   "There is one problem. The house has only two bathrooms. “Who takes a shower first? We have the same discussion every morning,” says Diego."
+  ],
+  "words": [
+   [
+    "move out",
+    "dọn ra ở riêng"
+   ],
+   [
+    "cost of housing",
+    "chi phí nhà ở"
+   ],
+   [
+    "brother-in-law",
+    "anh/em rể"
+   ],
+   [
+    "chores",
+    "việc nhà"
+   ],
+   [
+    "bill",
+    "hóa đơn"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What is the main idea of the text?",
+    "options": [
+     "A big family can live together when everyone helps.",
+     "Young adults never want to leave home.",
+     "Banks give good jobs to young people.",
+     "Grandparents have to do household chores."
+    ],
+    "answer": 0,
+    "explain": "Bài kể cách gia đình tám người sống chung nhờ ai cũng góp sức. Các ý khác sai hoặc không có trong bài.",
+    "vi": "Ý chính của bài đọc là gì?",
+    "evidence": "How does it work? Everyone helps."
+   },
+   {
+    "kind": "info",
+    "q": "What does Diego’s brother-in-law do in the house?",
+    "options": [
+     "The laundry",
+     "The cooking",
+     "The shopping",
+     "Nothing"
+    ],
+    "answer": 0,
+    "explain": "Anh/em rể của Diego lo giặt giũ. Người nấu ăn là bố Diego.",
+    "vi": "Anh/em rể của Diego làm việc gì trong nhà?",
+    "evidence": "His brother-in-law does the laundry."
+   },
+   {
+    "kind": "info",
+    "q": "Why does Diego live with his family? Choose the best answer.",
+    "options": [
+     "Housing is expensive, and he likes his family.",
+     "He doesn’t have a job.",
+     "His grandmother is sick.",
+     "He is recently divorced."
+    ],
+    "answer": 0,
+    "explain": "Diego nêu hai lý do: chi phí nhà ở cao và anh thích sống cùng gia đình. Anh có việc tốt ở ngân hàng.",
+    "vi": "Vì sao Diego sống cùng gia đình? Chọn đáp án đúng nhất.",
+    "evidence": "the cost of housing is very high here, and I like my family"
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Diego helps his family with money.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "explain": "Diego trả tiền Internet và tiền điện, tức là có góp chi phí.",
+    "vi": "Đúng hay sai: Diego phụ giúp gia đình về tiền bạc.",
+    "evidence": "Diego pays the Internet and electricity bills"
+   },
+   {
+    "kind": "word",
+    "q": "In the text, “chores” are ___.",
+    "options": [
+     "jobs you do in the house",
+     "people in a family",
+     "rooms in a house",
+     "bills you pay every month"
+    ],
+    "answer": 0,
+    "explain": "Chores là việc nhà như nấu ăn, giặt giũ. Bà không phải làm việc nào trong số đó.",
+    "vi": "Trong bài, “chores” là ___.",
+    "evidence": "His grandmother doesn’t do any chores."
+   },
+   {
+    "kind": "infer",
+    "q": "What does the family discuss every morning?",
+    "options": [
+     "Who uses the bathroom first",
+     "Who cooks breakfast",
+     "Who pays the bills",
+     "Who drives to school"
+    ],
+    "answer": 0,
+    "explain": "Nhà chỉ có hai phòng tắm nên sáng nào cũng bàn xem ai tắm trước.",
+    "vi": "Sáng nào gia đình cũng bàn về chuyện gì?",
+    "evidence": "Who takes a shower first?"
+   }
+  ]
+ },
+ {
+  "id": "u4a",
+  "unit": 4,
+  "level": 1,
+  "title": "The Corner Table",
+  "titleVi": "Nhà hàng Góc Phố",
+  "text": [
+   "THE CORNER TABLE: Lunch Menu",
+   "Appetizers: tomato soup $4, fried clams $7, small green salad $4.",
+   "Main courses (all main courses come with rice or bread): grilled fish $13, roast chicken $11, pasta with vegetables $10.",
+   "Desserts: apple pie $5, fresh fruit $4. Beverages: water (free), juice $3, coffee or tea $2.",
+   "Good to know: Do you want a small lunch? You can order a half-portion of any main course for $7. Are you a vegetarian? The pasta and the tomato soup are for you. There is no meat or fish in them.",
+   "The tip is not included in the check. We’re sorry, but we don’t accept credit cards. There is an ATM next door."
+  ],
+  "words": [
+   [
+    "main course",
+    "món chính"
+   ],
+   [
+    "half-portion",
+    "nửa khẩu phần"
+   ],
+   [
+    "vegetarian",
+    "người ăn chay"
+   ],
+   [
+    "included",
+    "đã bao gồm"
+   ],
+   [
+    "ATM",
+    "máy rút tiền"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "info",
+    "q": "What comes with the grilled fish?",
+    "options": [
+     "Rice or bread",
+     "Soup or salad",
+     "A beverage",
+     "Fresh fruit"
+    ],
+    "answer": 0,
+    "explain": "Mọi món chính đều kèm cơm hoặc bánh mì, kể cả cá nướng.",
+    "vi": "Món cá nướng có kèm gì?",
+    "evidence": "all main courses come with rice or bread"
+   },
+   {
+    "kind": "info",
+    "q": "How much is a half-portion of roast chicken?",
+    "options": [
+     "$7",
+     "$11",
+     "$4",
+     "$5"
+    ],
+    "answer": 0,
+    "explain": "Nửa phần của bất kỳ món chính nào cũng là 7 đô. 11 đô là giá phần đầy đủ.",
+    "vi": "Nửa phần gà quay giá bao nhiêu?",
+    "evidence": "You can order a half-portion of any main course for $7."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Water is free at this restaurant.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "explain": "Trong mục đồ uống, nước lọc ghi là miễn phí (free).",
+    "vi": "Đúng hay sai: Nước lọc ở nhà hàng này miễn phí.",
+    "evidence": "water (free)"
+   },
+   {
+    "kind": "infer",
+    "q": "Lena doesn’t eat meat or fish. Which lunch is good for her?",
+    "options": [
+     "Tomato soup and pasta",
+     "Fried clams and pasta",
+     "Tomato soup and roast chicken",
+     "Green salad and grilled fish"
+    ],
+    "answer": 0,
+    "explain": "Súp cà chua và mì Ý đều không có thịt cá. Fried clams là hải sản, còn lại có gà hoặc cá.",
+    "vi": "Lena không ăn thịt cá. Bữa trưa nào hợp với cô ấy?",
+    "evidence": "There is no meat or fish in them."
+   },
+   {
+    "kind": "infer",
+    "q": "What do you need to pay for lunch here?",
+    "options": [
+     "Cash",
+     "A credit card",
+     "A check from your bank",
+     "A phone app"
+    ],
+    "answer": 0,
+    "explain": "Nhà hàng không nhận thẻ tín dụng và chỉ có máy ATM bên cạnh, nên cần trả tiền mặt.",
+    "vi": "Bạn cần gì để trả tiền bữa trưa ở đây?",
+    "evidence": "we don’t accept credit cards"
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: The tip ___ included in the check.",
+    "options": [
+     "is not",
+     "is",
+     "are not",
+     "does not"
+    ],
+    "answer": 0,
+    "explain": "Bài nói tiền boa chưa tính vào hóa đơn. The tip là số ít nên dùng is not.",
+    "vi": "Hoàn thành câu: Tiền boa ___ được tính vào hóa đơn.",
+    "evidence": "The tip is not included in the check."
+   }
+  ]
+ },
+ {
+  "id": "u4b",
+  "unit": 4,
+  "level": 2,
+  "title": "What’s in Your Fridge?",
+  "titleVi": "Trong tủ lạnh nhà bạn có gì?",
+  "text": [
+   "Dr. Amira Salem is a food doctor with an unusual habit: she looks inside people’s refrigerators. “Your fridge tells me a lot about your health,” she says.",
+   "Today, Dr. Salem is in Paul’s kitchen. There is a lot of cheese and butter in his fridge. There are six bottles of sweet soda, but there isn’t any fruit. There are some carrots, but they are very old. “I’m always busy,” Paul says. “There’s never anything healthy to eat, so I order pizza.”",
+   "Dr. Salem doesn’t say, “Never eat pizza!” Her advice is simple. Put healthy snacks, such as grapes, yogurt, and nuts, in the front of the fridge. Put the sweet drinks in the back, or don’t buy them. Eat a smaller portion, and share desserts with a friend.",
+   "“You don’t need a perfect fridge,” she says. “You need a better one.”"
+  ],
+  "words": [
+   [
+    "habit",
+    "thói quen"
+   ],
+   [
+    "soda",
+    "nước ngọt có ga"
+   ],
+   [
+    "healthy",
+    "tốt cho sức khỏe"
+   ],
+   [
+    "advice",
+    "lời khuyên"
+   ],
+   [
+    "portion",
+    "khẩu phần"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What does Dr. Salem want people to do?",
+    "options": [
+     "Make small, healthy changes",
+     "Stop eating pizza forever",
+     "Buy a new refrigerator",
+     "Eat only fruit and vegetables"
+    ],
+    "answer": 0,
+    "explain": "Lời khuyên của bác sĩ là các thay đổi nhỏ: để đồ lành mạnh phía trước, ăn phần nhỏ hơn. Bà không cấm pizza.",
+    "vi": "Bác sĩ Salem muốn mọi người làm gì?",
+    "evidence": "You need a better one."
+   },
+   {
+    "kind": "info",
+    "q": "What isn’t there in Paul’s fridge?",
+    "options": [
+     "Fruit",
+     "Cheese",
+     "Soda",
+     "Carrots"
+    ],
+    "answer": 0,
+    "explain": "Tủ lạnh của Paul không có trái cây. Phô mai, nước ngọt và cà rốt (cũ) đều có.",
+    "vi": "Trong tủ lạnh của Paul không có gì?",
+    "evidence": "there isn’t any fruit"
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: There ___ some old carrots in Paul’s fridge.",
+    "options": [
+     "are",
+     "is",
+     "isn’t",
+     "has"
+    ],
+    "answer": 0,
+    "explain": "Carrots là số nhiều đếm được nên dùng There are.",
+    "vi": "Hoàn thành câu: Có vài củ cà rốt cũ trong tủ lạnh của Paul.",
+    "evidence": "There are some carrots, but they are very old."
+   },
+   {
+    "kind": "info",
+    "q": "Why does Paul order pizza?",
+    "options": [
+     "He is busy and has nothing healthy at home.",
+     "He doesn’t like cheese.",
+     "His doctor tells him to.",
+     "Pizza is cheap in his city."
+    ],
+    "answer": 0,
+    "explain": "Paul nói anh luôn bận và trong nhà chẳng bao giờ có gì lành mạnh để ăn.",
+    "vi": "Vì sao Paul gọi pizza?",
+    "evidence": "There’s never anything healthy to eat, so I order pizza."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Dr. Salem thinks healthy snacks belong in the back of the fridge.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Bà khuyên để đồ ăn vặt lành mạnh ở phía trước, còn nước ngọt để phía sau.",
+    "vi": "Đúng hay sai: Bác sĩ Salem cho rằng nên để đồ ăn vặt lành mạnh ở phía sau tủ lạnh.",
+    "evidence": "in the front of the fridge"
+   },
+   {
+    "kind": "word",
+    "q": "In the text, “a smaller portion” means ___.",
+    "options": [
+     "less food on your plate",
+     "a cheaper restaurant",
+     "a small refrigerator",
+     "food without sugar"
+    ],
+    "answer": 0,
+    "explain": "Portion là lượng thức ăn cho một lần ăn, nên a smaller portion là ăn ít lại.",
+    "vi": "Trong bài, “a smaller portion” nghĩa là ___.",
+    "evidence": "Eat a smaller portion"
+   }
+  ]
+ },
+ {
+  "id": "u5a",
+  "unit": 5,
+  "level": 1,
+  "title": "Help! Nothing Is Working",
+  "titleVi": "Cứu với! Chẳng có gì hoạt động",
+  "text": [
+   "To: Building Manager. From: Nadia Karim, Apartment 12B.",
+   "Dear Mr. Lopez, I’m writing because I’m having some problems in my apartment today.",
+   "First, the air conditioner isn’t working. It turns on, but it’s making a funny sound, and the air isn’t cold. Second, the kitchen sink is clogged. Water is sitting in it right now. And the bedroom window won’t open, so it’s very hot in here!",
+   "I’m working at home this week, so you can send someone at any time. Please call before you come because I’m using my headphones, and I can’t hear the door.",
+   "By the way, my neighbor in 12A is having the same problem with her sink. Maybe you can fix both.",
+   "Thank you, Nadia"
+  ],
+  "words": [
+   [
+    "clogged",
+    "bị tắc"
+   ],
+   [
+    "won’t open",
+    "không mở được"
+   ],
+   [
+    "air conditioner",
+    "máy điều hòa"
+   ],
+   [
+    "headphones",
+    "tai nghe"
+   ],
+   [
+    "fix",
+    "sửa"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "Why is Nadia writing to Mr. Lopez?",
+    "options": [
+     "To ask him to fix things in her apartment",
+     "To thank him for his work",
+     "To invite him to dinner",
+     "To say she is moving out"
+    ],
+    "answer": 0,
+    "explain": "Nadia liệt kê các thứ hỏng trong căn hộ và nhờ quản lý cử người đến sửa.",
+    "vi": "Vì sao Nadia viết thư cho ông Lopez?",
+    "evidence": "I’m having some problems in my apartment today"
+   },
+   {
+    "kind": "info",
+    "q": "What is the problem with the air conditioner?",
+    "options": [
+     "It makes a funny sound and isn’t cold.",
+     "It won’t turn on.",
+     "It is too cold.",
+     "Water is coming out of it."
+    ],
+    "answer": 0,
+    "explain": "Máy vẫn bật được nhưng phát ra tiếng lạ và không mát.",
+    "vi": "Máy điều hòa bị sao?",
+    "evidence": "it’s making a funny sound, and the air isn’t cold"
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: The bedroom window is open.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Cửa sổ phòng ngủ không mở được (won’t open), nên trong phòng rất nóng.",
+    "vi": "Đúng hay sai: Cửa sổ phòng ngủ đang mở.",
+    "evidence": "the bedroom window won’t open"
+   },
+   {
+    "kind": "info",
+    "q": "What does Nadia want Mr. Lopez to do before he sends someone?",
+    "options": [
+     "Call her",
+     "Knock on the door",
+     "Send an e-mail",
+     "Talk to her neighbor"
+    ],
+    "answer": 0,
+    "explain": "Nadia nhờ gọi điện trước vì cô đeo tai nghe, không nghe được tiếng cửa.",
+    "vi": "Nadia muốn ông Lopez làm gì trước khi cử người đến?",
+    "evidence": "Please call before you come"
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: Nadia ___ at home this week.",
+    "options": [
+     "is working",
+     "works not",
+     "working",
+     "are working"
+    ],
+    "answer": 0,
+    "explain": "Việc đang diễn ra trong giai đoạn này dùng hiện tại tiếp diễn: Nadia is working.",
+    "vi": "Hoàn thành câu: Tuần này Nadia ___ ở nhà.",
+    "evidence": "I’m working at home this week"
+   },
+   {
+    "kind": "infer",
+    "q": "What is the same in apartments 12A and 12B?",
+    "options": [
+     "The sink is clogged.",
+     "The window won’t open.",
+     "The air conditioner is broken.",
+     "The headphones aren’t working."
+    ],
+    "answer": 0,
+    "explain": "Hàng xóm 12A gặp cùng vấn đề với bồn rửa, tức là cũng bị tắc.",
+    "vi": "Căn hộ 12A và 12B có điểm gì giống nhau?",
+    "evidence": "my neighbor in 12A is having the same problem with her sink"
+   }
+  ]
+ },
+ {
+  "id": "u5b",
+  "unit": 5,
+  "level": 2,
+  "title": "Old Phone, New Life",
+  "titleVi": "Điện thoại cũ, cuộc sống mới",
+  "text": [
+   "Do you have an old smartphone in your desk? You’re not alone. Many people buy a new phone and forget the old one. But an “obsolete” phone can still be useful.",
+   "Sofia is using her old phone as a webcam. “It’s watching my cat right now,” she says. “I’m at work, and I can see him on my laptop. He’s sleeping on the keyboard!”",
+   "Minh’s old phone is in his kitchen. He listens to audiobooks and looks at recipes on it while he cooks. “The screen is a little broken, but it’s fine,” he says. “I don’t worry about water or oil.”",
+   "Before you give your old phone a new job, do three things. Upload your photos to your computer, delete your bank apps, and check the battery. If the battery is hot or very big, don’t use the phone. Take it to an electronics store."
+  ],
+  "words": [
+   [
+    "obsolete",
+    "lỗi thời"
+   ],
+   [
+    "useful",
+    "hữu ích"
+   ],
+   [
+    "audiobook",
+    "sách nói"
+   ],
+   [
+    "delete",
+    "xóa"
+   ],
+   [
+    "battery",
+    "pin"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What is the text mainly about?",
+    "options": [
+     "Useful ways to use an old phone",
+     "How to buy a cheap smartphone",
+     "Why cats like computers",
+     "Problems with new phones"
+    ],
+    "answer": 0,
+    "explain": "Bài đưa ví dụ dùng lại điện thoại cũ (camera, nghe sách trong bếp) và các bước chuẩn bị.",
+    "vi": "Bài đọc chủ yếu nói về điều gì?",
+    "evidence": "an “obsolete” phone can still be useful"
+   },
+   {
+    "kind": "info",
+    "q": "What is Sofia’s old phone doing?",
+    "options": [
+     "Watching her cat",
+     "Playing music",
+     "Printing photos",
+     "Showing recipes"
+    ],
+    "answer": 0,
+    "explain": "Sofia dùng điện thoại cũ làm webcam để trông mèo khi cô đi làm.",
+    "vi": "Điện thoại cũ của Sofia đang làm gì?",
+    "evidence": "It’s watching my cat right now"
+   },
+   {
+    "kind": "word",
+    "q": "In the text, “obsolete” means ___.",
+    "options": [
+     "old and not modern",
+     "small and light",
+     "very expensive",
+     "easy to break"
+    ],
+    "answer": 0,
+    "explain": "Đoạn đầu nói về điện thoại cũ bị bỏ quên khi mua máy mới, nên obsolete là lỗi thời.",
+    "vi": "Trong bài, “obsolete” nghĩa là ___.",
+    "evidence": "Many people buy a new phone and forget the old one."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Minh’s old phone has a perfect screen.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Màn hình điện thoại của Minh hơi hỏng nhưng vẫn dùng được.",
+    "vi": "Đúng hay sai: Điện thoại cũ của Minh có màn hình hoàn hảo.",
+    "evidence": "The screen is a little broken"
+   },
+   {
+    "kind": "info",
+    "q": "What is one thing to do before you use an old phone again?",
+    "options": [
+     "Delete your bank apps",
+     "Buy a new keyboard",
+     "Call the electronics store",
+     "Turn off the webcam"
+    ],
+    "answer": 0,
+    "explain": "Ba việc cần làm: chuyển ảnh sang máy tính, xóa ứng dụng ngân hàng, kiểm tra pin.",
+    "vi": "Một việc cần làm trước khi dùng lại điện thoại cũ là gì?",
+    "evidence": "delete your bank apps"
+   },
+   {
+    "kind": "infer",
+    "q": "Your old phone’s battery is very hot. What is the best idea?",
+    "options": [
+     "Take the phone to an electronics store",
+     "Use it only in the kitchen",
+     "Put it in the freezer",
+     "Give it to a friend"
+    ],
+    "answer": 0,
+    "explain": "Bài khuyên nếu pin nóng hoặc phồng to thì đừng dùng mà mang ra cửa hàng điện tử.",
+    "vi": "Pin điện thoại cũ của bạn rất nóng. Cách nào tốt nhất?",
+    "evidence": "Take it to an electronics store."
+   }
+  ]
+ },
+ {
+  "id": "u6a",
+  "unit": 6,
+  "level": 1,
+  "title": "A Week with Carla",
+  "titleVi": "Một tuần của Carla",
+  "text": [
+   "Carla Mendes is a nurse, and she has to work at night. She usually gets home at 7:00 in the morning. When does she exercise? It isn’t easy, but she has a plan.",
+   "On Mondays and Thursdays, she sleeps until 2:00 in the afternoon, and then she goes swimming. The pool is almost always empty at that time. On Wednesdays, she lifts weights at the gym with her friend Paula. They talk a lot, so they sometimes forget to exercise!",
+   "Carla never works on Sundays. She goes bike riding in the park with her two sons. The boys can ride very fast, and Carla can’t always keep up with them.",
+   "“I don’t have to be a champion,” Carla says. “I just want to stay in shape and have fun.”"
+  ],
+  "words": [
+   [
+    "nurse",
+    "y tá"
+   ],
+   [
+    "lift weights",
+    "tập tạ"
+   ],
+   [
+    "empty",
+    "vắng, trống"
+   ],
+   [
+    "keep up with",
+    "theo kịp"
+   ],
+   [
+    "stay in shape",
+    "giữ dáng"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What is the text about?",
+    "options": [
+     "How a busy nurse finds time to exercise",
+     "Why nurses have to work at night",
+     "How to become a champion",
+     "The best pool in the city"
+    ],
+    "answer": 0,
+    "explain": "Bài kể lịch tập trong tuần của Carla, một y tá làm ca đêm.",
+    "vi": "Bài đọc nói về điều gì?",
+    "evidence": "When does she exercise? It isn’t easy, but she has a plan."
+   },
+   {
+    "kind": "info",
+    "q": "How often does Carla go swimming?",
+    "options": [
+     "Twice a week",
+     "Once a week",
+     "Every day",
+     "Three times a week"
+    ],
+    "answer": 0,
+    "explain": "Carla bơi vào thứ Hai và thứ Năm, tức hai lần một tuần.",
+    "vi": "Carla đi bơi bao lâu một lần?",
+    "evidence": "On Mondays and Thursdays"
+   },
+   {
+    "kind": "info",
+    "q": "Who does Carla go to the gym with?",
+    "options": [
+     "Paula",
+     "Her sons",
+     "Another nurse from work",
+     "No one"
+    ],
+    "answer": 0,
+    "explain": "Thứ Tư Carla tập tạ ở phòng gym với bạn là Paula. Với các con trai, cô đi đạp xe.",
+    "vi": "Carla đi tập gym với ai?",
+    "evidence": "she lifts weights at the gym with her friend Paula"
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Carla has to work on Sundays.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Carla không bao giờ làm việc Chủ nhật.",
+    "vi": "Đúng hay sai: Carla phải làm việc Chủ nhật.",
+    "evidence": "Carla never works on Sundays."
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: Carla’s sons ___ very fast.",
+    "options": [
+     "can ride",
+     "can rides",
+     "can to ride",
+     "cans ride"
+    ],
+    "answer": 0,
+    "explain": "Sau can là động từ nguyên mẫu: can ride.",
+    "vi": "Hoàn thành câu: Các con trai của Carla ___ rất nhanh.",
+    "evidence": "The boys can ride very fast"
+   },
+   {
+    "kind": "word",
+    "q": "“Carla can’t always keep up with them” means that ___.",
+    "options": [
+     "the boys are sometimes faster than Carla",
+     "Carla doesn’t like bike riding",
+     "the boys are always late",
+     "Carla rides alone"
+    ],
+    "answer": 0,
+    "explain": "Keep up with là theo kịp. Các con đạp rất nhanh nên đôi khi Carla bị bỏ lại phía sau.",
+    "vi": "“Carla can’t always keep up with them” nghĩa là ___.",
+    "evidence": "Carla can’t always keep up with them"
+   }
+  ]
+ },
+ {
+  "id": "u6b",
+  "unit": 6,
+  "level": 3,
+  "title": "Never Too Late to Run",
+  "titleVi": "Chạy bộ không bao giờ là quá muộn",
+  "text": [
+   "Every Saturday at 6:00 in the morning, a small group meets at the athletic field on Lake Road. They are members of the “Slow Feet Club.” The oldest member, Mr. Bao, is seventy-eight.",
+   "“People think that running is only for young athletes,” says the club’s trainer, Lucy Grant. “That’s not true. You don’t have to be fast. You have to be regular.”",
+   "New members don’t run at all in the first month. They walk around the track three times a week. In the second month, they walk for four minutes and run for one. After six months, most members can run for twenty minutes.",
+   "Mr. Bao rarely misses a Saturday. He hardly ever eats junk food now, and he sleeps well. But that isn’t the most important thing for him. “I live alone,” he says. “After we run, we always have breakfast together. That’s why I come, even when it rains.”"
+  ],
+  "words": [
+   [
+    "member",
+    "thành viên"
+   ],
+   [
+    "trainer",
+    "huấn luyện viên"
+   ],
+   [
+    "regular",
+    "đều đặn"
+   ],
+   [
+    "track",
+    "đường chạy"
+   ],
+   [
+    "rarely",
+    "hiếm khi"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What is the main idea of the text?",
+    "options": [
+     "Older people can start running slowly and enjoy it.",
+     "Running is only for young athletes.",
+     "Breakfast is the most important meal.",
+     "Everyone has to run every day."
+    ],
+    "answer": 0,
+    "explain": "Câu lạc bộ cho thấy ai cũng có thể bắt đầu chạy từ từ ở mọi tuổi. Ý “chỉ dành cho người trẻ” bị huấn luyện viên bác bỏ.",
+    "vi": "Ý chính của bài đọc là gì?",
+    "evidence": "You don’t have to be fast. You have to be regular."
+   },
+   {
+    "kind": "info",
+    "q": "What do new members do in the first month?",
+    "options": [
+     "They only walk.",
+     "They run for twenty minutes.",
+     "They run for one minute.",
+     "They lift weights."
+    ],
+    "answer": 0,
+    "explain": "Tháng đầu, thành viên mới chưa chạy mà chỉ đi bộ quanh đường chạy ba lần một tuần.",
+    "vi": "Thành viên mới làm gì trong tháng đầu?",
+    "evidence": "New members don’t run at all in the first month."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Mr. Bao often misses the Saturday meeting.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Rarely misses nghĩa là hiếm khi vắng, trái ngược với often.",
+    "vi": "Đúng hay sai: Ông Bao thường vắng mặt vào thứ Bảy.",
+    "evidence": "Mr. Bao rarely misses a Saturday."
+   },
+   {
+    "kind": "word",
+    "q": "Lucy says, “You have to be regular.” In this text, “regular” means ___.",
+    "options": [
+     "you exercise again and again, every week",
+     "you are the same size as other people",
+     "you wear normal clothes",
+     "you run very fast"
+    ],
+    "answer": 0,
+    "explain": "Lucy so sánh với fast: không cần nhanh mà cần đều đặn, tuần nào cũng tập.",
+    "vi": "Lucy nói “You have to be regular.” Ở đây “regular” nghĩa là ___.",
+    "evidence": "You don’t have to be fast."
+   },
+   {
+    "kind": "info",
+    "q": "How long can most members run after six months?",
+    "options": [
+     "Twenty minutes",
+     "Four minutes",
+     "One minute",
+     "Six minutes"
+    ],
+    "answer": 0,
+    "explain": "Sau sáu tháng, phần lớn thành viên chạy được 20 phút.",
+    "vi": "Sau sáu tháng, đa số thành viên chạy được bao lâu?",
+    "evidence": "most members can run for twenty minutes"
+   },
+   {
+    "kind": "infer",
+    "q": "What is the most important reason Mr. Bao comes to the club?",
+    "options": [
+     "He enjoys spending time with other people.",
+     "He wants to win a race.",
+     "He can’t cook breakfast.",
+     "His doctor says he has to."
+    ],
+    "answer": 0,
+    "explain": "Ông sống một mình và nói lý do ông đến là bữa sáng cùng mọi người sau khi chạy.",
+    "vi": "Lý do quan trọng nhất khiến ông Bao đến câu lạc bộ là gì?",
+    "evidence": "After we run, we always have breakfast together."
+   }
+  ]
+ },
+ {
+  "id": "u7a",
+  "unit": 7,
+  "level": 1,
+  "title": "A Postcard from the Island",
+  "titleVi": "Bưu thiếp từ hòn đảo",
+  "text": [
+   "Hi, Grandma!",
+   "We got home from Phu Quoc last night. What a vacation! The flight was short, but it was very bumpy, and Dad was a little scared.",
+   "Our hotel was small and quiet, and it had a beautiful view of the ocean. The people were so friendly. On the first day, we just relaxed on the beach. On the second day, Mom and I went snorkeling. We saw hundreds of blue and yellow fish! Dad didn’t come with us. He slept under a tree all afternoon.",
+   "On the last day, we visited the night market. I ate grilled squid, and I bought you a small souvenir. I can’t tell you what it is. It’s a surprise!",
+   "The only bad thing was the weather on the third day. It rained, so we stayed in the hotel and played cards. I won five times!",
+   "See you on Sunday. Love, Linh"
+  ],
+  "words": [
+   [
+    "bumpy",
+    "xóc"
+   ],
+   [
+    "view",
+    "tầm nhìn, phong cảnh"
+   ],
+   [
+    "snorkeling",
+    "lặn ngắm san hô"
+   ],
+   [
+    "souvenir",
+    "quà lưu niệm"
+   ],
+   [
+    "surprise",
+    "điều bất ngờ"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "How was Linh’s vacation?",
+    "options": [
+     "It was mostly very good.",
+     "It was terrible.",
+     "It was boring every day.",
+     "It was too expensive."
+    ],
+    "answer": 0,
+    "explain": "Linh kể nhiều điều thích thú và nói điều tệ duy nhất là thời tiết ngày thứ ba.",
+    "vi": "Kỳ nghỉ của Linh thế nào?",
+    "evidence": "The only bad thing was the weather on the third day."
+   },
+   {
+    "kind": "info",
+    "q": "What did Linh’s father do on the second day?",
+    "options": [
+     "He slept under a tree.",
+     "He went snorkeling.",
+     "He played cards.",
+     "He visited the market."
+    ],
+    "answer": 0,
+    "explain": "Bố không đi lặn cùng mà ngủ dưới gốc cây cả buổi chiều.",
+    "vi": "Bố của Linh làm gì vào ngày thứ hai?",
+    "evidence": "He slept under a tree all afternoon."
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: Linh ___ grilled squid at the night market.",
+    "options": [
+     "ate",
+     "eated",
+     "eat",
+     "eaten"
+    ],
+    "answer": 0,
+    "explain": "Quá khứ của eat là ate (bất quy tắc).",
+    "vi": "Hoàn thành câu: Linh ___ mực nướng ở chợ đêm.",
+    "evidence": "I ate grilled squid"
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: The flight was long and comfortable.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Chuyến bay ngắn và rất xóc, trái ngược với câu này.",
+    "vi": "Đúng hay sai: Chuyến bay dài và thoải mái.",
+    "evidence": "The flight was short, but it was very bumpy"
+   },
+   {
+    "kind": "info",
+    "q": "What did the family do when it rained?",
+    "options": [
+     "They stayed in the hotel.",
+     "They went to the beach.",
+     "They flew home.",
+     "They bought souvenirs."
+    ],
+    "answer": 0,
+    "explain": "Trời mưa nên cả nhà ở lại khách sạn chơi bài.",
+    "vi": "Cả nhà làm gì khi trời mưa?",
+    "evidence": "we stayed in the hotel and played cards"
+   },
+   {
+    "kind": "infer",
+    "q": "Why doesn’t Linh describe the souvenir?",
+    "options": [
+     "She wants to surprise her grandmother.",
+     "She lost it at the airport.",
+     "She doesn’t like it.",
+     "She forgot to buy it."
+    ],
+    "answer": 0,
+    "explain": "Linh không nói món quà là gì vì muốn tạo bất ngờ cho bà.",
+    "vi": "Vì sao Linh không tả món quà lưu niệm?",
+    "evidence": "I can’t tell you what it is. It’s a surprise!"
+   }
+  ]
+ },
+ {
+  "id": "u7b",
+  "unit": 7,
+  "level": 3,
+  "title": "The Wrong Suitcase",
+  "titleVi": "Chiếc va li nhầm",
+  "text": [
+   "Last March, Peter Novak flew to Rome for his best friend’s wedding. The flight was fine, and his luggage arrived on time. He took his black suitcase, got a taxi, and went to his hotel.",
+   "Then he opened the suitcase. There was a pink dress, three books about gardens, and a big box of cookies. It wasn’t his suitcase! And the wedding was in four hours.",
+   "Peter looked for a name and found a phone number inside one of the books. He called it, and a woman named Alma answered. She was at a hotel across the city, and she was looking at his gray suit.",
+   "They met at a café between the two hotels. Alma was seventy, and she was very funny. Peter told her about the wedding, and she gave him the cookies for the bride and groom.",
+   "Peter got to the wedding ten minutes late, but everyone loved his story. He still sends Alma a postcard every year."
+  ],
+  "words": [
+   [
+    "wedding",
+    "đám cưới"
+   ],
+   [
+    "suitcase",
+    "va li"
+   ],
+   [
+    "suit",
+    "bộ com lê"
+   ],
+   [
+    "bride and groom",
+    "cô dâu và chú rể"
+   ],
+   [
+    "still",
+    "vẫn còn"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What is the best title for this story?",
+    "options": [
+     "A mistake with a happy ending",
+     "A terrible flight to Rome",
+     "How to pack for a wedding",
+     "The woman who stole a suitcase"
+    ],
+    "answer": 0,
+    "explain": "Peter cầm nhầm va li nhưng mọi chuyện kết thúc vui vẻ và anh có thêm một người bạn. Không ai ăn cắp gì cả.",
+    "vi": "Tiêu đề nào hợp nhất với câu chuyện?",
+    "evidence": "everyone loved his story"
+   },
+   {
+    "kind": "info",
+    "q": "Why did Peter go to Rome?",
+    "options": [
+     "For a friend’s wedding",
+     "For a business meeting",
+     "To visit Alma",
+     "To buy a new suit"
+    ],
+    "answer": 0,
+    "explain": "Peter bay đến Rome dự đám cưới bạn thân.",
+    "vi": "Peter đến Rome để làm gì?",
+    "evidence": "Peter Novak flew to Rome for his best friend’s wedding"
+   },
+   {
+    "kind": "info",
+    "q": "How did Peter find Alma?",
+    "options": [
+     "There was a phone number in a book.",
+     "The taxi driver knew her.",
+     "Her name was on the suitcase.",
+     "The hotel called her."
+    ],
+    "answer": 0,
+    "explain": "Peter thấy số điện thoại ghi trong một cuốn sách rồi gọi theo số đó.",
+    "vi": "Peter tìm được Alma bằng cách nào?",
+    "evidence": "found a phone number inside one of the books"
+   },
+   {
+    "kind": "infer",
+    "q": "Where was Peter’s suitcase?",
+    "options": [
+     "At Alma’s hotel",
+     "At the airport",
+     "In the taxi",
+     "At the café"
+    ],
+    "answer": 0,
+    "explain": "Khi nghe máy, Alma đang ở khách sạn của bà và nhìn bộ com lê của Peter, nên va li của anh ở đó.",
+    "vi": "Va li của Peter đang ở đâu?",
+    "evidence": "she was looking at his gray suit"
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Peter arrived at the wedding on time.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Peter đến muộn 10 phút.",
+    "vi": "Đúng hay sai: Peter đến đám cưới đúng giờ.",
+    "evidence": "Peter got to the wedding ten minutes late"
+   },
+   {
+    "kind": "infer",
+    "q": "What does the last sentence tell us?",
+    "options": [
+     "Peter and Alma are still in contact.",
+     "Peter lives in Rome now.",
+     "Alma came to the wedding.",
+     "Peter sells postcards."
+    ],
+    "answer": 0,
+    "explain": "Năm nào Peter cũng gửi bưu thiếp cho Alma, nghĩa là hai người vẫn giữ liên lạc.",
+    "vi": "Câu cuối cho biết điều gì?",
+    "evidence": "He still sends Alma a postcard every year."
+   }
+  ]
+ },
+ {
+  "id": "u8a",
+  "unit": 8,
+  "level": 1,
+  "title": "Big Sale at Parker’s",
+  "titleVi": "Giảm giá lớn ở Parker’s",
+  "text": [
+   "PARKER’S DEPARTMENT STORE: End-of-Winter Sale! This Friday to Sunday only.",
+   "Ground floor, bags and accessories: Leather belts were $30, and now they’re $18. Gloves and scarves are two for $20.",
+   "Second floor, women’s and men’s clothes: Warm sweaters and cardigans are 50% off. Our wool blazers are cheaper than ever, from $65. Do you need a larger size? Ask a salesperson. We have sizes from extra small to extra large.",
+   "Top floor, shoes: Running shoes are $45 a pair. Buy two pairs, and the second pair is half price.",
+   "Is it a gift? Take it to the desk in the basement. We gift-wrap it for free.",
+   "Please note: You can return clothes and shoes in 14 days with your receipt. You can’t return underwear or socks."
+  ],
+  "words": [
+   [
+    "accessories",
+    "phụ kiện"
+   ],
+   [
+    "wool",
+    "len"
+   ],
+   [
+    "half price",
+    "nửa giá"
+   ],
+   [
+    "gift-wrap",
+    "gói quà"
+   ],
+   [
+    "receipt",
+    "biên lai"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "info",
+    "q": "Where can you find running shoes?",
+    "options": [
+     "On the top floor",
+     "On the ground floor",
+     "On the second floor",
+     "In the basement"
+    ],
+    "answer": 0,
+    "explain": "Khu giày ở tầng trên cùng. Tầng hầm là quầy gói quà.",
+    "vi": "Giày chạy bộ ở đâu?",
+    "evidence": "Top floor, shoes: Running shoes are $45 a pair."
+   },
+   {
+    "kind": "info",
+    "q": "How much are the leather belts now?",
+    "options": [
+     "$18",
+     "$30",
+     "$20",
+     "$45"
+    ],
+    "answer": 0,
+    "explain": "Thắt lưng da trước giá 30 đô, nay còn 18 đô.",
+    "vi": "Thắt lưng da bây giờ giá bao nhiêu?",
+    "evidence": "Leather belts were $30, and now they’re $18."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: The sale is for one week.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Đợt giảm giá chỉ kéo dài từ thứ Sáu đến Chủ nhật.",
+    "vi": "Đúng hay sai: Đợt giảm giá kéo dài một tuần.",
+    "evidence": "This Friday to Sunday only."
+   },
+   {
+    "kind": "infer",
+    "q": "What can’t you return to the store?",
+    "options": [
+     "Socks",
+     "A blazer",
+     "Running shoes",
+     "A sweater"
+    ],
+    "answer": 0,
+    "explain": "Cửa hàng không nhận trả đồ lót và tất. Quần áo và giày trả được trong 14 ngày nếu có biên lai.",
+    "vi": "Món nào không trả lại cho cửa hàng được?",
+    "evidence": "You can’t return underwear or socks."
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: This sweater is too small. I need a ___ size.",
+    "options": [
+     "larger",
+     "more large",
+     "largest",
+     "more larger"
+    ],
+    "answer": 0,
+    "explain": "So sánh hơn của large là larger, không dùng more.",
+    "vi": "Hoàn thành câu: Áo len này nhỏ quá. Tôi cần cỡ ___.",
+    "evidence": "Do you need a larger size?"
+   },
+   {
+    "kind": "infer",
+    "q": "Tom buys two pairs of running shoes. How much does he pay?",
+    "options": [
+     "$67.50",
+     "$90",
+     "$45",
+     "$22.50"
+    ],
+    "answer": 0,
+    "explain": "Đôi đầu 45 đô, đôi thứ hai nửa giá là 22,50 đô, tổng cộng 67,50 đô.",
+    "vi": "Tom mua hai đôi giày chạy. Anh ấy trả bao nhiêu?",
+    "evidence": "the second pair is half price"
+   }
+  ]
+ },
+ {
+  "id": "u8b",
+  "unit": 8,
+  "level": 2,
+  "title": "What Do I Wear?",
+  "titleVi": "Tôi nên mặc gì?",
+  "text": [
+   "Every week, our readers send clothing questions to Vera. Here are two of them.",
+   "Dear Vera, I have a job interview at a design company. My friend works there, and she says that people wear jeans to the office. Can I wear them, too? (Nam)",
+   "Dear Nam, The dress code there is probably casual, but an interview is different. It’s better to be a little more formal than the people in the office. Wear nice pants, a shirt, and a blazer. You don’t need a tie. Save your jeans for your first day of work!",
+   "Dear Vera, I’m visiting some old temples on my vacation. It’s very hot there. Are shorts and a T-shirt OK? (Julia)",
+   "Dear Julia, Usually not. Many temples are more conservative than the street outside. Take long, light pants and a thin shirt with sleeves. They’re cooler than you think! Sandals are a good idea because you often have to take off your shoes."
+  ],
+  "words": [
+   [
+    "interview",
+    "buổi phỏng vấn"
+   ],
+   [
+    "dress code",
+    "quy định trang phục"
+   ],
+   [
+    "temple",
+    "đền, chùa"
+   ],
+   [
+    "sleeve",
+    "tay áo"
+   ],
+   [
+    "take off",
+    "cởi ra"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What does Vera do?",
+    "options": [
+     "She gives advice about clothes.",
+     "She sells clothes for work.",
+     "She works at a design company.",
+     "She takes people to temples."
+    ],
+    "answer": 0,
+    "explain": "Vera trả lời câu hỏi về trang phục mà độc giả gửi đến.",
+    "vi": "Vera làm gì?",
+    "evidence": "our readers send clothing questions to Vera"
+   },
+   {
+    "kind": "info",
+    "q": "What does Vera tell Nam to wear?",
+    "options": [
+     "Nice pants, a shirt, and a blazer",
+     "Jeans and a T-shirt",
+     "A suit and a tie",
+     "Shorts and sandals"
+    ],
+    "answer": 0,
+    "explain": "Vera khuyên mặc quần lịch sự, áo sơ mi và blazer, không cần cà vạt.",
+    "vi": "Vera khuyên Nam mặc gì?",
+    "evidence": "Wear nice pants, a shirt, and a blazer."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Vera thinks Nam can wear jeans after he gets the job.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "explain": "Vera bảo hãy để dành quần jeans cho ngày đi làm đầu tiên.",
+    "vi": "Đúng hay sai: Vera nghĩ Nam có thể mặc jeans sau khi nhận việc.",
+    "evidence": "Save your jeans for your first day of work!"
+   },
+   {
+    "kind": "word",
+    "q": "Temples are “more conservative than the street outside.” This means that temples have ___.",
+    "options": [
+     "more rules about clothes",
+     "more visitors",
+     "better weather",
+     "cheaper tickets"
+    ],
+    "answer": 0,
+    "explain": "Conservative khi nói về trang phục là kín đáo, nhiều quy định hơn.",
+    "vi": "Đền chùa “more conservative” hơn ngoài đường nghĩa là ở đó có ___.",
+    "evidence": "Many temples are more conservative than the street outside."
+   },
+   {
+    "kind": "info",
+    "q": "Why are sandals a good idea for Julia?",
+    "options": [
+     "She often has to take off her shoes.",
+     "They are cheaper than running shoes.",
+     "They are more formal.",
+     "It rains a lot there."
+    ],
+    "answer": 0,
+    "explain": "Vào đền chùa thường phải cởi giày nên sandal tiện hơn.",
+    "vi": "Vì sao Julia nên đi sandal?",
+    "evidence": "you often have to take off your shoes"
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: Long, light pants are ___ than Julia thinks.",
+    "options": [
+     "cooler",
+     "more cool",
+     "coolest",
+     "cool"
+    ],
+    "answer": 0,
+    "explain": "Cool là tính từ ngắn nên so sánh hơn là cooler than.",
+    "vi": "Hoàn thành câu: Quần dài, mỏng ___ hơn Julia nghĩ.",
+    "evidence": "They’re cooler than you think!"
+   }
+  ]
+ },
+ {
+  "id": "u9a",
+  "unit": 9,
+  "level": 1,
+  "title": "How Should We Go?",
+  "titleVi": "Nên đi bằng gì?",
+  "text": [
+   "Hi, Kim! I’m looking at tickets for our trip to Green Bay next Friday. We have three choices.",
+   "We could take the express train. It leaves at 9:15 and arrives at 11:45. A one-way ticket is $40. We could also take the local train. It’s only $22, but it stops at every small town. It leaves at 8:30, and it doesn’t arrive until 1:00 in the afternoon!",
+   "Or we could take the bus. It’s $25. It leaves at 9:00 and arrives at noon, but there’s often a lot of traffic on Fridays, and you sometimes get carsick.",
+   "Our hotel is next to the train station, and lunch with my aunt is at 12:15. We shouldn’t be late. She’s going to cook for ten people!",
+   "I think we should take the express. What do you think? I’m going to buy the tickets tonight. Rosa"
+  ],
+  "words": [
+   [
+    "express train",
+    "tàu nhanh"
+   ],
+   [
+    "local train",
+    "tàu dừng mọi ga"
+   ],
+   [
+    "traffic",
+    "giao thông, kẹt xe"
+   ],
+   [
+    "get carsick",
+    "bị say xe"
+   ],
+   [
+    "one-way ticket",
+    "vé một chiều"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "Why is Rosa writing to Kim?",
+    "options": [
+     "To choose the best way to travel",
+     "To say that she can’t go",
+     "To ask for a hotel’s address",
+     "To invite her to a party in Kim’s city"
+    ],
+    "answer": 0,
+    "explain": "Rosa so sánh ba cách đi và hỏi ý kiến Kim nên chọn cách nào.",
+    "vi": "Vì sao Rosa viết cho Kim?",
+    "evidence": "We have three choices."
+   },
+   {
+    "kind": "info",
+    "q": "Which is the cheapest choice?",
+    "options": [
+     "The local train",
+     "The express train",
+     "The bus",
+     "They are all the same price."
+    ],
+    "answer": 0,
+    "explain": "Tàu chậm 22 đô, xe buýt 25 đô, tàu nhanh 40 đô.",
+    "vi": "Cách đi nào rẻ nhất?",
+    "evidence": "We could also take the local train. It’s only $22"
+   },
+   {
+    "kind": "info",
+    "q": "What time does the bus arrive?",
+    "options": [
+     "At 12:00",
+     "At 11:45",
+     "At 1:00",
+     "At 9:00"
+    ],
+    "answer": 0,
+    "explain": "Xe buýt đi lúc 9:00 và đến lúc noon, tức 12 giờ trưa.",
+    "vi": "Xe buýt đến lúc mấy giờ?",
+    "evidence": "It leaves at 9:00 and arrives at noon"
+   },
+   {
+    "kind": "infer",
+    "q": "Why is the local train a bad idea for this trip?",
+    "options": [
+     "They would be late for lunch.",
+     "It is too expensive.",
+     "Kim gets carsick on trains.",
+     "It doesn’t go to Green Bay."
+    ],
+    "answer": 0,
+    "explain": "Tàu chậm đến lúc 1 giờ chiều, trong khi bữa trưa bắt đầu lúc 12:15.",
+    "vi": "Vì sao tàu chậm không hợp cho chuyến đi này?",
+    "evidence": "lunch with my aunt is at 12:15"
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: Rosa’s aunt is going to cook lunch.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "explain": "Dì của Rosa sẽ nấu ăn cho mười người.",
+    "vi": "Đúng hay sai: Dì của Rosa sẽ nấu bữa trưa.",
+    "evidence": "She’s going to cook for ten people!"
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: Rosa ___ the tickets tonight.",
+    "options": [
+     "is going to buy",
+     "going to buy",
+     "is going buy",
+     "goes to buying"
+    ],
+    "answer": 0,
+    "explain": "Kế hoạch tương lai: be going to + động từ nguyên mẫu, chủ ngữ Rosa dùng is.",
+    "vi": "Hoàn thành câu: Tối nay Rosa ___ vé.",
+    "evidence": "I’m going to buy the tickets tonight."
+   }
+  ]
+ },
+ {
+  "id": "u9b",
+  "unit": 9,
+  "level": 3,
+  "title": "Stuck at Gate 14",
+  "titleVi": "Mắc kẹt ở cổng 14",
+  "text": [
+   "It was 6:00 in the evening, and flight 208 to Osaka was on time. At 6:20, there was an announcement: “Attention, passengers. We have a mechanical problem. There is going to be a two-hour delay.”",
+   "Some people were angry. One man shouted at the airline agent. But at Gate 14, something nice happened. A music teacher named Grace took out her guitar and started to play. A little boy danced. Soon, thirty people were there, and a tired businessman was singing!",
+   "At 8:30, there was more news. The flight was canceled. The next one was at 7:00 in the morning. The airline gave everyone a hotel room and a free dinner.",
+   "The passengers from Gate 14 didn’t eat alone. They sat at one long table and talked until midnight. In the morning, they boarded the plane like old friends. “You can’t control a delay,” Grace says. “But you should always travel with a guitar!”"
+  ],
+  "words": [
+   [
+    "announcement",
+    "thông báo"
+   ],
+   [
+    "delay",
+    "sự trì hoãn"
+   ],
+   [
+    "airline agent",
+    "nhân viên hãng bay"
+   ],
+   [
+    "canceled",
+    "bị hủy"
+   ],
+   [
+    "board",
+    "lên máy bay"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What is the story mainly about?",
+    "options": [
+     "Passengers who made friends during a flight problem",
+     "A musician who missed her flight",
+     "A dangerous flight to Osaka",
+     "How to get a free hotel room"
+    ],
+    "answer": 0,
+    "explain": "Chuyện kể các hành khách xa lạ thành bạn bè trong lúc chuyến bay bị hoãn rồi hủy.",
+    "vi": "Câu chuyện chủ yếu nói về điều gì?",
+    "evidence": "they boarded the plane like old friends"
+   },
+   {
+    "kind": "info",
+    "q": "What was the first problem?",
+    "options": [
+     "The plane had a mechanical problem.",
+     "The weather was bad.",
+     "The flight was overbooked.",
+     "The passengers were late."
+    ],
+    "answer": 0,
+    "explain": "Thông báo lúc 6:20 nói máy bay bị trục trặc kỹ thuật.",
+    "vi": "Vấn đề đầu tiên là gì?",
+    "evidence": "We have a mechanical problem."
+   },
+   {
+    "kind": "info",
+    "q": "What did the airline give the passengers?",
+    "options": [
+     "A hotel room and dinner",
+     "Money and a new ticket",
+     "A guitar",
+     "Breakfast on the plane"
+    ],
+    "answer": 0,
+    "explain": "Hãng cho mỗi người một phòng khách sạn và bữa tối miễn phí.",
+    "vi": "Hãng hàng không cho hành khách những gì?",
+    "evidence": "The airline gave everyone a hotel room and a free dinner."
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: The passengers left at 8:30 in the evening.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Lúc 8:30 tối chuyến bay bị hủy. Họ bay lúc 7 giờ sáng hôm sau.",
+    "vi": "Đúng hay sai: Hành khách khởi hành lúc 8:30 tối.",
+    "evidence": "The next one was at 7:00 in the morning."
+   },
+   {
+    "kind": "word",
+    "q": "In the text, “canceled” means that the flight ___.",
+    "options": [
+     "did not happen",
+     "was early",
+     "was full",
+     "changed its gate"
+    ],
+    "answer": 0,
+    "explain": "Chuyến bay bị hủy nên hành khách phải chờ chuyến kế tiếp vào sáng hôm sau.",
+    "vi": "Trong bài, “canceled” nghĩa là chuyến bay ___.",
+    "evidence": "The flight was canceled."
+   },
+   {
+    "kind": "infer",
+    "q": "What does Grace want to say at the end?",
+    "options": [
+     "We can’t stop problems, but we can make them better.",
+     "People shouldn’t travel by plane.",
+     "Everyone should learn to play the guitar.",
+     "Airlines should have music teachers."
+    ],
+    "answer": 0,
+    "explain": "Grace nói ta không kiểm soát được việc hoãn chuyến, ngụ ý ta chọn được cách đối mặt với nó. Câu về cây đàn chỉ là nói vui.",
+    "vi": "Cuối bài Grace muốn nói điều gì?",
+    "evidence": "You can’t control a delay"
+   }
+  ]
+ },
+ {
+  "id": "u10a",
+  "unit": 10,
+  "level": 2,
+  "title": "At the Sunday Market",
+  "titleVi": "Ở chợ Chủ nhật",
+  "text": [
+   "Kenta collects old cameras. Last Sunday, he saw a beautiful one at the street market.",
+   "Kenta: How much do you want for that camera?",
+   "Seller: This one? It’s the oldest camera on my table. $90.",
+   "Kenta: That’s more than I want to spend. I can give you $50.",
+   "Seller: $50? That’s too low! It’s in excellent condition. How about $75?",
+   "Kenta: The bag isn’t big enough for it, and there’s no battery. Would you take $60?",
+   "Seller: You’re good at this! OK. $65, and I’ll give you the small bag, too.",
+   "Kenta: It’s a deal. Here’s $70. Keep the change!",
+   "The seller laughed. “First you bargain, and then you give me a tip?” Kenta smiled. “You were fair with me,” he said. “And it’s the best camera in my collection now.”"
+  ],
+  "words": [
+   [
+    "bargain",
+    "mặc cả"
+   ],
+   [
+    "condition",
+    "tình trạng"
+   ],
+   [
+    "deal",
+    "thỏa thuận"
+   ],
+   [
+    "keep the change",
+    "khỏi thối tiền lại"
+   ],
+   [
+    "fair",
+    "công bằng, hợp lý"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "What happens in this text?",
+    "options": [
+     "A man bargains for an old camera.",
+     "A man sells his old camera.",
+     "A man returns a broken camera.",
+     "A man takes photos of a market."
+    ],
+    "answer": 0,
+    "explain": "Kenta trả giá với người bán để mua một chiếc máy ảnh cũ.",
+    "vi": "Chuyện gì diễn ra trong bài?",
+    "evidence": "How much do you want for that camera?"
+   },
+   {
+    "kind": "info",
+    "q": "What is the first price the seller asks for?",
+    "options": [
+     "$90",
+     "$75",
+     "$65",
+     "$50"
+    ],
+    "answer": 0,
+    "explain": "Giá đầu tiên người bán đưa ra là 90 đô, sau đó giảm xuống 75 rồi 65.",
+    "vi": "Giá đầu tiên người bán đưa ra là bao nhiêu?",
+    "evidence": "It’s the oldest camera on my table. $90."
+   },
+   {
+    "kind": "info",
+    "q": "How much money does Kenta give the seller in the end?",
+    "options": [
+     "$70",
+     "$65",
+     "$60",
+     "$75"
+    ],
+    "answer": 0,
+    "explain": "Hai bên chốt 65 đô nhưng Kenta đưa 70 đô và không lấy tiền thừa.",
+    "vi": "Cuối cùng Kenta đưa người bán bao nhiêu tiền?",
+    "evidence": "Here’s $70. Keep the change!"
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: The camera comes with a battery.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Kenta nói máy không có pin.",
+    "vi": "Đúng hay sai: Máy ảnh có kèm pin.",
+    "evidence": "there’s no battery"
+   },
+   {
+    "kind": "fill",
+    "q": "Complete the sentence: The bag isn’t ___ for the camera.",
+    "options": [
+     "big enough",
+     "enough big",
+     "too big",
+     "bigger enough"
+    ],
+    "answer": 0,
+    "explain": "Enough đứng sau tính từ: big enough.",
+    "vi": "Hoàn thành câu: Chiếc túi không ___ cho máy ảnh.",
+    "evidence": "The bag isn’t big enough for it"
+   },
+   {
+    "kind": "infer",
+    "q": "Why does the seller laugh at the end?",
+    "options": [
+     "Kenta bargains and then pays extra.",
+     "The camera is broken.",
+     "Kenta doesn’t have enough money.",
+     "The price is too high."
+    ],
+    "answer": 0,
+    "explain": "Người bán thấy buồn cười vì Kenta vừa trả giá xong lại cho thêm tiền boa.",
+    "vi": "Vì sao cuối cùng người bán bật cười?",
+    "evidence": "First you bargain, and then you give me a tip?"
+   }
+  ]
+ },
+ {
+  "id": "u10b",
+  "unit": 10,
+  "level": 3,
+  "title": "Smart Money for Travelers",
+  "titleVi": "Tiêu tiền thông minh khi du lịch",
+  "text": [
+   "You are on vacation, and you don’t want to pay too much. Here is some advice from travel writer Dev Anand.",
+   "Change a little money before you go, but not all of it. Airport exchange desks are easy to find, but they usually have the worst rates. A bank in the city is often better. An ATM is the most convenient choice, but ask your bank about the fee first.",
+   "Don’t buy at the first shop you see. Walk around and compare prices. In some markets, bargaining is customary, and the seller expects it. In a department store, it isn’t.",
+   "What about tips? Every country is different. In some places, people leave 15% or 20% in a restaurant. In others, nobody leaves a tip, and the waiter can feel uncomfortable. Read about it before you travel.",
+   "“The cheapest thing isn’t always the best deal,” says Dev. “I once bought a $5 umbrella. It lasted ten minutes!”"
+  ],
+  "words": [
+   [
+    "exchange rate",
+    "tỷ giá"
+   ],
+   [
+    "fee",
+    "phí"
+   ],
+   [
+    "compare",
+    "so sánh"
+   ],
+   [
+    "customary",
+    "theo phong tục, thông lệ"
+   ],
+   [
+    "last",
+    "dùng được, kéo dài"
+   ]
+  ],
+  "questions": [
+   {
+    "kind": "main",
+    "q": "Who is this text for?",
+    "options": [
+     "People who travel to other countries",
+     "People who work at a bank",
+     "People who own a restaurant",
+     "People who sell umbrellas"
+    ],
+    "answer": 0,
+    "explain": "Bài đưa lời khuyên đổi tiền, mua sắm, tiền boa cho người đi du lịch.",
+    "vi": "Bài viết này dành cho ai?",
+    "evidence": "You are on vacation, and you don’t want to pay too much."
+   },
+   {
+    "kind": "info",
+    "q": "What does Dev say about airport exchange desks?",
+    "options": [
+     "Their rates are usually the worst.",
+     "They are difficult to find.",
+     "They are always closed.",
+     "They are cheaper than a bank."
+    ],
+    "answer": 0,
+    "explain": "Quầy đổi tiền ở sân bay dễ tìm nhưng tỷ giá thường tệ nhất.",
+    "vi": "Dev nói gì về quầy đổi tiền ở sân bay?",
+    "evidence": "they usually have the worst rates"
+   },
+   {
+    "kind": "info",
+    "q": "Where is it OK to bargain?",
+    "options": [
+     "In some markets",
+     "In a department store",
+     "At an ATM",
+     "In every shop"
+    ],
+    "answer": 0,
+    "explain": "Mặc cả là chuyện bình thường ở một số khu chợ, nhưng không phải ở trung tâm thương mại.",
+    "vi": "Mặc cả được ở đâu?",
+    "evidence": "In some markets, bargaining is customary"
+   },
+   {
+    "kind": "word",
+    "q": "In the text, “customary” means ___.",
+    "options": [
+     "people usually do it",
+     "it is against the rules",
+     "it costs a lot",
+     "only tourists do it"
+    ],
+    "answer": 0,
+    "explain": "Người bán chờ khách mặc cả, nên customary là việc mọi người thường làm theo thông lệ.",
+    "vi": "Trong bài, “customary” nghĩa là ___.",
+    "evidence": "the seller expects it"
+   },
+   {
+    "kind": "tf",
+    "q": "True or False: You should leave a 15% tip in every country.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 1,
+    "explain": "Mỗi nước một khác, có nơi không ai để lại tiền boa.",
+    "vi": "Đúng hay sai: Nước nào cũng nên để tiền boa 15%.",
+    "evidence": "Every country is different."
+   },
+   {
+    "kind": "infer",
+    "q": "Why does Dev talk about his umbrella?",
+    "options": [
+     "To show that cheap things can be bad deals",
+     "To say that it always rains on vacation",
+     "To recommend a good umbrella",
+     "To explain how to bargain"
+    ],
+    "answer": 0,
+    "explain": "Chiếc ô 5 đô hỏng sau mười phút minh họa cho câu “thứ rẻ nhất chưa chắc là món hời”.",
+    "vi": "Vì sao Dev kể về chiếc ô?",
+    "evidence": "The cheapest thing isn’t always the best deal"
+   }
+  ]
+ }
+]

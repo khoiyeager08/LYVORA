@@ -1,11 +1,11 @@
 // Điều hướng, ghi kết quả, luyện tập / thi thử, bộ đếm giờ, phím tắt
-function nav(v){
+function nav(v,quiet){   // quiet: gọi từ định tuyến, không đổi địa chỉ
  if(v=="note"&&V=="note"&&NE){noteBack();return}   // bấm Sổ tay khi đang sửa ghi chú: về danh sách
  if(VS&&VS.i>0&&VS.i<VS.ids.length&&!confirm("Thoát lượt luyện từ vựng? Các từ đã làm vẫn được lưu."))return;
  if(FS&&FS.i>0&&FS.i<FS.q.length&&!confirm("Thoát phiên Flashcard? Các thẻ đã chấm vẫn được lưu."))return;
  if(VS)clearTimeout(VS.tm);
  if(busy()&&!confirm(S.mode=="exam"?"Thoát bài thi? Bài chưa nộp sẽ không được chấm.":"Thoát bài đang làm? Các câu đã trả lời vẫn được lưu."))return;
- if(v=="hub"){sync();CUR=0;D.r=D.w=D.c=D.vw=D.h=D.vn=D.fc=null}V=v;S=null;VS=null;FS=null;render();scrollTo(0,0)}
+ if(v=="hub"||v=="game"){if(CUR)sync();CUR=0;D.r=D.w=D.c=D.vw=D.h=D.vn=D.fc=null}V=v;S=null;VS=null;FS=null;if(!quiet)Games.onNav(v);render();scrollTo(0,0)}
 function rec(id,ok){
  const k=KEY[id],r=D.r[k]=D.r[k]||[0,0];r[ok?0:1]++;D.n++;
  if(ok){if(D.w.includes(k)){D.c[k]=(D.c[k]||0)+1;if(D.c[k]>=2){D.w=D.w.filter(x=>x!=k);delete D.c[k]}}}
@@ -19,17 +19,23 @@ function rec(id,ok){
  save();
 }
 const sInfo=()=>({t:"Luyện tập",s:(F.u?"Unit "+F.u+" · "+UN[F.u-1]:"Tất cả "+UN.length+" Unit")+(F.k?" · "+K[F.k]:"")});   // tiêu đề màn hình làm bài
-function start(list,mode,n,min,info){min=min||15;const ids=sh(list).slice(0,n||9999);S={ids,i:0,a:[],mode,tr:0,d:0,min,info:info||sInfo(),t0:Date.now(),end:mode=="exam"?Date.now()+min*6e4:0};render();scrollTo(0,0)}
-const mixK=sp=>sp.flatMap(([k,n])=>sh(pool(0,k)).slice(0,n));   // lấy n câu cho mỗi dạng
-function go(k){const I={quick:{t:"Kiểm tra nhanh",s:"10 câu ngẫu nhiên từ mọi Unit"},exam:{t:"Thi thử có giờ",s:"30 câu · 30 phút"},gram:{t:"Thi ngữ pháp",s:"25 câu · 25 phút"},vocab:{t:"Thi từ vựng",s:"25 câu · 25 phút"},rev:{t:"Ôn câu sai",s:"Sổ tay của bạn"}}[k];
- k=="quick"?start(mix(10,3),"quick",0,0,I):k=="exam"?start(mix(30,10),"exam",30,30,I):k=="gram"?start(mixK([["g",19],["e",6]]),"exam",25,25,I):k=="vocab"?start(mixK([["v",10],["d",8],["r",7]]),"exam",25,25,I):start(D.w.map(x=>IX[x]).filter(x=>x!=null),"rev",0,0,I)}
-function next(){S.i++;S.tr=0;render();   // giữ nguyên vị trí cuộn; chỉ kéo thẻ câu hỏi vào khung nhìn nếu nó bị đẩy ra ngoài
- const c=document.querySelector(".qc");
+function start(list,mode,n,min,info){min=min||15;const ids=rdArrange(list,mode=="exam").slice(0,n||9999);S={ids,i:0,a:[],mode,tr:0,d:0,min,info:info||sInfo(),t0:Date.now(),end:mode=="exam"?Date.now()+min*6e4:0};render();scrollTo(0,0)}
+const mixK=(sp,u)=>sp.flatMap(([k,n])=>sh(pool(u||0,k)).slice(0,n));   // lấy n câu cho mỗi dạng
+let TU=0;   // phạm vi thi thử: 0 = mọi Unit, hoặc số Unit
+function exIds(k){   // bộ câu của từng loại bài, chỉ lấy trong phạm vi TU
+ return k=="quick"?mix(10,3,TU):k=="exam"?[...mix(30,10,TU),...rdPick(1,TU)]:k=="gram"?mixK([["g",19],["e",6]],TU):k=="vocab"?mixK([["v",10],["d",8],["r",7]],TU):k=="read"?rdPick(2,TU):D.w.map(x=>IX[x]).filter(x=>x!=null)}
+function go(k){
+ const ids=exIds(k),n=ids.length,sc=TU?"Unit "+TU+" · ":"",M={exam:40,gram:25,vocab:25,read:20}[k];
+ if(!n)return;
+ const I={quick:{t:"Kiểm tra nhanh",s:sc+(TU?n+" câu ngẫu nhiên":n+" câu ngẫu nhiên từ mọi Unit")},rev:{t:"Ôn câu sai",s:"Sổ tay của bạn"}}[k]||{t:PL_EX[k],s:sc+n+" câu · "+M+" phút"};
+ k=="quick"?start(ids,"quick",0,0,I):k=="rev"?start(ids,"rev",0,0,I):start(ids,"exam",n,M,I)}
+function next(){const from=rdOf(S.ids[S.i]);S.i++;S.tr=0;render();   // giữ nguyên vị trí cuộn; chỉ kéo thẻ câu hỏi vào khung nhìn nếu nó bị đẩy ra ngoài
+ const to=S.i<S.ids.length?rdOf(S.ids[S.i]):null,c=to&&to!==from?document.querySelector(".rdp"):document.querySelector(".qc");   // sang bài đọc mới thì kéo tới đầu bài đọc
  if(!c)scrollTo(0,0);else{const t=c.getBoundingClientRect().top;if(t<0||t>innerHeight*.6)scrollTo(0,scrollY+t-16)}}
 function prev(){if(S.i>0){S.i--;S.tr=0;render()}}
 function submit(){const n=S.ids.filter((_,j)=>S.a[j]==null).length;if(n&&!confirm("Bạn còn "+n+" câu chưa làm. Nộp bài ngay?"))return;S.i=S.ids.length;render();scrollTo(0,0)}
 function pick(k){
- const i=S.i,id=S.ids[i];S.a[i]=k;
+ const i=S.i,id=S.ids[i];if(!(k>=0&&k<Q[id][3].length))return;S.a[i]=k;   // câu True/False chỉ có 2 đáp án
  if(S.mode=="exam"){sfx.tap();if(i<S.ids.length-1)S.i++;render();return}
  const ok=k==Q[id][4];rec(id,ok);sfx[ok?"ok":"no"]();S.fx=i;render();
  $("live").textContent=ok?"Chính xác":"Chưa đúng. Đáp án đúng: "+Q[id][3][Q[id][4]];

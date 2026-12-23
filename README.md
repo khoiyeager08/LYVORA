@@ -8,14 +8,16 @@
 
 ## Introduction / Giới thiệu
 
-LYVORA is an English learning app for Vietnamese speakers, built with plain HTML, CSS, JavaScript and JSON. The interface is in Vietnamese. No account is needed. Version **1.30.0** includes **Level 2 (Units 1–10)**.
+LYVORA is an English learning app for Vietnamese speakers, built with plain HTML, CSS, JavaScript and JSON. The interface is in Vietnamese. No account is needed. Version **1.31.0** includes **Level 2 (Units 1–10)**.
 
-LYVORA là ứng dụng học tiếng Anh cho người Việt, giao diện tiếng Việt, không cần tài khoản. Phiên bản **1.30.0** có nội dung **Level 2 (Unit 1–10)**. Level 3–6 chưa có nội dung.
+LYVORA là ứng dụng học tiếng Anh cho người Việt, giao diện tiếng Việt, không cần tài khoản. Phiên bản **1.31.0** có nội dung **Level 2 (Unit 1–10)**. Level 3–6 chưa có nội dung.
 
 ## Features / Tính năng
 
-- **Practice / Luyện tập:** 500 questions with explanations, filtered by Unit and type. 500 câu có giải thích, lọc theo Unit và dạng bài.
-- **Mock test / Thi thử:** timed tests with a review of your answers. Làm bài tính giờ và xem lại đáp án.
+- **Practice / Luyện tập:** 670 questions with explanations, filtered by Unit and type. 670 câu có giải thích, lọc theo Unit và dạng bài.
+- **Reading / Đọc hiểu:** 20 original passages (2 per Unit) with 120 questions. 20 bài đọc tự biên soạn, nghe đọc bài, tô sáng chỗ chứa đáp án.
+- **Mock test / Thi thử:** timed tests, including Reading, for all Units or one Unit. Làm bài tính giờ có phần đọc hiểu, chọn phạm vi theo Unit, xem lại đáp án.
+- **Game Hub:** play VOIDRA (space shooter) with the same name and word bank. Chơi game VOIDRA, dùng chung tên và kho từ.
 - **Reference / Tra cứu:** grammar, vocabulary and quick dictionary search. Ngữ pháp, từ vựng và tra từ nhanh.
 - **Vocabulary / Từ vựng:** typing practice and importing your own word lists (`.txt`, `.csv`, `.tsv`). Luyện gõ từ và tự nhập danh sách từ.
 - **Flashcards:** spaced repetition with 5 Leitner boxes. Lặp lại ngắt quãng với 5 ngăn Leitner.
@@ -48,7 +50,7 @@ The folder build is offline after it has been copied to the device. The app does
 
 Packaged versions are published on the [Releases page](https://github.com/khoiyeager08/LYVORA/releases). Các bản đóng gói nằm ở trang Releases.
 
-**Windows:** download `LYVORA_v1.30.0_Setup.exe` from the Releases page. The installer is not code-signed, so Windows may show a warning. The installed app keeps its own progress and does not update itself. Bộ cài chưa ký số nên Windows có thể cảnh báo; app lưu tiến độ riêng và không tự cập nhật.
+**Windows:** download `LYVORA_v1.31.0_Setup.exe` from the Releases page. The installer is not code-signed, so Windows may show a warning. The installed app keeps its own progress and does not update itself. Bộ cài chưa ký số nên Windows có thể cảnh báo; app lưu tiến độ riêng và không tự cập nhật.
 
 | | Single HTML | Folder Offline |
 |---|---|---|
@@ -94,7 +96,9 @@ When the app is served over HTTP and a newer version is available, it offers to 
 LYVORA/
 ├── assets/                 # logo, favicon, images, icons, audio, fonts
 ├── data/
-│   └── level2/             # units.json, questions.json, vocab.json, grammar.json
+│   └── level2/             # units.json, questions.json, vocab.json, grammar.json, reading.json
+├── games/                  # games.json + one folder per game, see games/README.md
+├── desktop/                # Windows app (Electron), built by .github/workflows/build-windows.yml
 ├── css/
 │   ├── foundation/         # base styles and theme tokens
 │   ├── layout/             # app shell and navigation
@@ -121,11 +125,12 @@ LYVORA/
 
 ### Registry and resource loading
 
-`registry.json` is the one place to maintain the resource list (it is not a PWA web app manifest). The old `manifest.json` is kept temporarily for cached older `boot.js` and is no longer read by the app or tools; it can be deleted once the new release is confirmed.
+`registry.json` is the one place to maintain the resource list (it is not a PWA web app manifest). `manifest.json` is an automatic copy for browsers that still cache an older `boot.js`; the build refreshes it.
 
 - `css`: CSS files, in cascade order.
 - `scripts`: JavaScript files, in dependency/load order.
 - `levels`: each level's four JSON resource paths.
+- `games`: path of the Game Hub list (`games/games.json`).
 - `version` and `dataVersion`: app and learning-data versions.
 
 `index.html` does not duplicate the CSS or JS lists. `js/app/boot.js` reads the registry, loads CSS, fetches level data, then loads JavaScript sequentially. Preserve the script order when editing it; `tools/validate_project.py` checks required startup dependencies and missing paths.
@@ -138,6 +143,7 @@ Current Level 2 data is kept in its original format and location:
 - `data/level2/questions.json`
 - `data/level2/vocab.json`
 - `data/level2/grammar.json`
+- `data/level2/reading.json` (optional per level): passages with 5–8 questions each; `evidence` must be copied word for word from the passage
 
 Do not rename JSON properties, reorder question fields, change question text/options/answer indices, or regenerate question IDs. The current question identity is derived in `js/core/question-builder.js` from Unit, prompt and correct answer. Editing those values can detach an existing user's progress from a question.
 
@@ -198,6 +204,10 @@ For GitHub Pages, `.github/workflows/pages.yml` publishes `dist/offline/` on eve
 ### Automated regression guard
 
 `tests/baseline_integrity.json` records SHA-256 fingerprints of the four original Level 2 JSON files and critical persistence/XP/question/Leitner logic. `tests/run_tests.py` verifies those exact files still match the original archive and checks JavaScript syntax when Node.js is available. This does not replace interactive browser QA; navigation, localStorage behavior, import/export, offline behavior and responsive layout still require manual browser testing before calling a release fully verified.
+
+### Browser tests
+
+`python tests/browser_test.py [old dist/offline folder] [screenshot folder]` runs the real site and game in Chromium (needs `pip install playwright` and `playwright install chromium`). Pass the previous release's `dist/offline` to also test upgrading existing progress. The game has its own suite: `node games/voidra/tests/run.js`.
 
 ### Source archive file mapping
 

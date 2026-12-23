@@ -1,4 +1,4 @@
-// ===== Biểu đồ mạng nhện: 6 đỉnh = 6 dạng bài, càng xa tâm càng vững =====
+// ===== Biểu đồ mạng nhện: mỗi đỉnh = một dạng bài, càng xa tâm càng vững =====
 const fx1=x=>Math.round(x*10)/10;
 let WKS=null,WKSEL=null;
 function wkAgg(st){   // gộp mọi Unit lại theo từng dạng bài
@@ -32,7 +32,7 @@ function wkMap(st){
    +(a.ok?`<circle class="hit" cx="${fx1(vx)}" cy="${fx1(vy)}" r="17"/>`:"")
    +`<rect x="${fx1(an=="start"?lx-8:an=="end"?lx-168:lx-88)}" y="${fx1(y1-28)}" width="176" height="66" fill="transparent"/>`
    +`<text class="rd-lab" x="${fx1(lx)}" y="${fx1(y1)}" text-anchor="${an}">${K[a.k]}<tspan class="rd-pc" x="${fx1(lx)}" dy="1.2em" style="fill:${col}${a.ok?"":";font-size:.78em;font-weight:600"}">${a.ok?a.p+"%":"chưa đủ"}</tspan></text></g>`});
- return `<svg viewBox="0 0 720 640" role="group" aria-label="Biểu đồ mạng nhện độ chính xác theo 6 dạng bài. Đỉnh càng xa tâm thì dạng bài đó càng vững. Số liệu chi tiết nằm ở bảng bên dưới."><defs>
+ return `<svg viewBox="0 0 720 640" role="group" aria-label="Biểu đồ mạng nhện độ chính xác theo ${N} dạng bài. Đỉnh càng xa tâm thì dạng bài đó càng vững. Số liệu chi tiết nằm ở bảng bên dưới."><defs>
  <linearGradient id="rdf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--pri)" stop-opacity=".34"/><stop offset="1" stop-color="var(--pri2)" stop-opacity=".14"/></linearGradient></defs>${g}${v}</svg>`}
 function wkCount(){
  const e=$("wkt"),v=e&&e.dataset.v!==""?+e.dataset.v:null;
@@ -48,5 +48,5 @@ function wkInfoK(k){
  <div class="wk-big" style="color:${col}">${n?p+"%":"–"}</div>
  <p class="mut">${!n?"Chưa làm câu nào ở dạng này.":ok?`${r}/${n} lượt đúng · <b style="color:${col}">${wkLv(p)}</b>${lo&&lo.p<WHI?`<br>Unit yếu nhất: Unit ${lo.u} (${lo.p}%)`:""}`:`${n}/${WMIN} lượt · chưa đủ dữ liệu`}</p>
  <div class="rail"><i style="width:${p}%;background:${col}"></i></div>
- <button class="b" onclick="wkGoK('${k}')">Luyện 10 câu của dạng này</button>`}
+ <button class="b" onclick="wkGoK('${k}')">${k=="p"?"Luyện 2 bài đọc yếu nhất":"Luyện 10 câu của dạng này"}</button>`}
 function wkPickK(k){if(!WKS)return;WKSEL="K-"+k;wkMark();$("wkd").innerHTML=wkInfoK(k)}

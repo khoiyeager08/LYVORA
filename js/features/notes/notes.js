@@ -108,7 +108,7 @@ function noteCtx(){
  if(V=="ref"&&UN[R-1])return{k:"r",key:"u"+R,u:R,label:"Unit "+R+" · "+UN[R-1],show:"Unit "+R+" · "+UN[R-1]};
  return null}
 function noteFab(){const b=$("nq");if(!b)return;
- b.hidden=!(V!="hub"&&V!="note"&&LV[CUR]&&LV[CUR].ok&&!(S&&S.mode=="exam"&&S.i<S.ids.length))}
+ b.hidden=!(V!="hub"&&V!="game"&&V!="note"&&LV[CUR]&&LV[CUR].ok&&!(S&&S.mode=="exam"&&S.i<S.ids.length))}
 function noteQuick(){
  if(!LV[CUR]||!LV[CUR].ok)return;const cx=noteCtx(),m=$("md");m.hidden=false;
  m.innerHTML=`<div class="mc wide">${CLOSEX}<h2>Ghi chú nhanh</h2>${cx?`<p class="cw-help nq-cx">${esc(cx.show)}</p>`:""}

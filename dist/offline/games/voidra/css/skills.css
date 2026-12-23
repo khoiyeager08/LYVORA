@@ -1,0 +1,37 @@
+/* ===== Nút kỹ năng trong trận: lõi năng lượng lục giác + vòng hồi chiêu ===== */
+.skbar{display:flex;gap:clamp(14px,4vw,34px);justify-content:center;align-items:flex-start;width:100%;max-width:900px;min-height:80px;padding:4px 0 2px}
+.sk{--sc:#6fe7ff;--p:1;--a:0;position:relative;width:66px;height:80px;flex:none;border:0;background:none;padding:0;cursor:pointer;color:var(--sc);-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:"Be Vietnam Pro",sans-serif}
+.sk-ring{position:absolute;left:1px;top:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--sc) calc(var(--p)*360deg),rgba(255,255,255,.09) 0);-webkit-mask:radial-gradient(circle,transparent 29px,#000 30px);mask:radial-gradient(circle,transparent 29px,#000 30px);filter:drop-shadow(0 0 6px var(--sc))}
+.sk-core{position:absolute;left:8px;top:5px;width:50px;height:54px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 50% 25%,color-mix(in srgb,var(--sc) 62%,#101433),#0c1030 78%);transition:transform .08s}
+.sk-core::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-130%)}
+.sk-core .ico{width:30px;height:30px;color:#fff;filter:drop-shadow(0 0 5px var(--sc))}
+.sk b{position:absolute;left:0;top:19px;width:66px;text-align:center;font:700 22px "Chakra Petch",sans-serif;color:#fff;text-shadow:0 0 6px #000,0 2px 2px #000;z-index:2}
+.sk em{position:absolute;left:50%;top:-9px;transform:translateX(-50%);font:700 11px "Chakra Petch",sans-serif;font-style:normal;color:#061020;background:var(--sc);border-radius:9px;padding:0 7px;z-index:3;white-space:nowrap}
+.sk em:empty{display:none}
+.sk .nm2{position:absolute;left:-16px;right:-16px;top:66px;font-size:11px;font-weight:600;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;color:#c9d2f2}
+.sk kbd{position:absolute;right:-2px;top:44px;font:700 10px "Chakra Petch",sans-serif;color:#dfe6ff;background:#0a0d24;border-radius:5px;padding:1px 5px;box-shadow:0 0 0 1px color-mix(in srgb,var(--sc) 60%,transparent);z-index:2}
+/* sẵn sàng: thở sáng + vệt quét */
+.sk:not(.cool):not(.act) .sk-core{animation:skbreathe 2.2s ease-in-out infinite}
+.sk:not(.cool):not(.act) .sk-core::after{animation:sksweep 2.8s ease-in-out infinite}
+@keyframes skbreathe{50%{filter:brightness(1.4) drop-shadow(0 0 9px var(--sc))}}
+@keyframes sksweep{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.sk:hover .sk-core{transform:translateY(-2px)}
+.sk:active .sk-core{transform:scale(.88)}
+/* hồi chiêu */
+.sk.cool .sk-core{filter:grayscale(.75) brightness(.55)}
+.sk.cool .sk-ring{filter:none}
+.sk.cool .nm2{opacity:.55}
+/* đang tác dụng: vòng thời lượng quay quanh */
+.sk.act .sk-ring{background:conic-gradient(#fff calc(var(--a)*360deg),color-mix(in srgb,var(--sc) 25%,transparent) 0);-webkit-mask:radial-gradient(circle,transparent 27px,#000 28px);mask:radial-gradient(circle,transparent 27px,#000 28px)}
+.sk.act .sk-core{filter:brightness(1.35);animation:skact .6s ease-in-out infinite alternate}
+.sk.act.cool b{opacity:.35}
+@keyframes skact{to{filter:brightness(1.8) drop-shadow(0 0 12px var(--sc))}}
+/* kích hoạt & hồi xong */
+.sk::before{content:"";position:absolute;left:1px;top:0;width:64px;height:64px;border-radius:50%;border:3px solid var(--sc);opacity:0;pointer-events:none}
+.sk.fire::before{animation:skfire .55s ease-out}
+.sk.ready::before{animation:skready .9s ease-out 2}
+@keyframes skfire{0%{opacity:1;transform:scale(.7);background:var(--sc)}100%{opacity:0;transform:scale(1.9);background:transparent}}
+@keyframes skready{0%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:scale(1)}}
+.skhint{color:#8c95bd;font-size:12px;align-self:center}
+@media(max-height:560px){.skbar{min-height:66px}.sk{height:66px;transform:scale(.85);transform-origin:top center}.sk .nm2{display:none}}
+@media(hover:none){.sk kbd{display:none}}

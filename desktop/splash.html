@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>LYVORA</title>
+<style>
+@font-face{font-family:BVP;font-weight:800;src:url(be-vietnam-pro-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:BVP;font-weight:600;src:url(be-vietnam-pro-latin-600-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:transparent;user-select:none;cursor:default}
+.card{position:absolute;inset:14px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 34%,#231b63 0,#110f36 46%,#0a0a22 100%);box-shadow:0 6px 14px rgba(5,5,30,.45),inset 0 0 0 1px rgba(150,140,255,.22);animation:card .5s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes card{from{opacity:0;transform:scale(.9)}}
+.glow{position:absolute;left:50%;top:39%;width:420px;height:420px;margin:-210px;background:radial-gradient(circle,rgba(110,92,255,.5),rgba(40,190,240,.14) 45%,transparent 68%);opacity:0;animation:glow 2.6s .2s ease-out both}
+@keyframes glow{0%{opacity:0;transform:scale(.4)}45%{opacity:.75;transform:scale(1)}58%{opacity:1;transform:scale(1.18)}100%{opacity:.7;transform:scale(1)}}
+.logo{position:absolute;left:50%;top:39%;width:140px;height:141px;margin:-76px 0 0 -70px}
+.logo i{position:absolute;inset:0;background:url(logo.png) center/100% 100% no-repeat}
+/* logo là hai trang sách mở ra quanh gáy, rồi ngôi sao rơi vào chỗ */
+.p1{clip-path:polygon(0 0,47.5% 0,47.5% 63.5%,3% 94%,0 90%);transform-origin:3% 94%;animation:up .8s .35s cubic-bezier(.2,.9,.25,1) both}
+.p2{clip-path:polygon(3% 94%,47.5% 63.5%,58% 62%,100% 62%,100% 100%,0 100%,0 90%);transform-origin:3% 97%;animation:side .8s .62s cubic-bezier(.2,.9,.25,1) both}
+.st{clip-path:polygon(58% 20%,92% 20%,92% 52%,58% 52%);transform-origin:74.5% 34.5%;animation:star .75s 1.12s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes up{from{transform:skewX(-24deg) scale(.5,0);opacity:0}40%{opacity:1}}
+@keyframes side{from{transform:skewY(18deg) scale(0,.5);opacity:0}40%{opacity:1}}
+@keyframes star{from{transform:translate(46px,-86px) rotate(-200deg) scale(.1);opacity:0}30%{opacity:1}}
+/* vệt sáng lướt qua đúng hình logo */
+.logo .sw{-webkit-mask:url(__LOGO__) center/100% 100% no-repeat;mask:url(__LOGO__) center/100% 100% no-repeat;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) 0 0/320% 100% no-repeat;animation:sweep .85s 1.62s ease-in-out both}
+@keyframes sweep{from{background-position:125% 0}to{background-position:-25% 0}}
+.ring{position:absolute;left:50%;top:39%;width:20px;height:20px;margin:-31px 0 0 24px;border-radius:50%;border:2px solid rgba(214,196,255,.9);opacity:0;animation:ring .8s 1.58s ease-out both}
+@keyframes ring{0%{opacity:0;transform:scale(.3)}15%{opacity:1}100%{opacity:0;transform:scale(9);border-width:.4px}}
+h1{position:absolute;left:0;right:0;top:63.5%;margin:0;text-align:center;font:800 38px/1.2 BVP,"Segoe UI",sans-serif;letter-spacing:.2em;text-indent:.2em}
+h1 b{display:inline-block;font-weight:inherit;color:transparent;background:linear-gradient(90deg,#a99bff,#8fb0ff 55%,#6fe2ff) calc(var(--i)*20%) 0/600% 100%;-webkit-background-clip:text;background-clip:text;animation:ch .55s calc(1.3s + var(--i)*.06s) cubic-bezier(.2,1.2,.4,1) both}
+@keyframes ch{from{opacity:0;transform:translateY(20px) scale(.8);filter:blur(5px)}}
+p{position:absolute;left:0;right:0;top:80.5%;margin:0;text-align:center;font:600 11px/1.4 BVP,"Segoe UI",sans-serif;letter-spacing:.24em;text-indent:.24em;color:#a7a9d6;animation:tag .6s 1.85s ease-out both}
+@keyframes tag{from{opacity:0;letter-spacing:.42em}}
+.bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 0;background:linear-gradient(90deg,#5b45f0,#8b3dff,#22b8e8);animation:bar 2.75s .1s cubic-bezier(.4,.1,.3,1) both}@keyframes bar{from{transform:scaleX(0)}}
+.out .card{animation:out .3s ease-in forwards}@keyframes out{to{opacity:0;transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}.ring,.sw{display:none}}
+</style></head>
+<body><div class="card"><div class="glow"></div><div class="logo"><i class="p1"></i><i class="p2"></i><i class="st"></i><i class="sw"></i></div><div class="ring"></div>
+<h1 aria-label="LYVORA"></h1><p>LEARN SMART. GROW FURTHER.</p><div class="bar"></div></div>
+<script>
+document.querySelector("h1").innerHTML=[..."LYVORA"].map((c,i)=>`<b style="--i:${i}" aria-hidden="true">${c}</b>`).join("");
+// Báo cho main.js qua tiêu đề trang (trang không có quyền Node). Bấm chuột hoặc phím bất kỳ để bỏ qua.
+const done=()=>{document.title="done"};
+setTimeout(done,matchMedia("(prefers-reduced-motion:reduce)").matches?700:2900);
+addEventListener("pointerdown",done);addEventListener("keydown",done);
+</script></body></html>

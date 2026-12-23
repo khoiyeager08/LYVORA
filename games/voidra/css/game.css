@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#070a18;color:var(--ink,#eef2ff);font-family:"Be Vietnam Pro",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:8px max(8px,env(safe-area-inset-left));gap:6px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1px 1px at 40px 60px,#fff7,transparent) 0 0/210px 190px,radial-gradient(1px 1px at 150px 130px,#8fb0ff88,transparent) 0 0/280px 260px,radial-gradient(ellipse 70% 60% at 50% 0,#221c5c,transparent),#070a18}
+#gameScr{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+#gameScr[hidden],#resScr[hidden]{display:none}
+.bar,.row,.skbar{width:100%;max-width:min(960px,calc((100vh - 232px)*1.5));min-width:min(100%,320px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:9px}
+.badge{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 7px var(--c,#6fe7ff))}.badge svg{width:100%;height:100%}
+.wi{display:flex;flex-direction:column;line-height:1.25}
+.wi b{font:700 14px "Chakra Petch",sans-serif}.wi small{color:var(--c,#97a2cc);font-weight:700;font-size:11px}
+.xp{width:128px;height:4px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:3px;overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:var(--c,#8b7bff);box-shadow:0 0 8px var(--c,#8b7bff);transition:width .4s}
+.hud{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end;color:#97a2cc;font:600 13px "Chakra Petch",sans-serif;letter-spacing:.04em}
+.hud b{color:#eef2ff;font-size:15px}
+#cb{color:#ffc857!important;text-shadow:0 0 10px #ffb52e}
+.dtag{font-style:normal}.d-easy{color:#4fe3a2}.d-normal{color:#8fb6ff}.d-hard{color:#ff6b81}
+button.gh{font:600 12px "Chakra Petch",sans-serif;color:#dfe6ff;background:rgba(120,150,255,.14);border:0;border-radius:18px;padding:6px 14px;cursor:pointer}
+button.gh:hover{background:rgba(120,150,255,.28)}
+button.gh:focus-visible,input:focus-visible{outline:2px solid #6fe7ff;outline-offset:2px}
+.stage{position:relative;width:100%;max-width:min(960px,calc((100vh - 232px)*1.5));min-width:min(100%,320px)}
+.stage canvas{display:block;width:100%;height:auto;border-radius:18px;background:#070a18;box-shadow:0 0 0 1px rgba(150,180,255,.28),0 0 30px rgba(100,110,255,.3)}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:rgba(7,10,24,.85);border-radius:18px;padding:16px;overflow:auto}
+.ov.hide{display:none}
+#in{width:100%;font:600 21px "Be Vietnam Pro",sans-serif;padding:11px 18px;border-radius:30px;border:0;background:linear-gradient(160deg,#1a2150,#0d1130);box-shadow:inset 0 0 0 1px rgba(150,180,255,.3);color:#eef2ff;text-align:center;letter-spacing:.05em;outline:none;transition:box-shadow .2s}
+#in:focus{box-shadow:inset 0 0 0 2px #6fe7ff,0 0 18px rgba(111,231,255,.35)}
+#in:disabled{opacity:.45;cursor:not-allowed}
+#in.bad{box-shadow:inset 0 0 0 2px #ff6b81,0 0 18px rgba(255,107,129,.4);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){#in.bad{animation:none}}
+#resScr{width:100%;max-width:min(1100px,calc((100vh - 24px)*16/9));margin:auto}
+#resFrame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#070a18}
+@media(max-width:560px){.xp{width:100px}.hud{font-size:11px;gap:8px}.hud b{font-size:13px}#in{font-size:18px}}
+@media (max-aspect-ratio:1/1){#resScr{max-width:560px}#resFrame{aspect-ratio:auto;height:calc(100vh - 20px);height:calc(100dvh - 20px)}}
+/* điện thoại xoay ngang: nút kỹ năng nằm hai bên, không che chiến trường */
+@media (orientation:landscape) and (max-height:520px){
+  body:not(.in-menu){padding-top:4px;gap:3px}
+  #gameScr{gap:4px}
+  #gameScr .bar,#gameScr .row,#gameScr .stage{max-width:calc((100vh - 96px)*1.5);min-width:0}
+  #gameScr .bar{max-width:min(96vw,600px);flex-wrap:nowrap}#gameScr .hud{flex-wrap:nowrap;font-size:11px;gap:8px}#gameScr .hud b{font-size:13px}#gameScr button.gh{padding:3px 10px}
+  #gameScr .badge{width:30px;height:30px}#gameScr .xp,#gameScr .wi small{display:none}
+  #gameScr #in{font-size:16px;padding:7px 14px}
+  #gameScr .skbar{position:fixed;left:auto;right:max(6px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:auto;max-width:none;min-width:0;min-height:0;flex-direction:column;gap:14px;z-index:5}
+}
+@media (max-height:520px){#pops{top:8px;bottom:auto!important}}
+/* bàn phím tiếng Anh trong game (màn hình cảm ứng) */
+#kbd{width:100%;max-width:600px;display:flex;flex-direction:column;gap:5px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#kbd div{display:flex;justify-content:center;gap:4px}
+#kbd button{flex:1;max-width:52px;height:40px;border:0;border-radius:8px;background:rgba(130,160,255,.18);color:#fff;font:700 18px "Chakra Petch",sans-serif;text-transform:uppercase;padding:0;cursor:pointer}
+#kbd button:active{background:#6fe7ff;color:#06101f}
+#kbd .del{max-width:74px;flex:1.5}#kbd .sp{max-width:240px;flex:5;font-size:12px}#kbd .go{max-width:110px;flex:2;background:linear-gradient(180deg,#ffeeb4,#ff9f33);color:#241500}
+body.touchkb .bar,body.touchkb .row,body.touchkb .stage{max-width:min(960px,calc((100vh - 400px)*1.5))}
+body.touchkb .row{max-width:600px}
+/* cảm ứng xoay ngang: chiến trường bên trái, nút kỹ năng + ô nhập + bàn phím bên phải */
+@media (orientation:landscape) and (max-height:520px){
+  body.touchkb #gameScr:not([hidden]){display:grid;width:100%;max-width:100%;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"bar bar" "stage skbar" "stage row" "stage kbd";align-content:center;align-items:center;justify-items:center;gap:6px 10px;padding:0 6px}
+  body.touchkb #gameScr .bar{grid-area:bar;max-width:min(96vw,640px)}
+  body.touchkb #gameScr .stage{grid-area:stage;width:100%;max-width:calc((100vh - 64px)*1.5)}
+  body.touchkb #gameScr .skbar{grid-area:skbar;position:static;transform:none;flex-direction:row;width:auto}
+  body.touchkb #gameScr .row{grid-area:row;width:100%;max-width:none}
+  body.touchkb #kbd{grid-area:kbd;gap:4px;max-width:none}
+  body.touchkb #kbd div{gap:3px}
+  body.touchkb #kbd button{height:34px;font-size:15px}
+}

@@ -1,10 +1,10 @@
 // Trang chủ chọn level
-function enter(n){if(!LV[n].ok&&false)return;setLevel(n);D.last=n;save();F={u:0,k:""};R=1;RS="";RK="";VU=[];VM=0;VT="";PV=0;PD="";PM=null;NE="";NT=0;NQ="";NG="";cwNote="";VS=null;FS=null;FU=[];FM=FW=0;FT="";V="home";S=null;render();scrollTo(0,0)}
+function enter(n){if(!LV[n].ok&&false)return;if(V=="game")Games.onNav("home");setLevel(n);D.last=n;save();F={u:0,k:""};R=1;RS="";RK="";VU=[];VM=0;VT="";PV=0;PD="";PM=null;NE="";NT=0;NQ="";NG="";cwNote="";VS=null;FS=null;FU=[];FM=FW=0;FT="";V="home";S=null;render();scrollTo(0,0)}
 const st=n=>{const L=LV[n];if(!L.ok)return{t:0,d:0,r:0,w:0,p:0,m:0};const d=(D.L[n]||{r:{}}).r,X=L.k[1];let r=0,w=0,c=0;
  Object.entries(d).forEach(([k,x])=>{if(k in X){c++;r+=x[0];w+=x[1]}});
  return{t:L.Q.length,d:c,r,w,p:r+w?Math.round(r*100/(r+w)):0,m:L.Q.length?Math.round(c*100/L.Q.length):0}};
 // ===== Dashboard trang chủ: chỉ ĐỌC dữ liệu từ D.L, không đổi level đang mở =====
-const side=v=>V=="hub"?jump(v):nav(v);   // thanh bên: ở trang chủ thì vào level gần nhất rồi mở tab
+const side=v=>!CUR?jump(v):nav(v);   // thanh bên: ở trang chủ thì vào level gần nhất rồi mở tab
 function jump(v,u){const n=hubLv();enter(n);F.u=u||0;V=v;render();scrollTo(0,0)}   // vào level gần nhất rồi mở thẳng tab
 const hubLv=()=>LV[D.last]&&LV[D.last].ok?D.last:DEF_LV;
 function hubUnits(n){const L=LV[n],r=(D.L[n]||{r:{}}).r,KY=L.k[0];

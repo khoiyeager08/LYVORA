@@ -1,12 +1,13 @@
 {
   "data/level2/units.json": "b97cc20bd4a9f6078817e02096702094b2b0070af19052c65965159b9b80b660",
-  "data/level2/questions.json": "9d7b1aeccae18808416ed485c623daf0e344e23bc93d9fc490b2046197806b0c",
+  "data/level2/questions.json": "ab5e5b52b4dde8e777ee6230b036b338e7c5f5c15293d262dd41615b7adb6307",
   "data/level2/vocab.json": "663d4767c1d712c680fb5e4ef1ef6aae3ac24cea6053184b9ceb7bf64336dae1",
   "data/level2/grammar.json": "cb491bec77ceb25736125e75857272240acd95f913fe8d6dc0042ba31e274f94",
   "js/core/store.js": "67e1534bb084e938bba382c4a828abcde2fa39f54fd675c82c8bed661ae8d608",
   "js/core/state.js": "9f6d566d8472f73913ff95e3101f3234edce7116aea11ff06ce0b9d528358700",
   "js/core/question-builder.js": "0822c2656fe8d1fd2ec63129a17ac0ec4add22cfcb2bb8c70333f5ee1c2945f1",
-  "js/ui/achievements.js": "9c29ffe22695690f84cd90168a9d33807c887813d54e158caa6ffbf8a04aa066",
+  "js/ui/achievements.js": "95bcc0beb5f9e108f6203e787c408653312a2495bd600d432a3c11466977c5fd",
   "js/views/flashcard.js": "23cbfd71e8fc7c554fcd80e77ed1037c38288e6a84b57f3df62716087fc8bd6e",
-  "js/quiz/engine.js": "04659bc888aa764a69d5bfc5ec8c570ee7614bccc144ce0acf6a531b91981772"
+  "js/quiz/engine.js": "00692a8399771bc09c6ba0e82489c78e06845bd43612f850ea3013e14f42e1d8",
+  "data/level2/reading.json": "61e154bcb4b54291f81c233f1d3998887d5334e38d48e554d3ab9c2cebc6f554"
 }

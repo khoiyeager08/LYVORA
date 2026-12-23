@@ -1,14 +1,15 @@
 {
   "schemaVersion": 1,
   "app": "LYVORA",
-  "version": "1.30.0",
-  "dataVersion": "1.0.0",
+  "version": "1.31.0",
+  "dataVersion": "1.1.0",
   "levels": {
     "2": {
       "units": "data/level2/units.json",
       "questions": "data/level2/questions.json",
       "vocab": "data/level2/vocab.json",
-      "grammar": "data/level2/grammar.json"
+      "grammar": "data/level2/grammar.json",
+      "reading": "data/level2/reading.json"
     }
   },
   "css": [
@@ -22,18 +23,21 @@
     "css/learning/vocab-practice.css",
     "css/learning/flashcard.css",
     "css/learning/weakness.css",
+    "css/learning/reading.css",
     "css/personal/time.css",
     "css/personal/notes.css",
     "css/personal/planner.css",
     "css/personal/timetable.css",
     "css/personal/profile.css",
     "css/personal/motion.css",
-    "css/layout/updater.css"
+    "css/layout/updater.css",
+    "css/pages/games.css"
   ],
   "scripts": [
     "js/core/vocab-service.js",
     "js/app/data-init.js",
     "js/core/config.js",
+    "js/core/upgrade-backup.js",
     "js/core/store.js",
     "js/core/utils.js",
     "js/core/question-builder.js",
@@ -60,15 +64,20 @@
     "js/features/planner/timetable.js",
     "js/statistics/radar.js",
     "js/features/weakness/weakness.js",
+    "js/features/reading/reading.js",
+    "js/features/games/live.js",
+    "js/features/games/hub.js",
+    "js/features/games/bridge.js",
     "js/ui/motion.js",
     "js/app/main.js",
     "js/app/updater.js"
   ],
   "levelInfo": {
     "2": {
-      "name": "Top Notch 1",
+      "name": "Giao tiếp cơ bản",
       "sub": "Unit 1–10",
       "hue": 250
     }
-  }
+  },
+  "games": "games/games.json"
 }

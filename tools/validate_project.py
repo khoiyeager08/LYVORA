@@ -20,6 +20,51 @@ def load_json(rel: str):
         fail(f"JSON lỗi {rel}: {exc}")
         return None
 
+MIN_PER_KIND=6
+def check_reading(level,data,valid_units,used):
+    if not isinstance(data,list): fail(f"Level {level}: reading phải là mảng."); return
+    ids=set(); per={u:0 for u in valid_units}; prompts=set(used)
+    for p in data:
+        name=f"Level {level} bài đọc {p.get('id')!r}" if isinstance(p,dict) else f"Level {level}: bài đọc sai định dạng"
+        if not isinstance(p,dict): fail(name); continue
+        if not p.get("id") or p["id"] in ids: fail(name+": id thiếu hoặc trùng.")
+        ids.add(p.get("id"))
+        if p.get("unit") not in valid_units: fail(name+": Unit không tồn tại."); continue
+        per[p["unit"]]+=1
+        text=p.get("text")
+        if not p.get("title") or not p.get("titleVi") or not isinstance(text,list) or not text or any(not isinstance(t,str) or not t.strip() for t in text): fail(name+": thiếu tiêu đề hoặc nội dung."); continue
+        if p.get("level") not in (1,2,3): fail(name+": level phải là 1, 2 hoặc 3.")
+        qs=p.get("questions",[])
+        if not 5<=len(qs)<=8: fail(name+f": có {len(qs)} câu hỏi, cần 5–8.")
+        for q in qs:
+            o=q.get("options",[]);a=q.get("answer")
+            if q.get("kind") not in ("main","info","tf","word","fill","infer"): fail(name+f": kind lạ {q.get('kind')!r}.")
+            if len(o)<2 or len(set(o))!=len(o) or not isinstance(a,int) or not 0<=a<len(o): fail(name+": đáp án sai: "+str(q.get("q"))); continue
+            if q["kind"]=="tf" and o!=["True","False"]: fail(name+": câu True/False phải có options [True, False].")
+            if not q.get("explain") or not q.get("vi"): fail(name+": thiếu giải thích hoặc nghĩa câu hỏi: "+q["q"])
+            if not any(q.get("evidence") and q["evidence"] in t for t in text): fail(name+": bằng chứng không có nguyên văn trong bài: "+q["q"])
+            key=f"{p['unit']}|{q['q']}|{o[a]}"
+            if key in prompts: fail(name+": trùng mã câu hỏi: "+key)
+            prompts.add(key)
+    for u,n in per.items():
+        if n<2: WARNINGS.append(f"Level {level} Unit {u}: mới có {n} bài đọc, nên có 2.")
+        if n<1: fail(f"Level {level} Unit {u}: chưa có bài đọc.")
+
+def check_games():
+    if not isinstance(registry,dict) or not registry.get("games"): return
+    data=load_json(registry["games"]); seen=set()
+    for g in (data or {}).get("games",[]):
+        slug=g.get("slug","")
+        if not _re.fullmatch(r"[a-z0-9-]+",slug) or slug in seen: fail(f"Game slug sai hoặc trùng: {slug!r}")
+        seen.add(slug)
+        for k in ("id","name","description","cover","thumbnail","category","version","status","releaseDate"):
+            if not g.get(k): fail(f"Game {slug}: thiếu {k}.")
+        if g.get("status") not in ("available","beta","coming-soon","maintenance","sealed"): fail(f"Game {slug}: status lạ {g.get('status')!r}.")
+        if g.get("status") in ("available","beta") and not g.get("gamePath"): fail(f"Game {slug}: thiếu gamePath.")
+        for rel in [g.get("cover"),g.get("thumbnail"),g.get("gamePath"),g.get("live")]+[s.get("src") for s in g.get("screenshots",[])]:
+            if rel and not (ROOT/rel).is_file(): fail(f"Game {slug}: không có file {rel}")
+
+import re as _re
 registry = load_json("registry.json")
 version = load_json("version.json")
 import re as _re
@@ -50,8 +95,8 @@ if isinstance(registry, dict):
         if not isinstance(files, dict):
             fail(f"Level {level}: khai báo dữ liệu không hợp lệ."); continue
         loaded = {key:load_json(path) for key,path in files.items() if isinstance(path,str)}
-        if set(files) != {"units","questions","vocab","grammar"}:
-            fail(f"Level {level}: cần đủ units/questions/vocab/grammar.")
+        if set(files)-{"reading"} != {"units","questions","vocab","grammar"}:
+            fail(f"Level {level}: cần đủ units/questions/vocab/grammar (reading là tùy chọn).")
         units = loaded.get("units")
         questions = loaded.get("questions")
         vocab = loaded.get("vocab")
@@ -93,6 +138,18 @@ if isinstance(registry, dict):
         else: fail(f"Level {level}: vocab phải là object.")
         if not isinstance(grammar,list): fail(f"Level {level}: grammar phải là mảng.")
         elif len(grammar)!=unit_count: WARNINGS.append(f"Level {level}: grammar có {len(grammar)} phần, units có {unit_count} Unit; cần xác nhận đây là chủ ý.")
+
+        # Tiêu chuẩn: mỗi dạng bài trong mỗi Unit có tối thiểu 6 câu. Dạng d và r sinh từ các từ gốc (cờ thứ 6 trong vocab.json).
+        if isinstance(questions,list) and isinstance(vocab,dict) and unit_count:
+            for unit in sorted(valid_units):
+                roots=len({str(p[1]).lower() for p in vocab.get("items",[]) if isinstance(p,list) and len(p)>5 and p[5] and p[0]==unit})
+                counts={k:sum(1 for q in questions if q[0]==unit and q[1]==k) for k in "gvet"}
+                counts.update(d=roots,r=roots)
+                for kind,n in counts.items():
+                    if n<MIN_PER_KIND: fail(f"Level {level} Unit {unit}: dạng '{kind}' chỉ có {n} câu, cần ít nhất {MIN_PER_KIND}.")
+        if "reading" in files: check_reading(level,loaded.get("reading"),valid_units,set(stable_ids) if isinstance(questions,list) else set())
+
+check_games()
 
 # Verify no remote dependency in runtime HTML/CSS/JS.
 for ext in ("*.html", "*.css", "*.js"):

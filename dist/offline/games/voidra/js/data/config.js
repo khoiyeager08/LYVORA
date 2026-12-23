@@ -1,0 +1,19 @@
+const SHIPS=[{id:'yellow',n:'Sao Vàng',xp:0},{id:'blue',n:'Lam Phong',xp:400},{id:'pink',n:'Hồng Tinh',xp:1200},{id:'green',n:'Lục Bảo',xp:2500}];
+document.fonts&&document.fonts.load('15px "Press Start 2P"');
+const RANKS=[["Đồng",0,"#d9854a","Những vì sao đầu tiên. Mọi huyền thoại đều bắt đầu từ đây."],["Bạc",800,"#c4d0e6","Phản xạ đã sắc hơn, tàu lượn mượt giữa mưa thiên thạch."],["Vàng",3000,"#ffc24b","Ánh vàng nơi chiến trường. Bạn đã làm chủ nhịp trận."],["Bạch Kim",7000,"#5fe3d3","Lạnh lùng và chính xác, từng phát bắn đều có tính toán."],["Kim Cương",30000,"#5ab8ff","Sáng nhất đội hình. Đối thủ phải nheo mắt khi bạn bay qua."],["Tinh Anh",54000,"#8b85ff","Những phi công được cả tinh hệ để mắt tới."],["Huyền Thoại",89000,"#d46bff","Tên bạn bắt đầu được kể lại trong các phòng chờ."],["Siêu Huyền Thoại",139000,"#ff5fa8","Vượt khỏi giới hạn huyền thoại, ánh sáng cũng phải nhường đường."],["Cao Thủ",211000,"#2fe3a0","Bình tĩnh giữa bão thiên thạch, mỗi cú né là một nét vẽ."],["Đại Cao Thủ",316000,"#ffa43d","Ngọn lửa của kẻ luyện thành tuyệt kỹ, không ai theo kịp nhịp bay."],["Chiến Tướng",467000,"#ff3b4e","Dẫn đầu mặt trận. Bầu trời nhuộm đỏ theo từng đường bay."],["Chiến Thần",685000,"#ffe27a","Vàng và máu. Thiên thạch tự tránh đường, boss run sợ."],["Thách Đấu",1000000,"#c58bff","Đỉnh cao tuyệt đối. Chỉ 100 phi công được khắc tên lên bầu trời."]];
+
+// ===== Độ khó =====
+const DIFFS={"easy": {"n": "Dễ", "tag": "Thư giãn, tập làm quen", "color": "#4cd197", "xp": 0.6, "speed": 0.75, "count": 0.9, "gap": 1.15, "sup": 2.4, "hos": 0.5, "wsS": 1, "wsH": 0, "heavy": 1, "bossQ": 10, "bossT": 1.45, "bossA": 1.3, "bolt": 0.85, "bolts": [1, 1, 1], "bossX": null, "xSpd": 0, "lines": ["Thiên thạch rơi chậm hơn", "Nhiều thiên thạch hỗ trợ hơn", "Boss cho thêm thời gian trả lời"]}, "normal": {"n": "Trung bình", "tag": "Cân bằng, chế độ gốc", "color": "#8b85ff", "xp": 1, "speed": 1, "count": 1, "gap": 1, "sup": 1, "hos": 1, "wsS": 0, "wsH": 0, "heavy": 2, "bossQ": 10, "bossT": 1, "bossA": 1, "bolt": 1, "bolts": [1, 1, 2], "bossX": null, "xSpd": 0, "lines": ["Tốc độ và số lượng như bản gốc", "Boss 10 câu hỏi", "Phù hợp để luyện đều tay"]}, "hard": {"n": "Khó", "tag": "Thử thách cực hạn", "color": "#ff5d7a", "xp": 1.4, "speed": 1.34, "count": 1.4, "gap": 0.66, "sup": 1, "hos": 3.0, "wsS": 0, "wsH": 1, "heavy": 3, "bossQ": 20, "bossT": 0.68, "bossA": 0.65, "bolt": 1.12, "bolts": [1, 2, 3], "bossX": [99, 11, 8], "xSpd": 280, "lines": ["Thiên thạch rơi nhanh, dày đặc", "Nhiều thiên thạch kỹ năng nguy hiểm", "Boss 20 câu, ra chiêu liên tục, ít thời gian"]}, "ultra": {"n": "Siêu khó", "tag": "Không ai trở về như cũ", "color": "#ff1f3d", "xp": 2.5, "speed": 2, "count": 1.3, "gap": 0.8, "sup": 0.4, "hos": 4.5, "wsS": 0, "wsH": 1, "heavy": 4, "bossQ": 18, "bossT": 0.64, "bossA": 0.6, "bolt": 1.2, "bolts": [1, 2, 3], "bossX": [99, 11, 8], "xSpd": 280, "lines": ["Thiên thạch rơi siêu nhanh", "Rất nhiều thiên thạch nguy hiểm, ít hỗ trợ", "5 boss liên tiếp, thứ tự ngẫu nhiên", "▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒"]}};
+const XPCAP=1000000000;
+const dif=()=>DIFFS[(G&&G.diff)||'normal'];
+const dkey=(m,d)=>{if(!m&&LEVELS.cur())m='0L'+LEVELS.cur()+'_';return d==='easy'?m+'e':d==='hard'?m+'h':d==='ultra'?m+'x':m};      // khoá lưu sao / điểm cao theo độ khó (Trung bình giữ khoá cũ)
+
+// ===== Cấu hình wave =====
+let RK0=null;
+const WAVES=5;
+// Độ khó mức TRUNG: wave 1-5 dùng bảng cố định (tăng nhẹ), wave > 5 (chỉ có ở Tổng ôn) tăng chậm và có giới hạn.
+//        wave:   1     2     3     4     5
+const CW={count:[7,8,9,10,11],speed:[22,26,29,32,35],gap:[3.2,3.1,3.0,2.9,2.8],ratio:[.6,.6,.55,.5,.46],maxLen:[6,8,9,10,11]};
+const cfg=(w,all)=>{const i=Math.min(w,5)-1,x=Math.max(0,w-5);
+  const D=dif();
+  return{count:Math.round((CW.count[i]+(all?1:0)+x)*D.count),speed:Math.min(50,CW.speed[i]+x*2.5)*D.speed,gap:Math.max(1.5,(CW.gap[i]-x*.1)*D.gap),ratio:Math.max(.32,CW.ratio[i]-x*.03),maxLen:Math.min(14,CW.maxLen[i]+x)}};

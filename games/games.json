@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "games": [
+    {
+      "id": "voidra",
+      "slug": "voidra",
+      "name": "VOIDRA",
+      "tagline": "Gõ từ tiếng Anh, bắn hạ thiên thạch, đối mặt Chúa tể hư không.",
+      "description": "Lái phi thuyền giữa mưa thiên thạch. Gõ đúng từ tiếng Anh là khai hỏa.",
+      "about": [
+        "Khám phá vũ trụ rộng lớn, điều khiển những phi thuyền mạnh mẽ và sống sót qua từng đợt thiên thạch. Mỗi viên đạn là một từ tiếng Anh: nhìn nghĩa tiếng Việt, gõ đúng từ, phi thuyền sẽ khai hỏa.",
+        "Nâng cấp kỹ năng, mở khóa những chiến hạm Mythic và Celestial, rồi đối đầu năm con boss có lối đánh riêng. Ai đủ sức vượt qua độ Siêu khó sẽ gặp Vorath, thực thể vươn tay ra từ khe nứt không gian."
+      ],
+      "features": [
+        "Từ vựng lấy thẳng từ kho từ của LYVORA, chia theo Level và Unit",
+        "Luyện bằng chính “Từ của tôi” bạn đã nhập trên website (không tính thưởng)",
+        "4 độ khó, từ Dễ đến Siêu khó",
+        "5 boss và boss cuối Vorath, mỗi con một cơ chế riêng",
+        "Hơn 90 phi thuyền từ Rare đến Celestial",
+        "Kỹ năng, nhiệm vụ ngày và tuần, thành tựu, 13 bậc rank"
+      ],
+      "controls": "Máy tính: gõ từ rồi nhấn Enter. Điện thoại: dùng bàn phím trong game.",
+      "category": [
+        "Space Shooter",
+        "Survival",
+        "Progression"
+      ],
+      "version": "38",
+      "status": "available",
+      "releaseDate": "2026-12-23",
+      "cover": "games/voidra/hub/cover.jpg",
+      "thumbnail": "games/voidra/hub/thumb.jpg",
+      "screenshots": [
+        {
+          "src": "games/voidra/hub/shot-battle.jpg",
+          "alt": "Bắn thiên thạch bằng từ tiếng Anh"
+        },
+        {
+          "src": "games/voidra/hub/shot-vorath.jpg",
+          "alt": "Trận đấu với boss Vorath"
+        },
+        {
+          "src": "games/voidra/hub/shot-hangar.jpg",
+          "alt": "Hangar chọn phi thuyền"
+        },
+        {
+          "src": "games/voidra/hub/shot-units.jpg",
+          "alt": "Chọn Level và Unit"
+        }
+      ],
+      "gamePath": "games/voidra/index.html",
+      "handshake": true,
+      "saveKeys": [
+        "lingora_game_demo",
+        "lingora_audio"
+      ],
+      "aliases": [
+        "lyvora"
+      ],
+      "live": "games/voidra/hub/live.html"
+    },
+    {
+      "id": "sealed",
+      "slug": "sealed",
+      "name": "???",
+      "description": "???",
+      "category": [
+        "???"
+      ],
+      "version": "?",
+      "status": "sealed",
+      "releaseDate": "?",
+      "cover": "games/sealed/hub/cover.jpg",
+      "thumbnail": "games/sealed/hub/cover.jpg",
+      "live": "games/sealed/hub/live.html"
+    }
+  ]
+}

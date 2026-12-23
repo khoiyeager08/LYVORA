@@ -57,7 +57,7 @@ function dictSet(t){const i=$("dqi");i.value=t;DQ.q=t;dictRun();i.focus()}
 function dictRun(){const r=dictFind(DQ.q);DQ.res=r.list;DQ.fuzzy=r.fuzzy;DQ.sel=0;dictList()}
 function dictOpen(){
  if((S&&S.mode=="exam"&&S.i<S.ids.length)||(V=="voc"&&VS&&VS.i<VS.ids.length&&!VS.fb))return;   // không tra từ khi đang thi hoặc đang gõ từ
- if(V=="hub")enter(D.last&&LV[D.last]&&LV[D.last].ok?D.last:DEF_LV);
+ if(!CUR)enter(D.last&&LV[D.last]&&LV[D.last].ok?D.last:DEF_LV);
  if(!LV[CUR]||!LV[CUR].ok)return;
  DQ={q:"",sel:0,res:[],fuzzy:0};
  const m=$("md");m.hidden=false;

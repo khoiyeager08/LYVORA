@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VOIDRA · Mưa thiên thạch</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/meta.css"><link rel="stylesheet" href="css/skills.css"><link rel="stylesheet" href="css/ultra.css">
+</head>
+<body>
+<div id="menuScr">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="mwrap" id="st">
+    <header class="mtop">
+      <div class="prof" id="bProf" role="button" tabindex="0" aria-label="Xem bậc rank"><span class="mbadge" id="mbd"></span><div class="pi"><b id="mnm"></b><small id="mrk"></small><div class="mxp"><i id="mxf"></i></div></div></div>
+      <div class="wal"><button type="button" data-go="shop" title="Vàng"><i class="coin gold"></i><b data-w="gold">0</b></button><button type="button" data-go="gacha" title="Tinh Thạch"><i class="coin crystal"></i><b data-w="crystal">0</b></button></div>
+      <button type="button" class="gear" id="bSet" aria-label="Cài đặt"><i data-ic="gear"></i></button>
+    </header>
+    <div class="logo"><h1>VOIDRA</h1><p>Mưa thiên thạch</p></div>
+    <div class="hero" data-go="hangar" role="button" tabindex="0" aria-label="Mở Hangar"><canvas id="hero" width="360" height="300"></canvas><div class="hname"><b id="sn"></b><small id="sr"></small></div></div>
+    <button type="button" class="play" id="bPlay"><i data-ic="play"></i><span>Chơi ngay</span></button>
+    <nav class="mn" aria-label="Điều hướng"><button type="button" data-go="hangar" id="bShip"><i data-ic="hangar"></i><span>Hangar</span></button><button type="button" data-go="skills" id="bSkl"><i data-ic="skills"></i><span>Kỹ năng</span></button><button type="button" data-go="gacha"><i data-ic="gacha"></i><span>Gacha</span></button><button type="button" data-go="shop"><i data-ic="shop"></i><span>Cửa hàng</span></button><button type="button" data-go="ach" id="bAch"><i data-ic="ach"></i><span>Thành tựu</span><em></em></button><button type="button" data-go="codex"><i data-ic="eye"></i><span>Hồ sơ boss</span></button><button type="button" data-go="quest" id="bQuest"><i data-ic="quest"></i><span>Nhiệm vụ</span><em></em></button><button type="button" data-go="profile"><i data-ic="profile"></i><span>Hồ sơ</span></button></nav>
+  </div>
+
+  <div class="mov" id="pRank">
+    <header class="ovh"><button type="button" class="back" data-x><i data-ic="back"></i><span>Menu</span></button><h2>Bậc rank</h2><button type="button" class="tst" id="rTest"><i data-ic="play"></i><span>Xem thử thăng hạng</span></button></header>
+    <div class="rk-main">
+      <div class="rk-stage"><button type="button" class="ar" id="rPv" aria-label="Bậc trước">‹</button><div class="big" id="rBig"></div><button type="button" class="ar" id="rNx" aria-label="Bậc sau">›</button></div>
+      <section class="info"><div class="no" id="rNo"></div><div class="mnm" id="rNm"></div><p class="tg" id="rTg"></p><div class="rg" id="rRg"></div><div id="rPg"></div><div class="rch" id="rCh"></div></section>
+    </div>
+    <nav class="lad" id="rLad" aria-label="Các bậc rank"></nav>
+  </div>
+  <div class="mov" id="pUnit"><header class="ovh"><button type="button" class="back" data-x><i data-ic="back"></i><span>Menu</span></button><h2>Chọn nhiệm vụ</h2><span></span></header><div class="ovb"><div class="lvs" id="gL" role="tablist" aria-label="Level"></div><div class="mgrid" id="gU"></div><h3 class="mh"><i data-ic="map"></i>Chiến trường</h3><div class="maps" id="gM"></div></div></div>
+  <div class="mov" id="pDiff"><header class="ovh"><button type="button" class="back" id="dBack"><i data-ic="back"></i><span>Unit</span></button><h2>Chọn độ khó</h2><span></span></header><div class="ovb"><p id="dSub"></p><div class="mgrid d3" id="gD"></div><button type="button" class="ucard" id="gX"></button></div></div>
+  <div class="mov ultra" id="pUltra"><canvas id="uC" aria-hidden="true"></canvas><button type="button" class="uback" id="uBack"><i data-ic="back"></i><span>Quay đầu</span></button><div class="uin"><p class="uno" id="uNo"></p><h2 id="uT">SIÊU KHÓ</h2><p class="uq">Bạn sẽ không quay lại như cũ.</p><ul id="uL"></ul><button type="button" class="uhold" id="uGo"><i></i><span>Giữ để bước vào</span></button><small id="uB"></small></div></div>
+  <div class="mov" id="pSet"><header class="ovh"><button type="button" class="back" data-x><i data-ic="back"></i><span>Menu</span></button><h2>Cài đặt</h2><span></span></header><div class="ovb"><div class="mset"><label for="mNin">Tên phi công</label><input id="mNin" maxlength="24" autocomplete="off" placeholder="Nhập tên của bạn"></div><div class="mset snd"><label for="sndMusic">Nhạc nền</label><input type="range" id="sndMusic" min="0" max="100"><label for="sndSfx">Hiệu ứng</label><input type="range" id="sndSfx" min="0" max="100"><label class="mt"><input type="checkbox" id="sndMute"> Tắt tiếng</label></div></div></div>
+  <div class="promo" id="pPromo" role="dialog" aria-label="Thăng hạng"><canvas id="pmC" aria-hidden="true"></canvas><div class="pm-in"><div class="pm-lab" id="pmL">Thăng hạng</div><div class="pm-stack"><div class="pm-em" id="pmO"></div><div class="pm-em" id="pmN"></div></div><div class="pm-nm" id="pmNm"></div><div class="pm-sub" id="pmS"></div><div class="pm-rw" id="pmR"></div><div class="pm-p1"><div class="pm-pb"><i id="pmF"></i></div><b id="pmX"></b></div><button type="button" class="pm-btn" id="pmB">Tiếp tục</button></div></div>
+  <div class="toast" id="tt"></div>
+</div>
+<div id="meta" hidden></div><div id="pops" aria-live="polite"></div>
+<div id="resScr" hidden><iframe id="resFrame" title="Tổng kết trận đấu"></iframe></div>
+<div id="gameScr" hidden>
+<div class="bar">
+  <div class="who"><span class="badge" id="bd"></span><div class="wi"><b id="nm"></b><small id="rk"></small><div class="xp"><i id="xf"></i></div></div></div>
+  <div class="hud"><span id="md"></span><span id="sc"></span><b id="cb"></b><button type="button" class="gh" id="mute" aria-label="Bật/tắt tiếng">🔊</button><button type="button" class="gh" id="ex" hidden>Thoát</button></div>
+</div>
+<div class="stage">
+  <canvas id="c" aria-label="Khu vực chơi game"></canvas>
+  <div class="ov" id="ov"></div>
+</div>
+<div class="skbar" id="skbar" aria-label="Kỹ năng"></div>
+<div class="row"><input id="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh rồi nhấn Enter" aria-label="Nhập từ tiếng Anh"></div>
+</div>
+
+<script src="js/audio/synth.js"></script>
+<script src="js/data/shared.js"></script>
+<script src="js/data/words.js"></script>
+<script src="js/data/sprites.js"></script>
+<script src="js/bosses/tricli.js"></script>
+<script src="js/bosses/null-skills.js"></script>
+<script src="js/bosses/null-overlord.js"></script>
+<script src="js/bosses/frost-tyrant.js"></script>
+<script src="js/bosses/frost-skills.js"></script>
+<script src="js/bosses/abyssal-nightmare.js"></script>
+<script src="js/bosses/puppeteer.js"></script>
+<script src="js/bosses/vorath-art.js"></script>
+<script src="js/bosses/registry.js"></script>
+<script src="js/data/levels.js"></script>
+<script src="js/data/config.js"></script>
+<script src="js/meta/fleet.js"></script>
+<script src="js/meta/maps.js"></script><script src="js/meta/icons.js"></script><script src="js/meta/skillfx.js"></script><script src="js/meta/weapons.js"></script><script src="js/meta/shipwings.js"></script><script src="js/meta/shipfx.js"></script><script src="js/meta/entrance.js"></script><script src="js/meta/ships31.js"></script><script src="js/meta/ship-vorath.js"></script>
+<script src="js/meta/data.js"></script>
+<script src="js/meta/economy.js"></script>
+<script src="js/core/setup.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/meteors/effects.js"></script>
+<script src="js/meteors/meteors.js"></script>
+<script src="js/bosses/common.js"></script>
+<script src="js/core/game.js"></script>
+<script src="js/ui/typing.js"></script>
+<script src="js/bosses/cinema.js"></script>
+<script src="js/bosses/cinema-plus.js"></script>
+<script src="js/ui/boards.js"></script>
+<script src="js/bosses/vorath.js"></script>
+<script src="js/bosses/vorath-scene.js"></script>
+<script src="js/core/render.js"></script>
+<script src="js/meta/abilities.js"></script>
+<script src="js/core/ultra.js"></script>
+<script src="js/ui/result.js"></script>
+<script src="js/meta/emblems.js"></script><script src="js/meta/stage.js"></script><script src="js/ui/menu.js"></script>
+<script src="js/meta/gachacine.js"></script><script src="js/meta/ui.js"></script>
+<script src="js/ui/ultra.js"></script><script src="js/ui/codex.js"></script>
+
+<script src="js/core/test.js"></script>
+<script src="js/audio/hooks.js"></script>
+<script src="js/audio/boss-hooks.js"></script>
+<script src="js/core/host.js"></script>
+</body>
+</html>

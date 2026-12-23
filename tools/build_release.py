@@ -27,6 +27,8 @@ def main()->int:
                   "notes":"Generated from registry.json by tools/build_release.py.",
                   "changelog":changelog()}
     (ROOT/"version.json").write_text(json.dumps(version_file,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    # manifest.json là bản sao của registry.json cho boot.js cũ (1.29.x) còn trong cache trình duyệt.
+    shutil.copy2(ROOT/"registry.json",ROOT/"manifest.json")
     print("[1/6] Validate project and JSON...")
     run([sys.executable,str(ROOT/"tools/validate_project.py")])
     print("[2/6] Build single HTML...")
@@ -39,18 +41,20 @@ def main()->int:
         if (ROOT/name).exists(): shutil.copy2(ROOT/name,offline/name)
     # Tạm thời: bản sao tên cũ cho boot.js cũ còn trong cache. Xóa manifest.json ở gốc là hết được chép.
     if (ROOT/"manifest.json").exists(): shutil.copy2(ROOT/"manifest.json",offline/"manifest.json")
-    for name in ("assets","css","data","js"):
-        if (ROOT/name).exists(): shutil.copytree(ROOT/name,offline/name)
+    for name in ("assets","css","data","games","js"):
+        if (ROOT/name).exists(): shutil.copytree(ROOT/name,offline/name,ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy2(ROOT/"dist/lyvora_single.html",offline/"lyvora_single.html")
     print("[4/6] Verify offline bundle paths...")
-    for rel in ["index.html","registry.json","version.json"]+[x for x in registry["css"]+registry["scripts"]]+[p for level in registry["levels"].values() for p in level.values()]:
+    listed=json.loads((ROOT/registry["games"]).read_text(encoding="utf-8"))["games"] if registry.get("games") else []
+    game_files=[registry["games"]]*bool(listed)+[g[k] for g in listed for k in ("cover","thumbnail","gamePath","live") if g.get(k)]+[s["src"] for g in listed for s in g.get("screenshots",[])]
+    for rel in game_files+["index.html","registry.json","version.json"]+[x for x in registry["css"]+registry["scripts"]]+[p for level in registry["levels"].values() for p in level.values()]:
         if not (offline/rel).is_file(): raise RuntimeError(f"Offline bundle missing: {rel}")
     print("[5/6] Package ZIP release...")
     releases=ROOT/"releases"; releases.mkdir(exist_ok=True)
     zip_path=releases/f"LYVORA_v{version}.zip"
     with tempfile.TemporaryDirectory(prefix="lyvora_release_") as td:
         bundle=Path(td)/"LYVORA"
-        shutil.copytree(ROOT,bundle,ignore=shutil.ignore_patterns(".git","__pycache__","releases","dist"))
+        shutil.copytree(ROOT,bundle,ignore=shutil.ignore_patterns(".git","__pycache__","releases","dist","node_modules","out","*.pyc"))
         shutil.copytree(offline,bundle/"dist/offline")
         (bundle/"dist").mkdir(exist_ok=True)
         shutil.copy2(ROOT/"dist/lyvora_single.html",bundle/"dist/lyvora_single.html")

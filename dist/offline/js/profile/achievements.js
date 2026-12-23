@@ -144,7 +144,7 @@ function pfAch(){
   {id:"fh",g:"w",n:"Trí nhớ bền",ic:"🧠",d:"Đưa 50 thẻ flashcard lên ngăn 4 trở lên.",t:[50],u:"thẻ",v:s=>s.fcHigh},
   {id:"e1",g:"e",n:"Thí sinh",ic:"📝",d:"Nộp bài thi thử đầu tiên.",t:[1],u:"bài",v:()=>st().ex||0},
   {id:"es",g:"e",n:"Điểm cao",ic:"🥇",d:"Đạt điểm cao trong một bài thi thử.",t:[80,90],u:"%",v:()=>st().bx||0},
-  {id:"ea",g:"e",n:"Đủ bộ ba",ic:"🎓",d:"Nộp cả ba loại bài thi: Thi thử có giờ, Thi ngữ pháp, Thi từ vựng.",t:[3],u:"loại bài",v:()=>Object.keys(st().exk||{}).length},
+  {id:"ea",g:"e",n:"Đủ bộ ba",ic:"🎓",d:"Nộp cả ba loại bài thi: Thi thử có giờ, Thi ngữ pháp, Thi từ vựng.",t:[3],u:"loại bài",v:()=>["exam","gram","vocab"].filter(k=>(st().exk||{})[k]).length},
   {id:"nt",g:"n",n:"Cây bút",ic:"🗒️",d:"Viết ghi chú trong Sổ tay.",t:[1,10],u:"ghi chú",v:s=>s.nt},
   {id:"tb",g:"n",n:"Người có kế hoạch",ic:"🗓️",d:"Tạo thời khóa biểu với ít nhất một khối giờ.",t:[1],u:"khối giờ",v:s=>s.bk},
   {id:"gd",g:"n",n:"Đủ mục tiêu",ic:"⏱️",d:"Đạt mục tiêu thời gian học mỗi ngày.",t:[7],u:"ngày",v:()=>st().gd||0},

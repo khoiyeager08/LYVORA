@@ -5,7 +5,7 @@
 D.pl=D.pl||{};D.pl.tasks=D.pl.tasks||[];D.pl.dn=D.pl.dn||{};D.pl.sk=D.pl.sk||{};D.pl.bk=D.pl.bk||[];D.pg=D.pg||{};
 (()=>{const lim=(()=>{const d=new Date();d.setDate(d.getDate()-400);return dk(d)})();Object.keys(D.pg).forEach(k=>{if(k<lim)delete D.pg[k]})})();
 const PLMAX=100,PL_TY={q:"Luyện tập (số câu)",f:"Flashcard (số thẻ)",v:"Luyện từ vựng (số từ)",tm:"Học đủ thời gian (phút)",rv:"Ôn câu sai (số câu)",ex:"Làm bài thi",fr:"Việc tự do (tự tick)"};
-const PL_EX={exam:"Thi thử có giờ",gram:"Thi ngữ pháp",vocab:"Thi từ vựng"},PL_DN={q:20,f:15,v:15,tm:20,rv:10},WD=["T2","T3","T4","T5","T6","T7","CN"];
+const PL_EX={exam:"Thi thử có giờ",gram:"Thi ngữ pháp",vocab:"Thi từ vựng",read:"Thi đọc hiểu"},PL_DN={q:20,f:15,v:15,tm:20,rv:10},WD=["T2","T3","T4","T5","T6","T7","CN"];
 let PV=0,_plF={};   // tab (0 thời khóa biểu, 1 mục tiêu), biểu mẫu đang mở
 const plD=s=>new Date(s+"T00:00:00"),plWd=s=>(plD(s).getDay()+6)%7,plLbl=s=>{const d=plD(s);return d.getDate()+"/"+(d.getMonth()+1)};
 const plAdd=(s,n)=>{const d=plD(s);d.setDate(d.getDate()+n);return dk(d)};
@@ -51,13 +51,13 @@ function plLateMove(id){const t=plGet(id);if(!t)return;t.d=today();save();render
 function plSkip(id,d){D.pl.sk[d+"|"+id]=1;save();render()}
 function plStart(id){
  const t=plAny(id);if(!t||!LV[t.lv]||!LV[t.lv].ok)return;
- if(V=="hub")enter(t.lv);
+ if(!CUR)enter(t.lv);
  else{if(CUR!=t.lv){enter(t.lv)}else{nav("home");if(V!="home"||S||VS||FS)return}}
  const rem=Math.max(1,Math.ceil(plNeed(t)-plVal(t,today())));
  if(t.ty=="q"){F={u:t.u||0,k:""};const l=pool(F.u,F.k);if(!l.length)return;start(l,"prac",rem,0,{t:"Lịch học",s:plTitle(t)})}
  else if(t.ty=="f"){FU=[];FM=0;FT="";FW=0;if(t.s=="m"||(t.s||"").startsWith("t:")){FM=1;FT=t.s=="m"?"":t.s.slice(2)}else if(t.s)FU=[+t.s.slice(1)];V="fc";fcStart()}
  else if(t.ty=="v"){VU=[];VM=0;VT="";if(t.s=="m"||(t.s||"").startsWith("t:")){VM=1;VT=t.s=="m"?"":t.s.slice(2)}else if(t.s)VU=[+t.s.slice(1)];V="voc";vStart()}
- else if(t.ty=="ex")go(t.e);
+ else if(t.ty=="ex"){TU=0;go(t.e)}
  else if(t.ty=="rv"){if(!D.w.length){alert("Bạn chưa có câu sai nào để ôn.");return}go("rev")}}
 // ----- hiển thị một việc -----
 function plRow(t,d,o){

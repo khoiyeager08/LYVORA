@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.31.0] - 2026-12-23
+- Đọc hiểu: 20 bài đọc mới (2 bài mỗi Unit) với 120 câu hỏi có giải thích, nghe đọc bài, tô sáng chỗ chứa đáp án.
+- Thi thử có thêm bài đọc hiểu, thêm đề Thi đọc hiểu, chọn được phạm vi đề theo Unit, xem lại bài đọc và điểm từng phần sau khi nộp.
+- Thêm 50 câu Tình huống. Mỗi dạng bài trong mỗi Unit nay có ít nhất 6 câu.
+- Game Hub: khu vực game mới, có trang chi tiết, chơi toàn màn hình, sao lưu dữ liệu game, ảnh bìa chuyển động khi di chuột.
+- Game VOIDRA chơi ngay trên web, dùng chung tên và kho từ vựng Level 2 với phần học. Chơi được bằng Từ của tôi (không tính thưởng).
+- Một game bí ẩn đang bị phong ấn trong Game Hub.
+- Ứng dụng Windows có màn hình mở đầu và chơi game toàn màn hình được.
+- Trước khi nâng cấp, tiến độ được sao một bản sang khóa `lyvora_backup_1.31.0`. Khóa `lyvora2` và cấu trúc dữ liệu không đổi.
+- Sửa lỗi mục cuối thanh bên bị khung tên che trên màn hình thấp.
+
 ## [1.30.0] - 2026-12-22
 - Thông báo khi có phiên bản mới, kèm nội dung thay đổi.
 - Level có dữ liệu tự được bật; thành tựu Unit tính riêng theo level.
