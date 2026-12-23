@@ -50,7 +50,7 @@ The folder build is offline after it has been copied to the device. The app does
 
 Packaged versions are published on the [Releases page](https://github.com/khoiyeager08/LYVORA/releases). Các bản đóng gói nằm ở trang Releases.
 
-**Windows:** download the latest `LYVORA_v…_Setup.exe` from the Releases page. The installer is not code-signed, so Windows may show a warning. The installed app keeps its own progress and does not update itself. Bộ cài chưa ký số nên Windows có thể cảnh báo; app lưu tiến độ riêng và không tự cập nhật.
+**Windows:** download the latest `LYVORA_v1.31.1_Setup.exe` from the Releases page. The installer is not code-signed, so Windows may show a warning. The installed app keeps its own progress and does not update itself. Bộ cài chưa ký số nên Windows có thể cảnh báo; app lưu tiến độ riêng và không tự cập nhật.
 
 | | Single HTML | Folder Offline |
 |---|---|---|
